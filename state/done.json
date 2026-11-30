@@ -1276,5 +1276,11 @@
   "status": "ok",
   "file": "parties/pokelucia_1017-M8-party.html",
   "at": "2026-11-29T21:35:25"
+ },
+ "https://pokesol.app/u/gawa_poke/articles/2cbfd60df64e958d": {
+  "tries": 0,
+  "status": "ok",
+  "file": "parties/gawa_poke-M8-party.html",
+  "at": "2026-12-01T05:02:33"
  }
 }
