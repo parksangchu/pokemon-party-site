@@ -1282,5 +1282,11 @@
   "status": "ok",
   "file": "parties/gawa_poke-M8-party.html",
   "at": "2026-12-01T05:02:33"
+ },
+ "https://pokesol.app/u/pi_pi_poke/articles/88f5ca563c4e8c8b": {
+  "tries": 0,
+  "status": "ok",
+  "file": "parties/pi_pi_poke-M8-party.html",
+  "at": "2026-12-01T10:08:47"
  }
 }
