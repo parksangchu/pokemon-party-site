@@ -1288,5 +1288,11 @@
   "status": "ok",
   "file": "parties/pi_pi_poke-M8-party.html",
   "at": "2026-12-01T10:08:47"
+ },
+ "https://pokesol.app/u/ponchang_poke/articles/9ea9887ee61294e3": {
+  "tries": 0,
+  "status": "ok",
+  "file": "parties/ponchang_poke-M8-party.html",
+  "at": "2026-12-01T21:28:55"
  }
 }
