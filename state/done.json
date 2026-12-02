@@ -1462,5 +1462,11 @@
   "status": "claude_failed",
   "file": "",
   "at": "2026-12-03T02:11:11"
+ },
+ "https://pokesol.app/u/regana/articles/1cb350784b83916d": {
+  "tries": 1,
+  "status": "claude_failed",
+  "file": "",
+  "at": "2026-12-03T08:13:46"
  }
 }
