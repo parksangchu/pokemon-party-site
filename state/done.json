@@ -1306,5 +1306,17 @@
   "status": "ok",
   "file": "parties/summarblue1206-M8-party.html",
   "at": "2026-12-02T16:01:05"
+ },
+ "https://pokesol.app/u/yuya_pokemon/articles/94930e9c40648e7b": {
+  "tries": 0,
+  "status": "ok",
+  "file": "parties/yuya_pokemon-M8-party.html",
+  "at": "2026-12-02T17:07:19"
+ },
+ "https://pokesol.app/u/t2micro_pkmn/articles/3f42927f288b7ed1": {
+  "tries": 0,
+  "status": "ok",
+  "file": "parties/t2micro_pkmn-M8-party.html",
+  "at": "2026-12-02T17:10:25"
  }
 }
