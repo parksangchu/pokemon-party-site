@@ -1414,5 +1414,53 @@
   "status": "ok",
   "file": "parties/ngthrk27-M8-party.html",
   "at": "2026-12-02T22:48:16"
+ },
+ "https://note.com/hrmy_akjk/n/n01adb2c8e656": {
+  "tries": 0,
+  "status": "ok",
+  "file": "parties/hrmy_akjk-M8-party.html",
+  "at": "2026-12-02T23:53:22"
+ },
+ "https://bonkohu.hatenablog.com/entry/2026/12/02/230611": {
+  "tries": 0,
+  "status": "ok",
+  "file": "parties/bonkohu-M8-party.html",
+  "at": "2026-12-02T23:56:52"
+ },
+ "https://pokesol.app/u/aries/articles/e60439b3b1b32dcd": {
+  "tries": 0,
+  "status": "ok",
+  "file": "parties/aries-M8-party.html",
+  "at": "2026-12-02T23:57:06"
+ },
+ "https://pokesol.app/u/shimo/articles/00fb3d0eb3460b45": {
+  "tries": 0,
+  "status": "ok",
+  "file": "parties/shimo-M8-party.html",
+  "at": "2026-12-03T00:00:18"
+ },
+ "https://pokesol.app/u/siyu_poke/articles/7e5ed20e667b89cf": {
+  "tries": 0,
+  "status": "ok",
+  "file": "parties/siyu-M8-party.html",
+  "at": "2026-12-03T00:01:08"
+ },
+ "https://pokesol.app/u/kifuyu_poke/articles/6a77aabd3b51864f": {
+  "tries": 0,
+  "status": "ok",
+  "file": "parties/kifuyu_poke-M8-party.html",
+  "at": "2026-12-03T00:04:20"
+ },
+ "https://note.com/vivid_tapir3915/n/n640d7a25aebf": {
+  "tries": 0,
+  "status": "ok",
+  "file": "parties/bakera-M8-party.html",
+  "at": "2026-12-03T00:04:33"
+ },
+ "https://pokesol.app/u/ri_pokemon0330/articles/7ea7ea7673e11a62": {
+  "tries": 1,
+  "status": "claude_failed",
+  "file": "",
+  "at": "2026-12-03T00:10:04"
  }
 }
