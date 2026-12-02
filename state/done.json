@@ -1318,5 +1318,17 @@
   "status": "ok",
   "file": "parties/t2micro_pkmn-M8-party.html",
   "at": "2026-12-02T17:10:25"
+ },
+ "https://pokesol.app/u/kaminumezuki/articles/5d419ebb5cde0fa9": {
+  "tries": 0,
+  "status": "ok",
+  "file": "parties/kaminumezuki-M9-party.html",
+  "at": "2026-12-02T20:16:11"
+ },
+ "https://pokesol.app/u/seiya0717/articles/57e58cfdc578df77": {
+  "tries": 0,
+  "status": "ok",
+  "file": "parties/seiya0717-M9-party.html",
+  "at": "2026-12-02T20:16:47"
  }
 }
