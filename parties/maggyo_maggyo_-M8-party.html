@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>노트짱 M-8 158위 벽 전개 파티</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;600;800&family=IBM+Plex+Sans+KR:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: 좁은 본문 컬럼 + 포켓몬별 카드(기본정보 | 실수치·포인트 막대 | 기술) */
+:root{
+  --bg:#f3f2f7; --surface:#ffffff; --ink:#1d1b29; --muted:#625e78; --line:#dddbe7;
+  --accent:#5b3fd0; --accent-soft:#ece7ff; --bar:#f08a24; --bar-bg:#e6e4ee;
+  --up:#d6336c; --down:#2f7bd6;
+  --display:"Gothic A1","Apple SD Gothic Neo",sans-serif;
+  --body:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  /* 타입 색 */
+  --t-ghost:#6d5a9e; --t-poison:#9b46c2; --t-ice:#3fb8d6; --t-dark:#4a3f3a; --t-psychic:#e8456f;
+  --t-fire:#e5482f; --t-normal:#9a9a8a; --t-water:#3a86e0; --t-fairy:#e57bd8; --t-ground:#a7672c;
+  --t-dragon:#4c57d6; --t-flying:#6f9fe0; --t-grass:#4fa83d; --t-electric:#e0b21a; --t-rock:#b0a571; --t-steel:#5c9eb0; --t-fight:#ee7b14; --t-bug:#8aa324;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#14131b; --surface:#1d1b27; --ink:#ecebf4; --muted:#a29fb8; --line:#33303f;
+    --accent:#a996ff; --accent-soft:#2a2442; --bar:#f59a3c; --bar-bg:#2d2b39; --up:#ff6f9a; --down:#6aaeff;
+    color-scheme:dark; }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 var(--body);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:980px;margin:0 auto;padding-block:40px 80px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;line-height:1.3;margin:0}
+h1{font-size:clamp(26px,4vw,36px);font-weight:800}
+h2{font-size:22px;font-weight:800;margin-top:48px;margin-bottom:16px;padding-bottom:8px;border-bottom:2px solid var(--ink)}
+h3{font-size:16px;font-weight:600;margin:18px 0 6px}
+p{margin:0 0 10px}
+ul{margin:0 0 10px;padding-left:20px}
+li{margin:2px 0}
+a{color:var(--accent)}
+.eyebrow{font:600 12px/1 var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
+.lede{color:var(--muted);max-width:68ch;margin-top:12px}
+.result{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.chip{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:13px}
+.chip b{display:block;font:600 18px/1.2 var(--display)}
+.note{background:var(--accent-soft);border-radius:8px;padding:12px 14px;font-size:14px;margin-top:16px}
+.tbl-wrap{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--muted);font-size:12px;letter-spacing:.04em;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+.steps{display:grid;gap:14px}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.step h3{margin-top:0}
+/* 포켓몬 카드 */
+.mon{background:var(--surface);border:1px solid var(--line);border-radius:12px;margin-bottom:22px;overflow:hidden}
+.mon-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:14px 18px;border-bottom:1px solid var(--line)}
+.mon-head .no{font:500 12px var(--mono);color:var(--muted)}
+.mon-head h3{margin:0;font-size:20px;font-weight:800}
+.types{display:flex;gap:4px}
+.type{font:600 11px/1 var(--display);color:#fff;padding:4px 7px;border-radius:4px}
+.meta{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--muted);width:100%}
+.meta b{color:var(--ink);font-weight:600}
+.mon-body{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:0}
+.stats{padding:14px 18px;border-right:1px solid var(--line)}
+.moves{padding:14px 18px}
+.stat{display:grid;grid-template-columns:48px 44px 44px minmax(0,1fr) 26px;align-items:center;gap:8px;font-size:13px;padding:3px 0;font-variant-numeric:tabular-nums}
+.stat .k{color:var(--muted)}
+.stat .v{font-family:var(--mono);text-align:right}
+.stat .v.dim{color:var(--muted)}
+.stat .bar{height:7px;background:var(--bar-bg);border-radius:4px;overflow:hidden}
+.stat .bar i{display:block;height:100%;background:var(--bar);border-radius:4px}
+.stat .p{font-family:var(--mono);text-align:right}
+.stat.hdr{font-size:11px;color:var(--muted);letter-spacing:.03em}
+.up{color:var(--up)} .down{color:var(--down)}
+.move{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.move:last-child{border-bottom:0}
+.move .type{min-width:44px;text-align:center}
+.move .pp{margin-left:auto;font:500 12px var(--mono);color:var(--muted)}
+.aim{padding:12px 18px;border-top:1px solid var(--line);font-size:14px;background:color-mix(in srgb,var(--accent-soft) 45%,transparent)}
+.aim dt{font-weight:600;font-size:12px;color:var(--accent);letter-spacing:.04em}
+.aim dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px}
+.aim dd{margin:0}
+.desc{padding:14px 18px;border-top:1px solid var(--line);font-size:14.5px}
+.desc ul{max-width:72ch}
+.badge{display:inline-block;font:600 11px/1 var(--display);background:var(--accent);color:var(--surface);padding:4px 7px;border-radius:4px;vertical-align:2px;margin-left:4px}
+.selections{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.sel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.sel .lineup{font:700 15px var(--display);margin-bottom:4px}
+.sel p{font-size:13.5px;color:var(--muted);margin:0}
+dl.gloss{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 16px;margin:0;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 18px;font-size:14px}
+dl.gloss dt{font-weight:600}
+dl.gloss dd{margin:0;color:var(--muted)}
+footer{margin-top:48px;font-size:13px;color:var(--muted)}
+@media (max-width:720px){
+  .mon-body{grid-template-columns:1fr}
+  .stats{border-right:0;border-bottom:1px solid var(--line)}
+  dl.gloss{grid-template-columns:1fr}
+  dl.gloss dd{margin-bottom:6px}
+}
+</style>
+<style id="pkicon-css">.pkicon{width:40px;height:40px;image-rendering:pixelated;vertical-align:middle;margin:-8px 2px -8px -6px}.mon-head .pkicon{width:56px;height:56px;margin:-12px 4px -12px -8px}</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="eyebrow">포켓몬 챔피언스 · 랭크배틀 싱글</div>
+  <h1>노트짱(maggyo_maggyo_)의 시즌 M-8 최종 158위 벽 전개 파티</h1>
+  <p class="lede">일본 유저 노트짱(ノートちゃん, 트레이너 이름 "おはよう！")의 파티 소개 글 「簡単にポケモンをする」(간단하게 포켓몬 하기)를 한국어판 용어 기준으로 정리했습니다. 한카리아스가 스텔스록과 압정뿌리기를 깔고 배바닐라가 오로라베일을 친 뒤, 메가진화 에이스 네 마리 중 잘 통하는 한 마리를 내보내는 전개 파티입니다. 시즌 종료 1주일 전에야 시간이 나서 "어렵게 생각하지 않고 내 할 일을 밀어붙인다"는 방침으로 짰다고 합니다.</p>
+  <div class="result">
+    <div class="chip">최종 순위<b>158위</b></div>
+    <div class="chip">최종 레이트<b>2281.041</b></div>
+    <div class="chip">시즌 / 레귤레이션<b>M-8 / M-C</b></div>
+  </div>
+  <div class="note">챔피언스에서는 노력치가 <b>포인트제</b>입니다. 능력치 하나에 최대 32, 합계 66입니다. 아래 막대와 오른쪽 숫자가 그 포인트이고, 가운데 숫자가 실수치입니다. 원문 스크린샷은 모두 메가진화 전 스테이터스 화면이며, 여섯 마리 모두 포인트 합계가 66인 것을 확인했습니다.</div>
+</header>
+
+<h2>파티 한눈에 보기</h2>
+<div class="tbl-wrap">
+<table>
+  <thead><tr><th>#</th><th>포켓몬</th><th>특성</th><th>도구</th><th>성격</th><th>기술</th></tr></thead>
+  <tbody>
+    <tr><td>1</td><td><img class="pkicon" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/445.png" alt="" loading="lazy"><b>한카리아스</b> ♀</td><td>까칠한피부</td><td>기합의띠</td><td>명랑</td><td>지진 / 암석봉인 / 압정뿌리기 / 스텔스록</td></tr>
+    <tr><td>2</td><td><img class="pkicon" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/584.png" alt="" loading="lazy"><b>배바닐라</b> ♀</td><td>눈퍼뜨리기</td><td>원문에 없음</td><td>겁쟁이</td><td>프리즈드라이 / 절대영도 / 도발 / 오로라베일</td></tr>
+    <tr><td>3</td><td><img class="pkicon" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10041.png" alt="" loading="lazy"><b>메가갸라도스</b> ♀</td><td>위협 → 틀깨기</td><td>갸라도스나이트</td><td>고집</td><td>지진 / 파워휩 / 얼음엄니 / 용의춤</td></tr>
+    <tr><td>4</td><td><img class="pkicon" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10310.png" alt="" loading="lazy"><b>메가루카리오Z</b> ♂</td><td>정신력 → 파동의방호 (확인 필요)</td><td>루카리오나이트Z</td><td>겁쟁이</td><td>파동탄 / 러스터캐논 / 악의파동 / 나쁜음모</td></tr>
+    <tr><td>5</td><td><img class="pkicon" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10034.png" alt="" loading="lazy"><b>메가리자몽X</b> ♂</td><td>맹화 → 단단한발톱</td><td>리자몽나이트X</td><td>명랑</td><td>플레어드라이브 / 드래곤클로 / 날개쉬기 / 용의춤</td></tr>
+    <tr><td>6</td><td><img class="pkicon" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10046.png" alt="" loading="lazy"><b>메가핫삼</b> ♂</td><td>테크니션</td><td>핫삼나이트</td><td>고집</td><td>불릿펀치 / 깜짝베기 / 저주 / 날개쉬기</td></tr>
+  </tbody>
+</table>
+</div>
+<p class="lede" style="font-size:13.5px">원문은 도구를 따로 적지 않았습니다. 한카리아스의 기합의띠는 해설 문장에서 확인했고, 메가스톤 네 개는 메가진화 형태에서 정해지는 것을 적었습니다. 배바닐라의 도구는 원문에서 확인할 수 없습니다.</p>
+
+<h2>파티를 짠 과정</h2>
+<div class="steps">
+  <div class="step">
+    <h3>출발점: 시간이 없으니 "간단하게"</h3>
+    <ul>
+      <li>대학 연구 등으로 포켓몬을 거의 못 하다가, 제대로 시간을 낼 수 있게 된 것이 최종일 1주일 전이었습니다. 여유가 없어서 이번 시즌은 간단하게 포켓몬을 하기로 했습니다.</li>
+      <li>먼저 파티 유형부터 정했습니다. 교체전(사이클)을 하기에는 시간도 숙련도도 부족해서 대면 파티와 전개 파티 중에서 고르기로 했습니다.</li>
+      <li>둘 다 가볍게 써 본 결과, 서로의 선택이 맞물리는 운 요소가 전개 파티 쪽이 그나마 적다고 보고 전개 파티를 쓰기로 했습니다.</li>
+    </ul>
+  </div>
+  <div class="step">
+    <h3>① 에이스: 메가갸라도스</h3>
+    <p>하마돈·보만다·타부자고 구성에 강한 메가갸라도스를 에이스로 골랐습니다. 다만 메가갸라도스는 화력과 스피드가 부족하므로 두 가지 지원 수단을 준비했습니다.</p>
+    <ul>
+      <li>설치 기술(스텔스록·압정뿌리기)로 화력 보조</li>
+      <li>벽을 쳐서 용의춤을 2번 이상 쌓을 수 있는 판 만들기</li>
+    </ul>
+  </div>
+  <div class="step">
+    <h3>② 설치 담당 한카리아스, 벽 담당 배바닐라</h3>
+    <ul>
+      <li>설치 담당은 갸라도스의 부족한 화력을 조금이라도 메우기 위해, 스텔스록과 압정뿌리기를 둘 다 배우는 한카리아스로 정했습니다.</li>
+      <li>벽 담당으로는 오롱털과 알로라 나인테일을 먼저 써 봤습니다. 오롱털은 빛의장막과 리플렉터에 기술 두 칸을 써야 해서 기술 구성이 빡빡했습니다.</li>
+      <li>알로라 나인테일은 할 일이 너무 뻔해서 상대가 만만하게 보고 움직였고, 오로라베일에 맞춰 하마돈이 교체로 들어오면 짜증이 나서 쓰는 재미가 없었습니다.</li>
+      <li>대신할 포켓몬을 찾다가 배바닐라를 골랐습니다. 도발로 상대가 랭크업 발판으로 삼는 것을 막을 수 있고, 배바닐라는 녹지않는얼음 채용률이 높아서 하마돈이 교체로 들어오는 것을 억제할 수 있지 않을까 생각했습니다. 실제로 써 보니 사용감이 좋아 채용했습니다.</li>
+    </ul>
+  </div>
+  <div class="step">
+    <h3>③ 추가 에이스: 메가루카리오Z, 메가리자몽X</h3>
+    <p>갸라도스를 통과시킬 수 없는 아머까오 포함 파티를 상대로 낼 에이스로 메가루카리오Z와 메가리자몽X를 넣었습니다.</p>
+  </div>
+  <div class="step">
+    <h3>④ 마지막 한 자리: 풍선 팬텀 → 메가핫삼</h3>
+    <ul>
+      <li>마지막 자리는 배바닐라를 내고 싶지 않은 메타그로스 포함 파티를 상대로, 배바닐라 대신 일해 줄 포켓몬 자리였습니다. 메타그로스와 자주 함께 나오는 포켓몬(누리레느, 하마돈 등)까지 어느 정도 강하게 상대할 수 있는 풍선 팬텀을 넣어 봤습니다.</li>
+      <li>그런데 풍선 팬텀은 지독하게 약했습니다. 게다가 일부러 배바닐라를 대기시켰는데 메타그로스가 나오지 않는 판이 몹시 불쾌했습니다.</li>
+      <li>그래서 모든 판에 배바닐라를 낼 수 있도록 에이스가 직접 메타그로스 대책을 맡게 했습니다. 메타그로스에 강하면서 에이스 성능이 가장 나쁘지 않은 메가핫삼을 넣었습니다.</li>
+      <li>이렇게 메가가 아닌 포켓몬 2마리, 메가 자리 4마리로 된 파티가 완성됐습니다. 작성자는 스스로 "💩 파티"라고 자조했습니다.</li>
+    </ul>
+  </div>
+</div>
+
+<h2>개체 소개</h2>
+
+<!-- 1. 한카리아스 -->
+<article class="mon">
+  <div class="mon-head">
+    <span class="no">No.445</span><h3><img class="pkicon" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/445.png" alt="" loading="lazy">한카리아스 (암컷)</h3><span class="badge">선출률 100%</span>
+    <span class="types"><span class="type" style="background:var(--t-dragon)">드래곤</span><span class="type" style="background:var(--t-ground)">땅</span></span>
+    <div class="meta"><span>도구 <b>기합의띠</b></span><span>특성 <b>까칠한피부</b></span><span>성격 <b>명랑</b> (스피드↑ 특공↓)</span></div>
+  </div>
+  <div class="mon-body">
+    <div class="stats">
+      <div class="stat hdr"><span></span><span></span><span class="v">실수치</span><span>포인트</span><span></span></div>
+      <div class="stat"><span class="k">HP</span><span></span><span class="v">215</span><span class="bar"><i style="width:100%"></i></span><span class="p">32</span></div>
+      <div class="stat"><span class="k">공격</span><span></span><span class="v">150</span><span class="bar"><i style="width:0"></i></span><span class="p">0</span></div>
+      <div class="stat"><span class="k">방어</span><span></span><span class="v">115</span><span class="bar"><i style="width:0"></i></span><span class="p">0</span></div>
+      <div class="stat"><span class="k">특공</span><span></span><span class="v down">90</span><span class="bar"><i style="width:0"></i></span><span class="p">0</span></div>
+      <div class="stat"><span class="k">특방</span><span></span><span class="v">119</span><span class="bar"><i style="width:43.75%"></i></span><span class="p">14</span></div>
+      <div class="stat"><span class="k">스피드</span><span></span><span class="v up">156</span><span class="bar"><i style="width:62.5%"></i></span><span class="p">20</span></div>
+    </div>
+    <div class="moves">
+      <div class="move"><span class="type" style="background:var(--t-ground)">땅</span>지진<span class="pp">PP 12</span></div>
+      <div class="move"><span class="type" style="background:var(--t-rock)">바위</span>암석봉인<span class="pp">PP 16</span></div>
+      <div class="move"><span class="type" style="background:var(--t-ground)">땅</span>압정뿌리기<span class="pp">PP 20</span></div>
+      <div class="move"><span class="type" style="background:var(--t-rock)">바위</span>스텔스록<span class="pp">PP 20</span></div>
+    </div>
+  </div>
+  <div class="aim"><dl>
+    <dt>HD</dt><dd>특공에 크게 투자하지 않은 누리레느의 문포스 + 아쿠아제트를 버팁니다.</dd>
+    <dt>HD</dt><dd>특공에 포인트 32를 준 메가라이츄Y의 속이기 + 기합구슬 2번을 확정으로 버팁니다.</dd>
+    <dt>S</dt><dd>준속 한카리아스를 의식해 스피드를 맞춘 메타그로스 등을 앞지르는 수치입니다.</dd>
+    <dt>차이</dt><dd>원문 본문은 특방 117(포인트 12), 스피드 158(포인트 22)로 적었지만, 스크린샷은 특방 119(포인트 14), 스피드 156(포인트 20)입니다. 위 표는 스크린샷 기준이며, 배분 의도는 본문 수치를 전제로 쓰인 설명일 수 있습니다.</dd>
+  </dl></div>
+  <div class="desc"><ul>
+    <li>선봉 담당입니다. 메가가 아닌 포켓몬이 두 마리뿐이라 선출률은 당연히 100%입니다.</li>
+    <li>선봉 고정이고 교체로 빼는 선택지가 없습니다. 그래서 내구 배분에 기합의띠를 들려, 고화력 상대에게는 띠까지 포함해 행동 횟수를 보장받고, 만만하게 나온 저화력 포켓몬에게는 내구로 행동 횟수를 벌 수 있게 했습니다.</li>
+    <li>배바닐라도 선출 고정이므로, 선봉으로 나온 메가리자몽Y에게 칠 기술이 없다면 파티로서 성립하지 않습니다. 그래서 아쉽지만 드래곤테일을 빼고 암석봉인을 넣었습니다.</li>
+    <li>성능 자체가 높은 포켓몬이라 사용감은 좋았습니다.</li>
+  </ul></div>
+</article>
+
+<!-- 2. 배바닐라 -->
+<article class="mon">
+  <div class="mon-head">
+    <span class="no">No.584</span><h3><img class="pkicon" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/584.png" alt="" loading="lazy">배바닐라 (암컷)</h3><span class="badge">선출률 100%</span>
+    <span class="types"><span class="type" style="background:var(--t-ice)">얼음</span></span>
+    <div class="meta"><span>도구 <b>원문에 없음</b></span><span>특성 <b>눈퍼뜨리기</b></span><span>성격 <b>겁쟁이</b> (스피드↑ 공격↓)</span></div>
+  </div>
+  <div class="mon-body">
+    <div class="stats">
+      <div class="stat hdr"><span></span><span></span><span class="v">실수치</span><span>포인트</span><span></span></div>
+      <div class="stat"><span class="k">HP</span><span></span><span class="v">171</span><span class="bar"><i style="width:78.1%"></i></span><span class="p">25</span></div>
+      <div class="stat"><span class="k">공격</span><span></span><span class="v down">103</span><span class="bar"><i style="width:0"></i></span><span class="p">0</span></div>
+      <div class="stat"><span class="k">방어</span><span></span><span class="v">105</span><span class="bar"><i style="width:0"></i></span><span class="p">0</span></div>
+      <div class="stat"><span class="k">특공</span><span></span><span class="v">139</span><span class="bar"><i style="width:28.1%"></i></span><span class="p">9</span></div>
+      <div class="stat"><span class="k">특방</span><span></span><span class="v">115</span><span class="bar"><i style="width:0"></i></span><span class="p">0</span></div>
+      <div class="stat"><span class="k">스피드</span><span></span><span class="v up">144</span><span class="bar"><i style="width:100%"></i></span><span class="p">32</span></div>
+    </div>
+    <div class="moves">
+      <div class="move"><span class="type" style="background:var(--t-ice)">얼음</span>프리즈드라이<span class="pp">PP 20</span></div>
+      <div class="move"><span class="type" style="background:var(--t-ice)">얼음</span>절대영도<span class="pp">PP 8</span></div>
+      <div class="move"><span class="type" style="background:var(--t-dark)">악</span>도발<span class="pp">PP 20</span></div>
+      <div class="move"><span class="type" style="background:var(--t-ice)">얼음</span>오로라베일<span class="pp">PP 20</span></div>
+    </div>
+  </div>
+  <div class="desc"><ul>
+    <li>벽 담당입니다. 메가가 아닌 포켓몬이 두 마리뿐이라 선출률은 당연히 100%입니다. 한카리아스가 설치 기술을 깐 뒤 벽을 치고 에이스에게 넘기는 일만 하는 포켓몬입니다.</li>
+    <li><b>절대영도</b>는 벽을 친 뒤 벽이 유지되는 턴을 소모시키려고 버티는 상대를 응징하려고 넣었습니다.</li>
+    <li>특히 타부자고는 알로라 나인테일이나 오롱털 같은 일반적인 벽 담당으로는 발판이 되는 것을 피할 방법이 없어서 마음껏 활개 치게 됩니다. 스피드에 많이 투자한 배바닐라는 먼저 움직여 절대영도를 여러 번 시도할 수 있습니다.</li>
+    <li>맞으면 이득이고, 맞지 않아도 상대가 돌파를 서둘러 골드러시를 쓰면 특공이 내려가므로 문제없습니다. 상대가 나쁜음모 → 섀도볼로 전개하면 이쪽이 절대영도를 3번 이상 시도할 수 있어 확률상 유리합니다.</li>
+    <li>작성자는 이것이 벽 담당의 성능을 유지하면서 타부자고에 대처하는 유일한 수단이라고 봅니다.</li>
+    <li>그 밖에 할 일이 없어진 턴이나, 선출상 어찌할 수 없는 상대에게도 절대영도를 연타했습니다.</li>
+    <li>하마돈이 교체로 들어오는 일은 5번에 1번쯤 있었고, 작성자는 "그게 되긴 하는구나"라고 덧붙였습니다(원문 "カババック"의 해석, 확인 필요).</li>
+    <li>도구는 원문에 적혀 있지 않습니다. 구성 과정에서 "배바닐라는 녹지않는얼음 채용률이 높다"고만 언급했고, 이 개체가 무엇을 들었는지는 밝히지 않았습니다.</li>
+    <li>배분 의도는 원문에 따로 없습니다.</li>
+  </ul></div>
+</article>
+
+<!-- 3. 메가갸라도스 -->
+<article class="mon">
+  <div class="mon-head">
+    <span class="no">No.130</span><h3><img class="pkicon" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10041.png" alt="" loading="lazy">메가갸라도스 (암컷)</h3><span class="badge">에이스 1</span>
+    <span class="types"><span class="type" style="background:var(--t-water)">물</span><span class="type" style="background:var(--t-dark)">악</span></span>
+    <div class="meta"><span>도구 <b>갸라도스나이트</b></span><span>특성 <b>위협 → 틀깨기</b></span><span>성격 <b>고집</b> (공격↑ 특공↓)</span></div>
+  </div>
+  <div class="mon-body">
+    <div class="stats">
+      <div class="stat hdr"><span></span><span class="v">메가 전</span><span class="v">메가 후</span><span>포인트</span><span></span></div>
+      <div class="stat"><span class="k">HP</span><span class="v dim">179</span><span class="v">179</span><span class="bar"><i style="width:28.1%"></i></span><span class="p">9</span></div>
+      <div class="stat"><span class="k">공격</span><span class="v dim">193</span><span class="v up">226</span><span class="bar"><i style="width:96.9%"></i></span><span class="p">31</span></div>
+      <div class="stat"><span class="k">방어</span><span class="v dim">99</span><span class="v">129</span><span class="bar"><i style="width:0"></i></span><span class="p">0</span></div>
+      <div class="stat"><span class="k">특공</span><span class="v dim">72</span><span class="v down">81</span><span class="bar"><i style="width:0"></i></span><span class="p">0</span></div>
+      <div class="stat"><span class="k">특방</span><span class="v dim">120</span><span class="v">150</span><span class="bar"><i style="width:0"></i></span><span class="p">0</span></div>
+      <div class="stat"><span class="k">스피드</span><span class="v dim">127</span><span class="v">127</span><span class="bar"><i style="width:81.25%"></i></span><span class="p">26</span></div>
+    </div>
+    <div class="moves">
+      <div class="move"><span class="type" style="background:var(--t-ground)">땅</span>지진<span class="pp">PP 12</span></div>
+      <div class="move"><span class="type" style="background:var(--t-grass)">풀</span>파워휩<span class="pp">PP 12</span></div>
+      <div class="move"><span class="type" style="background:var(--t-ice)">얼음</span>얼음엄니<span class="pp">PP 16</span></div>
+      <div class="move"><span class="type" style="background:var(--t-dragon)">드래곤</span>용의춤<span class="pp">PP 20</span></div>
+    </div>
+  </div>
+  <div class="aim"><dl>
+    <dt>H</dt><dd>남은 포인트입니다.</dd>
+    <dt>A</dt><dd>최대한 많이 줬습니다.</dd>
+    <dt>S</dt><dd>용의춤 2번(스피드 2랭크 상승) 뒤에 최속 구애스카프 한카리아스를 앞지릅니다.</dd>
+  </dl></div>
+  <div class="desc"><ul>
+    <li>첫 번째 에이스입니다. 최종일이 가까워질수록 하마돈·보만다·타부자고 구성이 줄어서 선출률은 그리 높지 않았습니다.</li>
+    <li>다만 벽의 지원을 받은 갸라도스의 쓸어 담는 성능은 매우 높아서, 제대로 전개한 판은 대부분 이겼습니다.</li>
+    <li>전개 파티를 쓸 때 성가신 따라큐를 어느 정도 무시할 수 있다는 점도 높이 평가했습니다.</li>
+  </ul></div>
+</article>
+
+<!-- 4. 메가루카리오Z -->
+<article class="mon">
+  <div class="mon-head">
+    <span class="no">No.448</span><h3><img class="pkicon" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10310.png" alt="" loading="lazy">메가루카리오Z (수컷)</h3><span class="badge">에이스 2</span>
+    <span class="types"><span class="type" style="background:var(--t-fight)">격투</span><span class="type" style="background:var(--t-steel)">강철</span></span>
+    <div class="meta"><span>도구 <b>루카리오나이트Z</b></span><span>특성 <b>정신력 → 파동의방호 (확인 필요)</b></span><span>성격 <b>겁쟁이</b> (스피드↑ 공격↓)</span></div>
+  </div>
+  <div class="mon-body">
+    <div class="stats">
+      <div class="stat hdr"><span></span><span class="v">메가 전</span><span class="v">메가 후</span><span>포인트</span><span></span></div>
+      <div class="stat"><span class="k">HP</span><span class="v dim">147</span><span class="v">147</span><span class="bar"><i style="width:6.25%"></i></span><span class="p">2</span></div>
+      <div class="stat"><span class="k">공격</span><span class="v dim">117</span><span class="v down">108</span><span class="bar"><i style="width:0"></i></span><span class="p">0</span></div>
+      <div class="stat"><span class="k">방어</span><span class="v dim">90</span><span class="v">90</span><span class="bar"><i style="width:0"></i></span><span class="p">0</span></div>
+      <div class="stat"><span class="k">특공</span><span class="v dim">167</span><span class="v">216</span><span class="bar"><i style="width:100%"></i></span><span class="p">32</span></div>
+      <div class="stat"><span class="k">특방</span><span class="v dim">90</span><span class="v">90</span><span class="bar"><i style="width:0"></i></span><span class="p">0</span></div>
+      <div class="stat"><span class="k">스피드</span><span class="v dim">156</span><span class="v up">223</span><span class="bar"><i style="width:100%"></i></span><span class="p">32</span></div>
+    </div>
+    <div class="moves">
+      <div class="move"><span class="type" style="background:var(--t-fight)">격투</span>파동탄<span class="pp">PP 20</span></div>
+      <div class="move"><span class="type" style="background:var(--t-steel)">강철</span>러스터캐논<span class="pp">PP 12</span></div>
+      <div class="move"><span class="type" style="background:var(--t-dark)">악</span>악의파동<span class="pp">PP 16</span></div>
+      <div class="move"><span class="type" style="background:var(--t-dark)">악</span>나쁜음모<span class="pp">PP 20</span></div>
+    </div>
+  </div>
+  <div class="desc"><ul>
+    <li>두 번째 에이스입니다. 갸라도스를 별로 내지 못해서 상대적으로 선출 횟수가 많아졌습니다. 무난하게 강했습니다.</li>
+    <li>다만 벽을 포함해도 내구가 형편없어서 정말 믿기 어려웠다고 합니다.</li>
+    <li>배분 의도는 원문에 따로 없습니다(특공·스피드 풀 배분).</li>
+  </ul></div>
+</article>
+
+<!-- 5. 메가리자몽X -->
+<article class="mon">
+  <div class="mon-head">
+    <span class="no">No.6</span><h3><img class="pkicon" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10034.png" alt="" loading="lazy">메가리자몽X (수컷)</h3><span class="badge">에이스 3</span>
+    <span class="types"><span class="type" style="background:var(--t-fire)">불꽃</span><span class="type" style="background:var(--t-dragon)">드래곤</span></span>
+    <div class="meta"><span>도구 <b>리자몽나이트X</b></span><span>특성 <b>맹화 → 단단한발톱</b></span><span>성격 <b>명랑</b> (스피드↑ 특공↓)</span></div>
+  </div>
+  <div class="mon-body">
+    <div class="stats">
+      <div class="stat hdr"><span></span><span class="v">메가 전</span><span class="v">메가 후</span><span>포인트</span><span></span></div>
+      <div class="stat"><span class="k">HP</span><span class="v dim">171</span><span class="v">171</span><span class="bar"><i style="width:56.25%"></i></span><span class="p">18</span></div>
+      <div class="stat"><span class="k">공격</span><span class="v dim">130</span><span class="v">176</span><span class="bar"><i style="width:81.25%"></i></span><span class="p">26</span></div>
+      <div class="stat"><span class="k">방어</span><span class="v dim">98</span><span class="v">131</span><span class="bar"><i style="width:0"></i></span><span class="p">0</span></div>
+      <div class="stat"><span class="k">특공</span><span class="v dim">116</span><span class="v down">135</span><span class="bar"><i style="width:0"></i></span><span class="p">0</span></div>
+      <div class="stat"><span class="k">특방</span><span class="v dim">105</span><span class="v">105</span><span class="bar"><i style="width:0"></i></span><span class="p">0</span></div>
+      <div class="stat"><span class="k">스피드</span><span class="v dim">156</span><span class="v up">156</span><span class="bar"><i style="width:68.75%"></i></span><span class="p">22</span></div>
+    </div>
+    <div class="moves">
+      <div class="move"><span class="type" style="background:var(--t-fire)">불꽃</span>플레어드라이브<span class="pp">PP 16</span></div>
+      <div class="move"><span class="type" style="background:var(--t-dragon)">드래곤</span>드래곤클로<span class="pp">PP 16</span></div>
+      <div class="move"><span class="type" style="background:var(--t-flying)">비행</span>날개쉬기<span class="pp">PP 8</span></div>
+      <div class="move"><span class="type" style="background:var(--t-dragon)">드래곤</span>용의춤<span class="pp">PP 20</span></div>
+    </div>
+  </div>
+  <div class="desc"><ul>
+    <li>세 번째 에이스입니다. 다른 에이스와 달리 스텔스록에 HP가 절반 깎이는 점이 걸려서 초반에는 별로 내지 않았습니다.</li>
+    <li>생각보다 잘 통한다는 것을 알게 되어 막판에는 꽤 자주 냈습니다.</li>
+    <li>날개쉬기는 "리자몽은 HP를 관리하지 못한다"고 착각한 상대를 응징할 수 있어 강했습니다.</li>
+    <li>배분 의도는 원문에 따로 없습니다.</li>
+  </ul></div>
+</article>
+
+<!-- 6. 메가핫삼 -->
+<article class="mon">
+  <div class="mon-head">
+    <span class="no">No.212</span><h3><img class="pkicon" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10046.png" alt="" loading="lazy">메가핫삼 (수컷)</h3><span class="badge">에이스 4</span>
+    <span class="types"><span class="type" style="background:var(--t-bug)">벌레</span><span class="type" style="background:var(--t-steel)">강철</span></span>
+    <div class="meta"><span>도구 <b>핫삼나이트</b></span><span>특성 <b>테크니션</b></span><span>성격 <b>고집</b> (공격↑ 특공↓)</span></div>
+  </div>
+  <div class="mon-body">
+    <div class="stats">
+      <div class="stat hdr"><span></span><span class="v">메가 전</span><span class="v">메가 후</span><span>포인트</span><span></span></div>
+      <div class="stat"><span class="k">HP</span><span class="v dim">175</span><span class="v">175</span><span class="bar"><i style="width:93.75%"></i></span><span class="p">30</span></div>
+      <div class="stat"><span class="k">공격</span><span class="v dim">192</span><span class="v up">214</span><span class="bar"><i style="width:78.1%"></i></span><span class="p">25</span></div>
+      <div class="stat"><span class="k">방어</span><span class="v dim">130</span><span class="v">170</span><span class="bar"><i style="width:31.25%"></i></span><span class="p">10</span></div>
+      <div class="stat"><span class="k">특공</span><span class="v dim">67</span><span class="v down">76</span><span class="bar"><i style="width:0"></i></span><span class="p">0</span></div>
+      <div class="stat"><span class="k">특방</span><span class="v dim">101</span><span class="v">121</span><span class="bar"><i style="width:3.1%"></i></span><span class="p">1</span></div>
+      <div class="stat"><span class="k">스피드</span><span class="v dim">85</span><span class="v">95</span><span class="bar"><i style="width:0"></i></span><span class="p">0</span></div>
+    </div>
+    <div class="moves">
+      <div class="move"><span class="type" style="background:var(--t-steel)">강철</span>불릿펀치<span class="pp">PP 20</span></div>
+      <div class="move"><span class="type" style="background:var(--t-dark)">악</span>깜짝베기<span class="pp">PP 20</span></div>
+      <div class="move"><span class="type" style="background:var(--t-ghost)">고스트</span>저주<span class="pp">PP 12</span></div>
+      <div class="move"><span class="type" style="background:var(--t-flying)">비행</span>날개쉬기<span class="pp">PP 8</span></div>
+    </div>
+  </div>
+  <div class="aim"><dl>
+    <dt>차이</dt><dd>원문 본문은 "메가핫삼" 항목에 175-192-130-×-101-85를 적었는데, 이는 스크린샷의 메가진화 전 수치와 같습니다. 메가 후 수치는 원문에 없어 종족값과 포인트로 계산해 넣었습니다.</dd>
+  </dl></div>
+  <div class="desc"><ul>
+    <li>네 번째 에이스입니다. 메타그로스가 있는 파티를 상대로 일해 줄 자리입니다.</li>
+    <li>낸 판에서는 제법 강했지만 그다지 믿음이 가지 않아 선출률은 가장 낮았습니다. 작성자는 재검토가 필요한 자리일지도 모른다고 했습니다.</li>
+    <li>배분 의도는 원문에 따로 없습니다.</li>
+  </ul></div>
+</article>
+
+<h2>기본 선출</h2>
+<div class="selections">
+  <div class="sel"><div class="lineup">한카리아스 + 배바닐라 + 잘 통하는 에이스</div><p>모든 판을 이 선출로 냈습니다. 한카리아스가 선봉으로 설치 기술을 깔고, 배바닐라가 오로라베일을 친 뒤, 상대 파티에 가장 잘 통하는 메가 에이스 한 마리가 마무리합니다.</p></div>
+</div>
+
+<h2>간단하게 포켓몬 하기 (작성자의 생각)</h2>
+<ul>
+  <li>레귤레이션 M-C에서 파티 소개 글을 나름대로 제대로 읽어 봤습니다. 그 결과 순위가 아무리 높은 파티라도 강하다고 느낄 수는 있어도 완벽하다고 부를 만한 파티는 없고, 다들 적당히 타협하며 하고 있다고 느꼈습니다.</li>
+  <li>그래서 이번 시즌은 어려운 생각을 하지 않고 자기가 하고 싶은 것을 밀어붙이는 파티를 쓰기로 했습니다.</li>
+  <li>선출 수 읽기와 서로의 선택이 맞물리는 운은 아무리 노력해도 0으로 만들 수 없다고 봅니다. 다만 리자몽·루카리오·핫삼·배바닐라처럼 선출 압박이 큰 포켓몬을 나란히 세워 상대에게 대응을 강요할 수 있습니다.</li>
+  <li>선출이 어긋나도 억지로 해결할 수 있는 요소(이 파티에서는 배바닐라의 절대영도)를 넣어, 이길 가능성이 전혀 없는 판을 최대한 없앴습니다.</li>
+  <li>그 위에서 자기가 하려는 일을 일방적으로 통과시키면, 맞물림과 선출 수 읽기를 어느 정도 줄일 수 있었다고 봅니다.</li>
+  <li>이 파티가 강하냐고 하면 전혀 그렇지 않다고 합니다. 다만 포켓몬을 너무 어렵게 생각하는 사람이 많다고 느껴서, 이런 접근도 있다는 이야기로 글을 썼다고 했습니다.</li>
+</ul>
+
+<h2>결과</h2>
+<ul>
+  <li>시즌 M-8 싱글배틀 최종 <b>158위</b>, 최종 레이트 <b>2281.041</b>입니다. 트레이너 이름은 "おはよう！"입니다.</li>
+  <li>순위·레이트·트레이너 이름은 pokedb 기록 기준입니다. 원문 본문에는 결과 화면과 순위 언급이 없습니다.</li>
+</ul>
+
+<h2>용어 메모</h2>
+<dl class="gloss">
+  <dt>전개 파티 (展開構築)</dt><dd>설치 기술·벽 등으로 판을 만든 뒤 에이스를 통과시키는 파티</dd>
+  <dt>대면 파티 (対面構築) / 사이클 (サイクル)</dt><dd>교체 없이 1대1 대면으로 싸우는 파티 / 교체전</dd>
+  <dt>맞물림 (噛み合い)</dt><dd>서로의 선택이 우연히 맞아떨어져 유불리가 갈리는 요소</dd>
+  <dt>카바만다서프고 (カバマンダサーフゴー)</dt><dd>하마돈·보만다·타부자고 구성</dd>
+  <dt>벽 (壁)</dt><dd>리플렉터·빛의장막·오로라베일</dd>
+  <dt>기점 회피 (起点回避)</dt><dd>상대가 이쪽을 랭크업 발판으로 삼지 못하게 막는 것</dd>
+  <dt>아토나게 (あと投げ)</dt><dd>교체로 내보내기</dd>
+  <dt>일반 포켓몬 (一般ポケモン)</dt><dd>메가진화하지 않는 포켓몬</dd>
+  <dt>스테로 / 마키비시 / 류마이 (ステロ / 撒き菱 / 竜舞)</dt><dd>스텔스록 / 압정뿌리기 / 용의춤</dd>
+  <dt>타스키 / 도라테 / 레이도 (襷 / ドラテ / 零度)</dt><dd>기합의띠 / 드래곤테일 / 절대영도</dd>
+  <dt>아로큐 / 론게 / 리자Y (アロキュウ / ロンゲ / リザY)</dt><dd>알로라 나인테일 / 오롱털 / 메가리자몽Y</dd>
+  <dt>아시레 / 카바 / 그로스 (アシレ / カバ / グロス)</dt><dd>누리레느 / 하마돈 / 메타그로스</dd>
+  <dt>스카가브 (スカガフ, 원문 표기)</dt><dd>구애스카프 한카리아스. 보통 "スカガブ"로 씁니다.</dd>
+  <dt>鈍い</dt><dd>기술 저주(のろい)를 한자로 적은 표기</dd>
+  <dt>행동 보장 (行動保証)</dt><dd>한 번은 확실히 행동할 수 있음</dd>
+  <dt>턴 말리기 (ターンを枯らす)</dt><dd>방어·교체 등으로 벽이 유지되는 턴을 소모시키는 것</dd>
+  <dt>뽑기 성능 (抜き性能)</dt><dd>남은 상대를 연달아 쓰러뜨리는 성능</dd>
+  <dt>선출 압박 (選出圧)</dt><dd>파티에 있는 것만으로 상대 선출을 제한하는 힘</dd>
+  <dt>심의 자리 (審議枠)</dt><dd>바꿀지 재검토해야 하는 자리</dd>
+  <dt>C32</dt><dd>특공에 포인트 32를 준 배분</dd>
+  <dt>준속 / 최속</dt><dd>무보정 성격 + 스피드 풀 배분 / 스피드 상승 성격 + 스피드 풀 배분</dd>
+  <dt>カババック (확인 필요)</dt><dd>하마돈으로 교체해 들어오는 것으로 해석했습니다.</dd>
+  <dt>파동의방호 (波動の防護, 확인 필요)</dt><dd>메가루카리오Z의 특성. 공식 이름표에 없어 원문 표기를 병기했습니다.</dd>
+</dl>
+
+<footer>원문: <a href="https://note.com/maggyo_maggyo_/n/nb8d9e5cee87a">note.com 「簡単にポケモンをする」 (ノートちゃん)</a>. 실수치·포인트·성격 보정·기술·PP·특성·성별은 원문 스테이터스 화면 스크린샷 6장과 대조했습니다. 순위·레이트는 pokedb 기록 기준입니다. 메가갸라도스·메가루카리오Z·메가리자몽X의 메가 후 수치는 원문 본문 기준이고, 원문이 "×"로 적은 능력치(메가갸라도스·메가리자몽X의 특공, 메가루카리오Z의 공격)와 메가핫삼의 메가 후 수치는 종족값과 포인트로 계산했습니다. 메가스톤 이름은 원문에 없어 메가진화 형태에 맞춰 적었습니다.</footer>
+</div>
+</body>
+</html>
