@@ -1510,5 +1510,17 @@
   "status": "ok",
   "file": "parties/hangure_hamutaro-M8-party.html",
   "at": "2026-12-03T12:36:29"
+ },
+ "https://note.com/pokemons2/n/n0486fb758a66": {
+  "tries": 0,
+  "status": "ok",
+  "file": "parties/morgan-M8-party.html",
+  "at": "2026-12-03T14:41:47"
+ },
+ "https://koh-pk.hatenadiary.jp/entry/2026/12/03/123744": {
+  "tries": 0,
+  "status": "ok",
+  "file": "parties/koh-pk-M8-party.html",
+  "at": "2026-12-03T14:42:24"
  }
 }
