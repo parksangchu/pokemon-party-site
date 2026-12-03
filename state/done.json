@@ -1558,5 +1558,29 @@
   "status": "ok",
   "file": "parties/kabigon123456ab-M8-party.html",
   "at": "2026-12-03T19:02:45"
+ },
+ "https://eff4dckeqm1cwsf.hatenablog.com/entry/2026/12/03/200535": {
+  "tries": 0,
+  "status": "ok",
+  "file": "parties/badocho-M8-party.html",
+  "at": "2026-12-03T21:08:41"
+ },
+ "https://sso-061.hatenablog.com/entry/2026/12/03/204950": {
+  "tries": 0,
+  "status": "ok",
+  "file": "parties/sso_061-M8-party.html",
+  "at": "2026-12-03T21:09:19"
+ },
+ "https://pokesol.app/u/ataka_negao/articles/eb728e1ff239c073": {
+  "tries": 0,
+  "status": "ok",
+  "file": "parties/ataka_negao-M8-party.html",
+  "at": "2026-12-03T21:12:44"
+ },
+ "https://iapokemiku.hatenablog.com/entry/2026/12/03/192027": {
+  "tries": 0,
+  "status": "ok",
+  "file": "parties/iapokemiku-M8-party.html",
+  "at": "2026-12-03T21:13:43"
  }
 }
