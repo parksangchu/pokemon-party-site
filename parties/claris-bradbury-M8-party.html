@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>아마유(あまゆ) M-8 41위 파티</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;600;800&family=IBM+Plex+Sans+KR:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: 좁은 본문 컬럼 + 포켓몬별 카드(기본정보 | 실수치·포인트 막대 | 기술) */
+:root{
+  --bg:#f3f2f7; --surface:#ffffff; --ink:#1d1b29; --muted:#625e78; --line:#dddbe7;
+  --accent:#5b3fd0; --accent-soft:#ece7ff; --bar:#f08a24; --bar-bg:#e6e4ee;
+  --up:#d6336c; --down:#2f7bd6;
+  --display:"Gothic A1","Apple SD Gothic Neo",sans-serif;
+  --body:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  /* 타입 색 */
+  --t-ghost:#6d5a9e; --t-poison:#9b46c2; --t-ice:#3fb8d6; --t-dark:#4a3f3a; --t-psychic:#e8456f;
+  --t-fire:#e5482f; --t-normal:#9a9a8a; --t-water:#3a86e0; --t-fairy:#e57bd8; --t-ground:#a7672c;
+  --t-dragon:#4c57d6; --t-rock:#b0a571; --t-steel:#5c9eb0; --t-fight:#ee7b14; --t-bug:#8aa324;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#14131b; --surface:#1d1b27; --ink:#ecebf4; --muted:#a29fb8; --line:#33303f;
+    --accent:#a996ff; --accent-soft:#2a2442; --bar:#f59a3c; --bar-bg:#2d2b39; --up:#ff6f9a; --down:#6aaeff;
+    color-scheme:dark; }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 var(--body);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:980px;margin:0 auto;padding-block:40px 80px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;line-height:1.3;margin:0}
+h1{font-size:clamp(26px,4vw,36px);font-weight:800}
+h2{font-size:22px;font-weight:800;margin-top:48px;margin-bottom:16px;padding-bottom:8px;border-bottom:2px solid var(--ink)}
+h3{font-size:16px;font-weight:600;margin:18px 0 6px}
+p{margin:0 0 10px}
+ul{margin:0 0 10px;padding-left:20px}
+li{margin:2px 0}
+a{color:var(--accent)}
+.eyebrow{font:600 12px/1 var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
+.lede{color:var(--muted);max-width:68ch;margin-top:12px}
+.result{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.chip{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:13px}
+.chip b{display:block;font:600 18px/1.2 var(--display)}
+.note{background:var(--accent-soft);border-radius:8px;padding:12px 14px;font-size:14px;margin-top:16px}
+.tbl-wrap{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--muted);font-size:12px;letter-spacing:.04em;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+.steps{display:grid;gap:14px}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.step h3{margin-top:0}
+/* 포켓몬 카드 */
+.mon{background:var(--surface);border:1px solid var(--line);border-radius:12px;margin-bottom:22px;overflow:hidden}
+.mon-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:14px 18px;border-bottom:1px solid var(--line)}
+.mon-head .no{font:500 12px var(--mono);color:var(--muted)}
+.mon-head h3{margin:0;font-size:20px;font-weight:800}
+.types{display:flex;gap:4px}
+.type{font:600 11px/1 var(--display);color:#fff;padding:4px 7px;border-radius:4px}
+.meta{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--muted);width:100%}
+.meta b{color:var(--ink);font-weight:600}
+.mon-body{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:0}
+.stats{padding:14px 18px;border-right:1px solid var(--line)}
+.moves{padding:14px 18px}
+.stat{display:grid;grid-template-columns:48px 44px 44px minmax(0,1fr) 26px;align-items:center;gap:8px;font-size:13px;padding:3px 0;font-variant-numeric:tabular-nums}
+.stat .k{color:var(--muted)}
+.stat .v{font-family:var(--mono);text-align:right}
+.stat .v.dim{color:var(--muted)}
+.stat .bar{height:7px;background:var(--bar-bg);border-radius:4px;overflow:hidden}
+.stat .bar i{display:block;height:100%;background:var(--bar);border-radius:4px}
+.stat .p{font-family:var(--mono);text-align:right}
+.stat.hdr{font-size:11px;color:var(--muted);letter-spacing:.03em}
+.up{color:var(--up)} .down{color:var(--down)}
+.move{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.move:last-child{border-bottom:0}
+.move .type{min-width:44px;text-align:center}
+.move .pp{margin-left:auto;font:500 12px var(--mono);color:var(--muted)}
+.aim{padding:12px 18px;border-top:1px solid var(--line);font-size:14px;background:color-mix(in srgb,var(--accent-soft) 45%,transparent)}
+.aim dt{font-weight:600;font-size:12px;color:var(--accent);letter-spacing:.04em}
+.aim dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px}
+.aim dd{margin:0}
+.desc{padding:14px 18px;border-top:1px solid var(--line);font-size:14.5px}
+.desc ul{max-width:72ch}
+.badge{display:inline-block;font:600 11px/1 var(--display);background:var(--accent);color:var(--surface);padding:4px 7px;border-radius:4px;vertical-align:2px;margin-left:4px}
+.selections{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.sel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.sel .lineup{font:700 15px var(--display);margin-bottom:4px}
+.sel p{font-size:13.5px;color:var(--muted);margin:0}
+dl.gloss{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 16px;margin:0;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 18px;font-size:14px}
+dl.gloss dt{font-weight:600}
+dl.gloss dd{margin:0;color:var(--muted)}
+footer{margin-top:48px;font-size:13px;color:var(--muted)}
+@media (max-width:720px){
+  .mon-body{grid-template-columns:1fr}
+  .stats{border-right:0;border-bottom:1px solid var(--line)}
+  dl.gloss{grid-template-columns:1fr}
+  dl.gloss dd{margin-bottom:6px}
+}
+</style>
+<style id="pkicon-css">.pkicon{width:40px;height:40px;image-rendering:pixelated;vertical-align:middle;margin:-8px 2px -8px -6px}.mon-head .pkicon{width:56px;height:56px;margin:-12px 4px -12px -8px}</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="eyebrow">포켓몬 챔피언스 · 랭크배틀 싱글</div>
+  <h1>아마유(あまゆ)의 시즌 M-8 최종 41위 파티</h1>
+  <p class="lede">일본 유저 Claris_bradbury의 글을 한국어판 용어 기준으로 정리했습니다. 선봉 한카리아스가 스텔스록과 압정뿌리기를 깔고, 메가진화 포켓몬(메가앱솔Z 또는 메가플라엣테)을 거쳐 고속이동 대쓰여너로 마무리하는 전개 파티입니다. 작성자는 같은 축으로 먼슬리 챌린지에서도 최종 7위를 했다고 적었습니다.</p>
+  <div class="result">
+    <div class="chip">최종 순위<b>41위</b></div>
+    <div class="chip">최종 레이트<b>2359.356</b></div>
+    <div class="chip">시즌 / 룰<b>M-8 / 싱글</b></div>
+    <div class="chip">기간<b>2026.11.04 ~ 12.02</b></div>
+    <div class="chip">먼슬리 챌린지<b>7위 · 1830.759</b></div>
+  </div>
+  <div class="note">원문은 결과 화면 두 장과 몇 줄짜리 메모로 된 짧은 글입니다. <b>특성·성격·실수치·포인트·기술 구성 전체는 원문에 없어</b> 이 문서에도 싣지 않았습니다. 아래 표의 도구는 결과 화면의 도구 아이콘을 읽은 것이고, "형태" 칸은 원문이 직접 적은 내용만 옮겼습니다.</div>
+</header>
+
+<h2>파티 한눈에 보기</h2>
+<div class="tbl-wrap">
+<table>
+  <thead><tr><th>#</th><th>포켓몬</th><th>닉네임</th><th>도구</th><th>원문이 밝힌 형태</th></tr></thead>
+  <tbody>
+    <tr><td>1</td><td><img class="pkicon" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10307.png" alt="" loading="lazy"><b>메가앱솔Z</b> ♀</td><td>デスあゆみん</td><td>앱솔나이트Z</td><td>HP·특방 위주 배분(원문 "HD")</td></tr>
+    <tr><td>2</td><td><img class="pkicon" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/445.png" alt="" loading="lazy"><b>한카리아스</b> ♂</td><td>えびフライ</td><td>자뭉열매</td><td>선봉. 스텔스록 + 압정뿌리기</td></tr>
+    <tr><td>3</td><td><img class="pkicon" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/876.png" alt="" loading="lazy"><b>에써르</b> ♂</td><td>イエッサン</td><td>기합의띠</td><td>기합의띠형</td></tr>
+    <tr><td>4</td><td><img class="pkicon" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/902.png" alt="" loading="lazy"><b>대쓰여너</b> ♂</td><td>あじフライ</td><td>저주의부적</td><td>고속이동. 전개의 마무리 담당</td></tr>
+    <tr><td>5</td><td><img class="pkicon" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/823.png" alt="" loading="lazy"><b>아머까오</b> ♂</td><td>ささみフライ</td><td>먹다남은음식</td><td>대타출동 + 벌크업</td></tr>
+    <tr><td>6</td><td><img class="pkicon" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10296.png" alt="" loading="lazy"><b>메가플라엣테</b> ♀</td><td>ポテトフライ</td><td>플라베베나이트</td><td>개척하기 채용</td></tr>
+  </tbody>
+</table>
+</div>
+<div class="note">
+  <ul style="margin:0">
+    <li>앱솔의 메가스톤은 아이콘만으로는 종류를 구분하지 못했습니다. 원문이 "アブソルZ"라고 적었고 pokedb 기록도 메가앱솔Z이므로 앱솔나이트Z로 적었습니다.</li>
+    <li>한카리아스의 자뭉열매, 대쓰여너의 저주의부적은 원문 본문에 언급이 없고 아이콘으로만 확인한 도구입니다.</li>
+    <li>플라엣테의 메가스톤은 공식 이름표(PokeAPI) 표기인 "플라베베나이트"로 적었습니다(원문 표기 フラエッテナイト). 이 사이트의 다른 문서는 "플라엣테나이트"로 적은 경우가 많습니다.</li>
+  </ul>
+</div>
+
+<h2>기본 전개</h2>
+<div class="selections">
+  <div class="sel"><div class="lineup">① 한카리아스 (선봉)</div><p>스텔스록과 압정뿌리기를 깔아 뒤의 두 마리가 상대를 쓰러뜨릴 수 있는 체력 범위를 넓힙니다.</p></div>
+  <div class="sel"><div class="lineup">② 메가진화 포켓몬</div><p>원문은 "메가"라고만 적었습니다. 파티의 메가 후보는 메가앱솔Z와 메가플라엣테 두 마리이며, 상대에 따라 어느 쪽을 내는지는 원문에 없습니다.</p></div>
+  <div class="sel"><div class="lineup">③ 대쓰여너 (마무리)</div><p>고속이동으로 스피드를 올린 뒤 남은 상대를 정리합니다.</p></div>
+</div>
+
+<h2>개체별 메모</h2>
+<div class="steps">
+  <div class="step">
+    <h3>메가앱솔Z — HP·특방 배분</h3>
+    <p>원문은 "HD 앱솔Z"라고만 적었습니다. 작성자는 이번 시즌 <b>앱솔Z가 꽤 강했다</b>고 평가했습니다. 구체적인 포인트 수치와 기술은 원문에 없습니다.</p>
+  </div>
+  <div class="step">
+    <h3>한카리아스 — 스텔스록·압정뿌리기 선봉</h3>
+    <p>파티 전개의 출발점입니다. 도구는 결과 화면 아이콘 기준 자뭉열매입니다.</p>
+  </div>
+  <div class="step">
+    <h3>에써르 — 기합의띠</h3>
+    <p>원문은 "띠 에써르"라고만 적었습니다.</p>
+  </div>
+  <div class="step">
+    <h3>메가플라엣테 — 개척하기</h3>
+    <p>원문은 "개척하기 플라엣테"라고 적었습니다. 개척하기는 공격하면서 자신의 스피드를 1랭크 올리는 풀타입 기술입니다.</p>
+  </div>
+  <div class="step">
+    <h3>아머까오 — 먹다남은음식 + 대타출동 + 벌크업</h3>
+    <p>원문 표기는 "残飯身代わりビルドアマガ"입니다. 나머지 기술은 원문에 없습니다.</p>
+  </div>
+  <div class="step">
+    <h3>대쓰여너 — 고속이동</h3>
+    <p>전개의 마지막 순서입니다. 도구는 결과 화면 아이콘 기준 저주의부적입니다.</p>
+  </div>
+</div>
+
+<h2>먼슬리 챌린지 결과 (같은 축)</h2>
+<p>작성자는 먼슬리 챌린지에서도 같은 축을 써서 최종 7위를 했다고 적고 결과 화면을 올렸습니다.</p>
+<div class="result" style="margin:0 0 14px">
+  <div class="chip">대회<b>먼슬리 챌린지 시리즈</b></div>
+  <div class="chip">순위<b>7위</b></div>
+  <div class="chip">레이트<b>1830.759</b></div>
+  <div class="chip">기간<b>2026.11.20 11:00 ~ 11.23 10:59</b></div>
+</div>
+<div class="tbl-wrap">
+<table>
+  <thead><tr><th>포켓몬</th><th>닉네임</th><th>도구 (아이콘 판독)</th><th>M-8 파티와 비교</th></tr></thead>
+  <tbody>
+    <tr><td>블래키 ♂</td><td>★Night</td><td>먹다남은음식</td><td>먼슬리에만 있음</td></tr>
+    <tr><td>플라엣테 ♀</td><td>EMP-ERROR-</td><td>메가스톤 (플라베베나이트)</td><td>공통</td></tr>
+    <tr><td>브리두라스 ♂</td><td>ブリジュラス</td><td>레드카드</td><td>먼슬리에만 있음</td></tr>
+    <tr><td>한카리아스 ♀</td><td>EndOfTheSky</td><td>자뭉열매</td><td>공통 (도구 같음)</td></tr>
+    <tr><td>루카리오 ♂</td><td>ルカリオ</td><td>메가스톤 (종류는 아이콘으로 구분하지 못함)</td><td>먼슬리에만 있음</td></tr>
+    <tr><td>대쓰여너 ♂</td><td>FeLixMisery</td><td>저주의부적</td><td>공통 (도구 같음)</td></tr>
+  </tbody>
+</table>
+</div>
+<div class="note">먼슬리 결과 화면의 트레이너 이름은 <b>pokke359</b>, 팀 이름은 "Bloomy!"로 M-8 결과 화면(あまゆ)과 다릅니다. 닉네임과 성별도 달라 다른 개체입니다. 원문은 이 차이를 설명하지 않았습니다. 두 화면에서 겹치는 것은 한카리아스·플라엣테·대쓰여너 세 마리이므로, 작성자가 말한 "같은 축"은 이 세 마리로 보입니다(정리자의 해석).</div>
+
+<h2>결과와 소감</h2>
+<ul>
+  <li>시즌 M-8 싱글배틀, 2026.11.04 ~ 12.02 10:59. 챔피언 클래스 <b>41위</b>, 최종 레이트 <b>2359.356</b>입니다. 트레이너 이름은 "あまゆ", 팀 이름은 "チーム2"입니다.</li>
+  <li>레이트가 아주 빠르게 오르고 생각할 것이 적어 쓰기 편한 파티였다고 했습니다.</li>
+  <li>사흘 동안 레이트를 올려 두 자리 순위에 들어간 뒤 거기서 시즌을 마쳤습니다.</li>
+  <li>Twitter에서 로그아웃하고 보지 않은 덕분에 스트레스 없이 랭크배틀을 돌릴 수 있어 좋았다고 했습니다. 봐서 좋을 것이 없고 SNS는 독이라고 생각한다고 적었습니다. 미소녀 일러스트를 볼 수 없는 것만 아쉽다고 덧붙였습니다.</li>
+  <li>앞으로도 같은 자세로, 할 수 있을 것 같을 때만 즐기고 잘 안 풀려도 낙담하지 않는 방식으로 하고 싶다고 했습니다.</li>
+  <li>Twitter를 보고 있으면 한 번 이기지 못한 것만으로도 지나치게 우울해진다며 "맹독"이라고 표현했고, 승인 욕구와 자기 과시욕은 해악일 뿐이라고 적었습니다.</li>
+  <li>공개적으로 결과를 알릴 생각이 전혀 없어 이 글을 보는 사람은 거의 없겠지만, 궁금한 점이 있으면 Discord(actor0451)로 연락해 달라고 했습니다.</li>
+</ul>
+
+<h2>용어 메모</h2>
+<dl class="gloss">
+  <dt>스테마키 가부 (ステまきガブ)</dt><dd>스텔스록과 압정뿌리기를 까는 한카리아스</dd>
+  <dt>초수 (初手)</dt><dd>선봉. 첫 번째로 내보내는 포켓몬</dd>
+  <dt>HD</dt><dd>HP와 특방에 포인트를 준 배분</dd>
+  <dt>타스키 (襷)</dt><dd>기합의띠</dd>
+  <dt>쿠사와케 (草分け)</dt><dd>개척하기</dd>
+  <dt>잔반 (残飯)</dt><dd>먹다남은음식</dd>
+  <dt>미가와리 빌드 아마가 (身代わりビルドアマガ)</dt><dd>대타출동과 벌크업을 쓰는 아머까오</dd>
+  <dt>먼슬리 (マンスリー)</dt><dd>먼슬리 챌린지 시리즈. 며칠 동안 열리는 월간 대회</dd>
+  <dt>같은 축 (同じ軸)</dt><dd>파티의 중심이 되는 포켓몬 조합이 같다는 뜻</dd>
+  <dt>모구루 (潜る)</dt><dd>랭크배틀을 돌리는 것</dd>
+  <dt>두 자리 (2桁)</dt><dd>순위 10~99위</dd>
+</dl>
+
+<footer>원문: <a href="https://claris-bradbury.hatenablog.com/entry/2026/12/03/M-8_%E6%9C%80%E7%B5%8241%E4%BD%8D/%E3%83%9E%E3%83%B3%E3%82%B9%E3%83%AA%E3%83%BC%E6%9C%80%E7%B5%827%E4%BD%8D">claris-bradbury.hatenablog.com (2026-12-03)</a>. 순위·레이트·기간·도구는 원문 스크린샷과 대조했습니다.</footer>
+</div>
+</body>
+</html>
