@@ -1600,5 +1600,11 @@
   "status": "ok",
   "file": "parties/fuuro_poke-M8-party.html",
   "at": "2026-12-03T22:23:07"
+ },
+ "https://isrs.hatenablog.com/entry/2026/12/03/2301": {
+  "tries": 0,
+  "status": "ok",
+  "file": "parties/isrs-M8-party.html",
+  "at": "2026-12-03T23:26:51"
  }
 }
