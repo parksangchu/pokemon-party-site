@@ -1,0 +1,518 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>hangure_hamutaro M-8 172위 파티</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;600;800&family=IBM+Plex+Sans+KR:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: 좁은 본문 컬럼 + 포켓몬별 카드(기본정보 | 실수치·포인트 막대 | 기술) */
+:root{
+  --bg:#f3f2f7; --surface:#ffffff; --ink:#1d1b29; --muted:#625e78; --line:#dddbe7;
+  --accent:#5b3fd0; --accent-soft:#ece7ff; --bar:#f08a24; --bar-bg:#e6e4ee;
+  --up:#d6336c; --down:#2f7bd6;
+  --display:"Gothic A1","Apple SD Gothic Neo",sans-serif;
+  --body:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  /* 타입 색 */
+  --t-ghost:#6d5a9e; --t-poison:#9b46c2; --t-ice:#3fb8d6; --t-dark:#4a3f3a; --t-psychic:#e8456f;
+  --t-fire:#e5482f; --t-normal:#9a9a8a; --t-water:#3a86e0; --t-fairy:#e57bd8; --t-ground:#a7672c;
+  --t-dragon:#4c57d6; --t-electric:#e0b21a; --t-rock:#b0a571; --t-steel:#5c9eb0; --t-fight:#ee7b14; --t-bug:#8aa324;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#14131b; --surface:#1d1b27; --ink:#ecebf4; --muted:#a29fb8; --line:#33303f;
+    --accent:#a996ff; --accent-soft:#2a2442; --bar:#f59a3c; --bar-bg:#2d2b39; --up:#ff6f9a; --down:#6aaeff;
+    color-scheme:dark; }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 var(--body);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:980px;margin:0 auto;padding-block:40px 80px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;line-height:1.3;margin:0}
+h1{font-size:clamp(26px,4vw,36px);font-weight:800}
+h2{font-size:22px;font-weight:800;margin-top:48px;margin-bottom:16px;padding-bottom:8px;border-bottom:2px solid var(--ink)}
+h3{font-size:16px;font-weight:600;margin:18px 0 6px}
+p{margin:0 0 10px}
+ul{margin:0 0 10px;padding-left:20px}
+li{margin:2px 0}
+a{color:var(--accent)}
+.eyebrow{font:600 12px/1 var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
+.lede{color:var(--muted);max-width:68ch;margin-top:12px}
+.result{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.chip{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:13px}
+.chip b{display:block;font:600 18px/1.2 var(--display)}
+.note{background:var(--accent-soft);border-radius:8px;padding:12px 14px;font-size:14px;margin-top:16px}
+.tbl-wrap{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--muted);font-size:12px;letter-spacing:.04em;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+.steps{display:grid;gap:14px}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.step h3{margin-top:0}
+/* 포켓몬 카드 */
+.mon{background:var(--surface);border:1px solid var(--line);border-radius:12px;margin-bottom:22px;overflow:hidden}
+.mon-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:14px 18px;border-bottom:1px solid var(--line)}
+.mon-head .no{font:500 12px var(--mono);color:var(--muted)}
+.mon-head h3{margin:0;font-size:20px;font-weight:800}
+.types{display:flex;gap:4px}
+.type{font:600 11px/1 var(--display);color:#fff;padding:4px 7px;border-radius:4px}
+.meta{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--muted);width:100%}
+.meta b{color:var(--ink);font-weight:600}
+.mon-body{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:0}
+.stats{padding:14px 18px;border-right:1px solid var(--line)}
+.moves{padding:14px 18px}
+.stat{display:grid;grid-template-columns:48px 44px 44px minmax(0,1fr) 26px;align-items:center;gap:8px;font-size:13px;padding:3px 0;font-variant-numeric:tabular-nums}
+.stat .k{color:var(--muted)}
+.stat .v{font-family:var(--mono);text-align:right}
+.stat .v.dim{color:var(--muted)}
+.stat .bar{height:7px;background:var(--bar-bg);border-radius:4px;overflow:hidden}
+.stat .bar i{display:block;height:100%;background:var(--bar);border-radius:4px}
+.stat .p{font-family:var(--mono);text-align:right}
+.stat.hdr{font-size:11px;color:var(--muted);letter-spacing:.03em}
+.up{color:var(--up)} .down{color:var(--down)}
+.move{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.move:last-child{border-bottom:0}
+.move .type{min-width:44px;text-align:center}
+.move .pp{margin-left:auto;font:500 12px var(--mono);color:var(--muted)}
+.aim{padding:12px 18px;border-top:1px solid var(--line);font-size:14px;background:color-mix(in srgb,var(--accent-soft) 45%,transparent)}
+.aim dt{font-weight:600;font-size:12px;color:var(--accent);letter-spacing:.04em}
+.aim dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px}
+.aim dd{margin:0}
+.desc{padding:14px 18px;border-top:1px solid var(--line);font-size:14.5px}
+.desc ul{max-width:72ch}
+.badge{display:inline-block;font:600 11px/1 var(--display);background:var(--accent);color:var(--surface);padding:4px 7px;border-radius:4px;vertical-align:2px;margin-left:4px}
+.selections{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.sel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.sel .lineup{font:700 15px var(--display);margin-bottom:4px}
+.sel p{font-size:13.5px;color:var(--muted);margin:0}
+dl.gloss{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 16px;margin:0;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 18px;font-size:14px}
+dl.gloss dt{font-weight:600}
+dl.gloss dd{margin:0;color:var(--muted)}
+footer{margin-top:48px;font-size:13px;color:var(--muted)}
+@media (max-width:720px){
+  .mon-body{grid-template-columns:1fr}
+  .stats{border-right:0;border-bottom:1px solid var(--line)}
+  dl.gloss{grid-template-columns:1fr}
+  dl.gloss dd{margin-bottom:6px}
+}
+</style>
+<style id="pkicon-css">.pkicon{width:40px;height:40px;image-rendering:pixelated;vertical-align:middle;margin:-8px 2px -8px -6px}.mon-head .pkicon{width:56px;height:56px;margin:-12px 4px -12px -8px}</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="eyebrow">포켓몬 챔피언스 · 랭크배틀 싱글</div>
+  <h1>半グレハム太郎(はんはむ)의 시즌 M-8 최종 172위 파티</h1>
+  <p class="lede">일본 유저 半グレハム太郎(한구레 하무타로, 트레이너 이름 はんはむ)의 note 글 「シーズンM-8 最終172位レート2278」을 한국어판 용어 기준으로 정리했습니다. 메가메타그로스와 메가갑주무사를 나란히 보여 줘 상대의 의식을 "강철 메가"에 쏠리게 한 뒤, 실제로는 특수형 메가한카리아스Z·풍선 누리레느·에이스번으로 싸우는 대면 위주 파티입니다. 작성자의 첫 챔피언 클래스이자 첫 파티 소개 글입니다.</p>
+  <div class="result">
+    <div class="chip">최종 순위<b>172위</b></div>
+    <div class="chip">최종 레이트<b>2278.071</b></div>
+    <div class="chip">시즌 / 룰<b>M-8 / 싱글</b></div>
+  </div>
+  <div class="note">챔피언스에서는 노력치가 <b>포인트제</b>입니다. 능력치 하나에 최대 32, 합계 66입니다. 아래 막대와 오른쪽 숫자가 그 포인트이고, 가운데 숫자가 실수치입니다. 한국어판 정식 명칭은 확인하지 못해 "포인트"로 적었습니다. 원문 이미지에는 메가 전 실수치만 있어, 메가 후 실수치는 계산·보충한 값입니다(각 카드 참고).</div>
+</header>
+
+<h2>파티 한눈에 보기</h2>
+<div class="tbl-wrap">
+<table>
+  <thead><tr><th>#</th><th>포켓몬</th><th>특성</th><th>도구</th><th>성격</th><th>기술</th></tr></thead>
+  <tbody>
+    <tr><td>1</td><td><img class="pkicon" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10076.png" alt="" loading="lazy"><b>메가메타그로스</b></td><td>클리어바디 → 단단한발톱</td><td>메타그로스나이트</td><td>고집</td><td>불릿펀치 / 사이코팽 / 지진 / 아이언롤러</td></tr>
+    <tr><td>2</td><td><img class="pkicon" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10316.png" alt="" loading="lazy"><b>메가갑주무사</b></td><td>위기회피 → 단단한발톱</td><td>갑주무사나이트</td><td>고집</td><td>흡혈 / 드릴라이너 / 아쿠아제트 / 보복</td></tr>
+    <tr><td>3</td><td><img class="pkicon" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10309.png" alt="" loading="lazy"><b>메가한카리아스Z</b></td><td>까칠한피부 → 부유</td><td>한카리아스나이트Z</td><td>겁쟁이</td><td>용의파동 / 파워젬 / 불대문자 / 대타출동</td></tr>
+    <tr><td>4</td><td><img class="pkicon" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/730.png" alt="" loading="lazy"><b>누리레느</b></td><td>급류</td><td>풍선</td><td>냉정</td><td>물거품아리아 / 아쿠아제트 / 퀵턴 / 문포스</td></tr>
+    <tr><td>5</td><td><img class="pkicon" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/815.png" alt="" loading="lazy"><b>에이스번</b></td><td>리베로</td><td>광각렌즈</td><td>고집</td><td>화염볼 / 무릎차기 / 더스트슈트 / 기습</td></tr>
+    <tr><td>6</td><td><img class="pkicon" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/1018.png" alt="" loading="lazy"><b>브리두라스</b></td><td>지구력</td><td>자뭉열매</td><td>조심</td><td>스텔스록 / 용의파동 / 10만볼트 / 울부짖기</td></tr>
+  </tbody>
+</table>
+</div>
+<p class="lede" style="margin-top:10px">표는 원문의 개체 소개 순서입니다. 성격은 원문 이미지의 보정 표시(상승·하락)로 판단했고, 누리레느의 냉정은 본문에도 적혀 있습니다. 메가 후 특성은 원문에 없어 사이트의 다른 문서 기준으로 적었습니다.</p>
+
+<h2>글 머리말</h2>
+<ul>
+  <li>작성자의 이름은 半グレハム太郎입니다. 포켓몬 챔피언스에서는 "半グレ"라는 단어가 금지어인 듯해서, 어쩔 수 없이 트레이너 이름 "はんはむ"으로 플레이한다고 했습니다.</li>
+  <li>평소에는 레이트 2000을 넘기면 그대로 방치합니다. 이번 시즌에는 일찍 시즌 중 챔피언 클래스에 올랐기 때문에 한번 노려 보자는 마음으로 시즌 막판까지 대전을 돌렸습니다.</li>
+  <li>첫 챔피언 클래스이고 처음 쓰는 파티 소개 글이니 너그럽게 봐 달라고 했습니다.</li>
+</ul>
+
+<h2>파티 콘셉트와 구성 경위</h2>
+<div class="steps">
+  <div class="step">
+    <h3>콘셉트: "강철타입 메가 자리에 의식을 집중시킨다"</h3>
+    <p>이 콘셉트 아래, 수 읽기 싸움을 되도록 줄인 대면 위주 파티를 의식해 짰습니다.</p>
+  </div>
+  <div class="step">
+    <h3>이로치 포켓몬만 쓴다는 원칙</h3>
+    <ul>
+      <li>작성자는 스스로 "사상이 강한 포켓몬 종교에 들어 있다"고 표현할 만큼, 이로치(색이 다른) 포켓몬만 씁니다. 준전설·금지 전설과 이로치가 없는 포켓몬은 예외입니다.</li>
+      <li>메가갑주무사가 추가된 뒤로 이 포켓몬의 파워가 한 단계 위라는 것은 알고 있었습니다. 하지만 이로치 개체가 없어 쓸 수 없었습니다.</li>
+      <li>어느 날 직장의 포켓몬 애호가가 "이로치 갑주무사 필요해?"라고 물었고, 고개를 세차게 끄덕여 받았습니다. 답례로 그에게 이로치 누리레느를 선물했습니다.</li>
+    </ul>
+  </div>
+  <div class="step">
+    <h3>메가갑주무사를 넣되, 대책당할 것을 역이용</h3>
+    <ul>
+      <li>지난 시즌까지 쓰던 파티를 바탕으로 메가갑주무사를 넣는 구성을 생각했습니다.</li>
+      <li>막상 쓰려고 보니, 당연하게도 거의 모든 상대("86억 %")가 메가갑주무사 대책을 갖추고 있어 원하는 움직임을 하지 못할 것이 쉽게 예상됐습니다.</li>
+      <li>동시에, 상대는 그 대책 포켓몬을 반드시 선출할 것이라는 점도 떠올렸습니다.</li>
+      <li>이를 이용하려고 지난 시즌부터 쓰던 메가메타그로스를 함께 넣었습니다. 상대에게 메가 자리가 강철 두 마리라고 오인시키면서, 상대의 선출을 읽기 쉽게 만드는 것을 목적으로 파티를 짜기 시작했습니다.</li>
+    </ul>
+  </div>
+</div>
+
+<h2>개체 소개</h2>
+
+<article class="mon">
+  <div class="mon-head">
+    <span class="no">No.376</span><h3><img class="pkicon" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10076.png" alt="" loading="lazy">메가메타그로스</h3><span class="badge">선출률 낮음</span>
+    <span class="types"><span class="type" style="background:var(--t-steel)">강철</span><span class="type" style="background:var(--t-psychic)">에스퍼</span></span>
+    <div class="meta"><span>도구 <b>메타그로스나이트</b></span><span>특성 <b>클리어바디 → 단단한발톱</b></span><span>성격 <b>고집</b> (공격↑ 특공↓)</span><span>배틀 네임 <b>メタラギ(메타라기)</b></span></div>
+  </div>
+  <div class="mon-body">
+    <div class="stats">
+      <div class="stat hdr"><span></span><span class="v">메가 전</span><span class="v">메가 후</span><span>포인트</span><span></span></div>
+      <div class="stat"><span class="k">HP</span><span class="v dim">157</span><span class="v">157</span><span class="bar"><i style="width:6.25%"></i></span><span class="p">2</span></div>
+      <div class="stat"><span class="k">공격</span><span class="v dim">205</span><span class="v up">216</span><span class="bar"><i style="width:100%"></i></span><span class="p">32</span></div>
+      <div class="stat"><span class="k">방어</span><span class="v dim">150</span><span class="v">170</span><span class="bar"><i style="width:0"></i></span><span class="p">0</span></div>
+      <div class="stat"><span class="k">특공</span><span class="v dim">103</span><span class="v down">112</span><span class="bar"><i style="width:0"></i></span><span class="p">0</span></div>
+      <div class="stat"><span class="k">특방</span><span class="v dim">110</span><span class="v">130</span><span class="bar"><i style="width:0"></i></span><span class="p">0</span></div>
+      <div class="stat"><span class="k">스피드</span><span class="v dim">122</span><span class="v">162</span><span class="bar"><i style="width:100%"></i></span><span class="p">32</span></div>
+    </div>
+    <div class="moves">
+      <div class="move"><span class="type" style="background:var(--t-steel)">강철</span>불릿펀치</div>
+      <div class="move"><span class="type" style="background:var(--t-psychic)">에스퍼</span>사이코팽</div>
+      <div class="move"><span class="type" style="background:var(--t-ground)">땅</span>지진</div>
+      <div class="move"><span class="type" style="background:var(--t-steel)">강철</span>아이언롤러</div>
+    </div>
+  </div>
+  <div class="aim"><dl>
+    <dt>H</dt><dd>남은 포인트 2를 줬습니다.</dd>
+    <dt>A</dt><dd>화력을 떨어뜨리고 싶지 않아 공격 특화(상승 성격 + 풀 배분)로 했습니다.</dd>
+    <dt>S</dt><dd>에써르(수컷)보다 먼저 때리고 싶어서 32를 줬습니다.</dd>
+  </dl></div>
+  <div class="desc">
+    <p>배틀 네임 "메타라기"는 직장 상사 이름이 사쿠라기라서 붙였다고 합니다.</p>
+    <h3>역할</h3>
+    <ul>
+      <li><b>보여 주기용 포켓몬</b>: 아머까오를 비롯한 물리 받이와 불꽃타입을 상대 선출로 끌어내는 자리입니다. 그렇게 끌려 나온 상대를 누리레느와 메가한카리아스Z, 또는 스텔스록 피해로 깎아 끝내는 전술을 쓰기 때문에 일부러 선출을 유도합니다.</li>
+      <li><b>벽 파티 파괴</b>: 배턴터치 파티나 벽을 깐 뒤 랭크업하는 파티에는 역시 사이코팽이 강합니다. 다만 환경에서 벽을 까는 쪽은 오롱털이나 깜까미였고, 알로라 나인테일이 벽을 깐 뒤에는 메가갸라도스가 나오는 식이라 사이코팽이 통하지 않는 상대가 많았습니다. 그래서 결국 자주 내지는 못했습니다.</li>
+      <li><b>에써르+거북왕 대책</b>: 특이한 기술로 아이언롤러를 넣었습니다. 메타그로스와 누리레느를 내기만 해도 거의 이겼기 때문에, 작성자는 다른 에써르+거북왕 대책은 모른다고 했습니다.</li>
+    </ul>
+    <h3>총평</h3>
+    <ul>
+      <li>시즌 막판 상위권에는 에써르+거북왕 파티가 많지 않아 아이언롤러를 바꿀지 계속 고민했습니다. 그래도 가끔 만났을 때 다른 해답을 준비하지 못했기 때문에 그대로 뒀습니다.</li>
+      <li>번개펀치나 냉동펀치를 넣어 다른 포켓몬에게 더 강하게 만드는 편이 좋았을 수도 있다고 돌아봤습니다.</li>
+      <li>선출률은 압도적으로 낮았습니다.</li>
+      <li>메가 후 실수치는 원문에 화면이 없어 계산한 값입니다(사이트의 다른 문서에 실린 메가메타그로스 수치와 같은 증가 폭을 적용).</li>
+    </ul>
+  </div>
+</article>
+
+<article class="mon">
+  <div class="mon-head">
+    <span class="no">No.768</span><h3><img class="pkicon" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10316.png" alt="" loading="lazy">메가갑주무사</h3>
+    <span class="types"><span class="type" style="background:var(--t-bug)">벌레</span><span class="type" style="background:var(--t-steel)">강철</span></span>
+    <div class="meta"><span>도구 <b>갑주무사나이트</b></span><span>특성 <b>위기회피 → 단단한발톱</b></span><span>성격 <b>고집</b> (공격↑ 특공↓)</span><span>타입 <b>메가 전 벌레·물 → 메가 후 벌레·강철</b></span><span>배틀 네임 <b>ヒラノムシャ(히라노무샤)</b></span></div>
+  </div>
+  <div class="mon-body">
+    <div class="stats">
+      <div class="stat hdr"><span></span><span class="v">메가 전</span><span class="v">메가 후</span><span>포인트</span><span></span></div>
+      <div class="stat"><span class="k">HP</span><span class="v dim">182</span><span class="v">182</span><span class="bar"><i style="width:100%"></i></span><span class="p">32</span></div>
+      <div class="stat"><span class="k">공격</span><span class="v dim">194</span><span class="v up">222</span><span class="bar"><i style="width:100%"></i></span><span class="p">32</span></div>
+      <div class="stat"><span class="k">방어</span><span class="v dim">162</span><span class="v">197</span><span class="bar"><i style="width:6.25%"></i></span><span class="p">2</span></div>
+      <div class="stat"><span class="k">특공</span><span class="v dim">72</span><span class="v down">81</span><span class="bar"><i style="width:0"></i></span><span class="p">0</span></div>
+      <div class="stat"><span class="k">특방</span><span class="v dim">110</span><span class="v">140</span><span class="bar"><i style="width:0"></i></span><span class="p">0</span></div>
+      <div class="stat"><span class="k">스피드</span><span class="v dim">60</span><span class="v">60</span><span class="bar"><i style="width:0"></i></span><span class="p">0</span></div>
+    </div>
+    <div class="moves">
+      <div class="move"><span class="type" style="background:var(--t-bug)">벌레</span>흡혈</div>
+      <div class="move"><span class="type" style="background:var(--t-ground)">땅</span>드릴라이너</div>
+      <div class="move"><span class="type" style="background:var(--t-water)">물</span>아쿠아제트</div>
+      <div class="move"><span class="type" style="background:var(--t-dark)">악</span>보복</div>
+    </div>
+  </div>
+  <div class="aim"><dl>
+    <dt>A</dt><dd>특별한 의도는 없다고 했습니다. 스피드를 버리고 힘으로 때리기 위한 공격 특화이며, 불꽃 기술만 아니면 어차피 버틴다는 판단입니다.</dd>
+    <dt>HB</dt><dd>원문에는 언급이 없습니다. 스크린샷 기준 HP 32, 방어 2입니다.</dd>
+  </dl></div>
+  <div class="desc">
+    <p>배틀 네임 "히라노무샤"는 히라노 씨에게 받은 개체라서 붙였습니다.</p>
+    <h3>역할</h3>
+    <ul>
+      <li>상대 파티에 뚜렷한 갑주무사 대책이 없을 때 선출합니다.</li>
+      <li>선공기를 기습이 아니라 <b>아쿠아제트</b>로 해서, 기습을 둘러싼 가위바위보(수 읽기)를 피했습니다.</li>
+      <li>이 파티에는 악타입이 없어 대쓰여너(수컷)에게 혼자 전멸당할 수 있습니다. 그래서 <b>보복</b>을 넣었고, 상대 파티에 대쓰여너(수컷)가 있으면 반드시 선출했습니다. 상대가 알아서 기습을 의식해 주는 일이 꽤 있어서, 아쿠아제트의 약한 피해만 받고 처리한 판도 있었습니다.</li>
+      <li>아머까오가 있으면 거의 확실히 내지 않습니다. 상대에게 주도권을 계속 내주게 되고, 교체 읽기를 해야 하는 것이 싫기 때문입니다.</li>
+    </ul>
+    <h3>총평</h3>
+    <ul>
+      <li>못 이기는 상대에게는 알기 쉽게 못 이깁니다. 그래도 자속이 아닌 불꽃 기술이라면 메가진화하지 않고도 버틴 뒤 처리할 수 있어서, 내보내면 대체로 제 몫을 했습니다.</li>
+      <li>갑주무사 사용자는 이 포켓몬을 선봉으로 내는 경우가 많습니다. 작성자는 체력이 가득 남아 있으면 1대1에서 지는 일이 거의 없다고 보고, 선봉으로 내지 않고 마지막에 내는 일이 많았습니다.</li>
+      <li>특히 대쓰여너가 있는 파티를 상대로는 이 포켓몬을 남겨 두지 않으면 거의 이길 수 없다고 판단해 체력을 아꼈습니다.</li>
+      <li>메가 후 실수치는 원문에 화면이 없어 계산한 값입니다(사이트의 다른 문서에 실린 메가갑주무사 수치와 같은 증가 폭을 적용).</li>
+    </ul>
+  </div>
+</article>
+
+<article class="mon">
+  <div class="mon-head">
+    <span class="no">No.445</span><h3><img class="pkicon" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10309.png" alt="" loading="lazy">메가한카리아스Z</h3>
+    <span class="types"><span class="type" style="background:var(--t-dragon)">드래곤</span></span>
+    <div class="meta"><span>도구 <b>한카리아스나이트Z</b></span><span>특성 <b>까칠한피부 → 부유</b></span><span>성격 <b>겁쟁이</b> (스피드↑ 공격↓)</span><span>타입 <b>메가 전 드래곤·땅 → 메가 후 드래곤</b></span><span>배틀 네임 <b>サメラギ(사메라기)</b></span></div>
+  </div>
+  <div class="mon-body">
+    <div class="stats">
+      <div class="stat hdr"><span></span><span class="v">메가 전</span><span class="v">메가 후</span><span>포인트</span><span></span></div>
+      <div class="stat"><span class="k">HP</span><span class="v dim">185</span><span class="v">185</span><span class="bar"><i style="width:6.25%"></i></span><span class="p">2</span></div>
+      <div class="stat"><span class="k">공격</span><span class="v dim">135</span><span class="v down">135</span><span class="bar"><i style="width:0"></i></span><span class="p">0</span></div>
+      <div class="stat"><span class="k">방어</span><span class="v dim">115</span><span class="v">105</span><span class="bar"><i style="width:0"></i></span><span class="p">0</span></div>
+      <div class="stat"><span class="k">특공</span><span class="v dim">132</span><span class="v">193</span><span class="bar"><i style="width:100%"></i></span><span class="p">32</span></div>
+      <div class="stat"><span class="k">특방</span><span class="v dim">105</span><span class="v">105</span><span class="bar"><i style="width:0"></i></span><span class="p">0</span></div>
+      <div class="stat"><span class="k">스피드</span><span class="v dim">169</span><span class="v up">223</span><span class="bar"><i style="width:100%"></i></span><span class="p">32</span></div>
+    </div>
+    <div class="moves">
+      <div class="move"><span class="type" style="background:var(--t-dragon)">드래곤</span>용의파동</div>
+      <div class="move"><span class="type" style="background:var(--t-rock)">바위</span>파워젬</div>
+      <div class="move"><span class="type" style="background:var(--t-fire)">불꽃</span>불대문자</div>
+      <div class="move"><span class="type" style="background:var(--t-normal)">노말</span>대타출동</div>
+    </div>
+  </div>
+  <div class="aim"><dl>
+    <dt>S</dt><dd>메가루카리오Z를 담당 상대로 삼기 때문에, 스피드에서 질 수 있는 준속으로 하지 않았습니다. 동속 승부를 걸거나 먼저 불대문자를 쳐서 한 방에 쓰러뜨리기 위한 최속입니다.</dd>
+    <dt>HC</dt><dd>원문에는 언급이 없습니다. 스크린샷 기준 특공 32, HP 2입니다.</dd>
+  </dl></div>
+  <div class="desc">
+    <p>배틀 네임 "사메라기"도 직장 상사 사쿠라기 씨에게서 따왔습니다.</p>
+    <h3>역할</h3>
+    <ul>
+      <li>작성자는 파티 구성을 한번 보라고 합니다. 얼핏 보면 이 한카리아스는 스텔스록을 까는 역할이나 기합의띠 보유자로 보이고, 기술은 지진이나 역린을 들고 있을 것처럼 보입니다.</li>
+      <li>그 <b>오인을 노린 자리</b>입니다. 물리 강철 메가를 처리하러 나온 포켓몬에게 불대문자·파워젬 같은 특수 기술을 쳐서 템포를 잡으려고 넣었습니다.</li>
+    </ul>
+    <h3>총평</h3>
+    <ul>
+      <li>최속이라 화력이 조금 모자랍니다. 그래서 되도록 마지막에 내서 막판에 쓸어 담는 역할을 맡기려고 했습니다.</li>
+      <li>화염방사가 아니라 불대문자인 것도 화력 부족을 메우기 위해서입니다.</li>
+      <li>한카리아스를 내면 상대가 아머까오나 하마돈으로 교체하는 일이 많아 대타출동을 안전하게 깔 수 있는 장면이 많았고, 쓰기에 꽤 편했습니다.</li>
+      <li>땅 기술을 뺀 탓에 더시마사리를 상대로는 진흙탕 싸움이 되기 쉬웠습니다. 대신 메가진화하지 않은 갸라도스, 리자몽, 불카모스 같은 포켓몬의 약점을 찌를 수 있는 파워젬을 넣었습니다.</li>
+      <li>대타출동을 남긴 채 싸우는 일이 많아, 쓰고 나면 화력이 떨어지는 용성군이 싫어서 용의파동을 넣었습니다. 화력이 모자란 장면이 눈에 띄기는 했지만, 교체전을 전제로 하는 용성군은 선택지에 없었습니다.</li>
+      <li>부담스러운 상대는 페어리타입 전반과 가라르 야도킹입니다. 그래서 이들을 처리하는 에이스번과 함께 선출하는 일이 꽤 많았습니다.</li>
+      <li>원문 이미지에는 메가 전 수치만 있습니다. 메가 후 실수치·특성(부유)·타입(드래곤)은 사이트의 다른 M-8 문서에 실린, 성격과 포인트가 같은 메가한카리아스Z 개체 카드를 기준으로 보충했습니다.</li>
+    </ul>
+  </div>
+</article>
+
+<article class="mon">
+  <div class="mon-head">
+    <span class="no">No.730</span><h3><img class="pkicon" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/730.png" alt="" loading="lazy">누리레느</h3><span class="badge">파티 MVP</span>
+    <span class="types"><span class="type" style="background:var(--t-water)">물</span><span class="type" style="background:var(--t-fairy)">페어리</span></span>
+    <div class="meta"><span>도구 <b>풍선</b></span><span>특성 <b>급류</b></span><span>성격 <b>냉정</b> (특공↑ 스피드↓)</span><span>배틀 네임 <b>アシラギ(아시라기)</b></span></div>
+  </div>
+  <div class="mon-body">
+    <div class="stats">
+      <div class="stat hdr"><span></span><span></span><span class="v">실수치</span><span>포인트</span><span></span></div>
+      <div class="stat"><span class="k">HP</span><span></span><span class="v">187</span><span class="bar"><i style="width:100%"></i></span><span class="p">32</span></div>
+      <div class="stat"><span class="k">공격</span><span></span><span class="v">94</span><span class="bar"><i style="width:0"></i></span><span class="p">0</span></div>
+      <div class="stat"><span class="k">방어</span><span></span><span class="v">104</span><span class="bar"><i style="width:31.25%"></i></span><span class="p">10</span></div>
+      <div class="stat"><span class="k">특공</span><span></span><span class="v up">187</span><span class="bar"><i style="width:75%"></i></span><span class="p">24</span></div>
+      <div class="stat"><span class="k">특방</span><span></span><span class="v">136</span><span class="bar"><i style="width:0"></i></span><span class="p">0</span></div>
+      <div class="stat"><span class="k">스피드</span><span></span><span class="v down">72</span><span class="bar"><i style="width:0"></i></span><span class="p">0</span></div>
+    </div>
+    <div class="moves">
+      <div class="move"><span class="type" style="background:var(--t-water)">물</span>물거품아리아</div>
+      <div class="move"><span class="type" style="background:var(--t-water)">물</span>아쿠아제트</div>
+      <div class="move"><span class="type" style="background:var(--t-water)">물</span>퀵턴</div>
+      <div class="move"><span class="type" style="background:var(--t-fairy)">페어리</span>문포스</div>
+    </div>
+  </div>
+  <div class="aim"><dl>
+    <dt>H</dt><dd>최대(32)입니다.</dd>
+    <dt>B</dt><dd>공격 특화 메가보만다의 이판사판태클, 공격 특화 갸라도스(메가진화 전)의 파워휩을 난수 56.25% 확률로 버티는 10입니다.</dd>
+    <dt>C</dt><dd>누리레느를 보고 교체해 들어오는 포켓몬에게 큰 부담을 주고 싶어서 되도록 높게 24를 줬습니다.</dd>
+    <dt>S</dt><dd>어차피 배분해도 다른 누리레느가 전부 자기 누리레느보다 빠르다고 보고 하락 보정으로 했습니다.</dd>
+  </dl></div>
+  <div class="desc">
+    <p>배틀 네임 "아시라기"의 유래도 직장 상사(사쿠라기)입니다.</p>
+    <h3>역할</h3>
+    <ul>
+      <li>담당 상대는 메가○○Z 포켓몬들, 한카리아스를 비롯한 드래곤타입, 아머까오, 하마돈, 대타출동을 자주 까는 스코빌런 같은 변덕쟁이 포켓몬, 그리고 유도되어 나온 불꽃타입입니다.</li>
+      <li><b>풍선</b>을 들려 "보이지 않는 비행타입"을 만들었습니다. 상대는 이 파티를 보고 무난한 선택으로 지진을 치는 일이 많아, 피해 없이 교체로 내보내는 데 쉽게 성공하는 장면이 많았습니다.</li>
+      <li>한카리아스에게 압도적으로 강합니다. 대면한 뒤 상대의 교체를 읽고 물거품아리아를 치면, 문포스를 받으러 나온 포켓몬에게 괴멸적인 피해를 줍니다. 그렇게 템포를 잡으면 승리에 단숨에 가까워졌습니다.</li>
+    </ul>
+    <h3>총평</h3>
+    <ul>
+      <li>파티의 MVP입니다. 상대가 대처하려 해도 다 대처할 수 없을 만큼의 잠재력이 있었습니다.</li>
+      <li>그런데도 압박감이 느껴지지 않는 신기한 포켓몬이라고 했습니다. 상대 파티에 있어도 상당히 부담스러운데, 실제로 나오기 전까지는 "누리레느가 있어서 힘들겠다"는 생각이 들지 않는다는 것입니다.</li>
+      <li>성격을 냉정으로 해서 아쿠아제트의 화력을 조금 올렸습니다. 급류와 합치면 쓰러지기 직전의 마지막 한 방으로도 만만치 않은 화력이 나오고, 막판 정리까지 해 줘서 정말 우수했습니다.</li>
+      <li>퀵턴은 하마돈의 하품 루프를 잠시 끊거나, 상대가 교체할 것은 읽히지만 무엇으로 교체하는지 보고 싶을 때 유용했습니다.</li>
+      <li>이 자리에는 처음에 앙코르를 넣었습니다. 하지만 스피드가 느려서 상대의 행동을 읽어야만 성공하고 안정적이지 않아 뺐습니다.</li>
+    </ul>
+  </div>
+</article>
+
+<article class="mon">
+  <div class="mon-head">
+    <span class="no">No.815</span><h3><img class="pkicon" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/815.png" alt="" loading="lazy">에이스번</h3><span class="badge">준MVP</span>
+    <span class="types"><span class="type" style="background:var(--t-fire)">불꽃</span></span>
+    <div class="meta"><span>도구 <b>광각렌즈</b></span><span>특성 <b>리베로</b></span><span>성격 <b>고집</b> (공격↑ 특공↓)</span><span>배틀 네임 <b>ウサラギ(우사라기)</b></span></div>
+  </div>
+  <div class="mon-body">
+    <div class="stats">
+      <div class="stat hdr"><span></span><span></span><span class="v">실수치</span><span>포인트</span><span></span></div>
+      <div class="stat"><span class="k">HP</span><span></span><span class="v">157</span><span class="bar"><i style="width:6.25%"></i></span><span class="p">2</span></div>
+      <div class="stat"><span class="k">공격</span><span></span><span class="v up">184</span><span class="bar"><i style="width:100%"></i></span><span class="p">32</span></div>
+      <div class="stat"><span class="k">방어</span><span></span><span class="v">95</span><span class="bar"><i style="width:0"></i></span><span class="p">0</span></div>
+      <div class="stat"><span class="k">특공</span><span></span><span class="v down">76</span><span class="bar"><i style="width:0"></i></span><span class="p">0</span></div>
+      <div class="stat"><span class="k">특방</span><span></span><span class="v">95</span><span class="bar"><i style="width:0"></i></span><span class="p">0</span></div>
+      <div class="stat"><span class="k">스피드</span><span></span><span class="v">171</span><span class="bar"><i style="width:100%"></i></span><span class="p">32</span></div>
+    </div>
+    <div class="moves">
+      <div class="move"><span class="type" style="background:var(--t-fire)">불꽃</span>화염볼</div>
+      <div class="move"><span class="type" style="background:var(--t-fight)">격투</span>무릎차기</div>
+      <div class="move"><span class="type" style="background:var(--t-poison)">독</span>더스트슈트</div>
+      <div class="move"><span class="type" style="background:var(--t-dark)">악</span>기습</div>
+    </div>
+  </div>
+  <div class="aim"><dl>
+    <dt>AS</dt><dd>고민 없이 공격·스피드 풀 배분입니다. 생각보다 무르지 않아 약점이 아니면 대부분의 기술을 버텨 주므로, 내구 조정은 필요 없다고 판단했습니다.</dd>
+    <dt>H</dt><dd>남은 포인트 2입니다(스크린샷 수치).</dd>
+  </dl></div>
+  <div class="desc">
+    <p>배틀 네임 "우사라기"의 유래는 "이하 생략"이라고 적었습니다(앞의 개체들과 같은 사쿠라기 유래).</p>
+    <h3>역할</h3>
+    <ul>
+      <li>선봉으로 나가 리베로의 타입 변경을 활용해 돌파하거나 상대를 깎습니다.</li>
+      <li>누리레느 대책 요원이자 갑주무사 대책 요원입니다.</li>
+    </ul>
+    <h3>총평</h3>
+    <ul>
+      <li>더시마사리에게는 할 일이 없지만, 그 밖의 포켓몬에게는 전반적으로 제 몫을 하는 준MVP입니다.</li>
+      <li>기술 위력은 높지만 빗나가면 타격이 너무 커서 <b>광각렌즈</b>를 들렸습니다. 더스트슈트는 그래도 빗나간다고 합니다.</li>
+      <li>뒤에 풍선 누리레느를 함께 선출하면, 하마돈이나 한카리아스 같은 불리한 상대에게서 안심하고 물러날 수 있습니다.</li>
+      <li>한카리아스는 HP·방어 위주 배분이 아니면 무릎차기 두 번으로 쓰러뜨릴 수 있어 유리한 편입니다. 하지만 "한카리아스에는 200가지 형태가 있다"(방송인 안미카의 유행어를 빗댄 농담)며 반드시 누리레느로 교체했습니다.</li>
+      <li>기술 구성은 흔한 형태라 대체로 들켜 있다고 생각하고 움직였습니다. 선봉에서 상대 누리레느와 마주치면, 상대가 강철타입으로 교체할 것을 읽고 과감하게 화염볼을 눌렀습니다.</li>
+      <li>다만 상대가 기합의띠를 들었을 수도 있어 보이고, 뒤에 고스트타입이 없을 때(있어도 타부자고나 킬가르도 같은 강철타입일 때)는 무릎차기를 치는 편이 안정적이기도 합니다. 그러면 급류가 발동하지 않은 상대의 물 기술을 격투타입이 된 상태로 받은 뒤 더스트슈트로 쓰러뜨릴 수 있습니다.</li>
+      <li>상대가 교체해 내보내는 포켓몬은 땅타입이 가장 많으므로, 그 점에서도 사실 무릎차기가 가장 무난한 선택이기도 합니다.</li>
+      <li>타입 변경 권리를 남긴 채 움직일 수 있는 화염볼이 강했고, 혼자 세 마리를 잡은 판도 많은 우수한 파트너였습니다.</li>
+      <li>작성자는 화염볼의 일본어 표기가 "火焔ボール"인지 "火炎ボール"인지 모르겠다는 말도 덧붙였습니다.</li>
+    </ul>
+  </div>
+</article>
+
+<article class="mon">
+  <div class="mon-head">
+    <span class="no">No.1018</span><h3><img class="pkicon" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/1018.png" alt="" loading="lazy">브리두라스</h3><span class="badge">마지막에 넣은 자리</span>
+    <span class="types"><span class="type" style="background:var(--t-steel)">강철</span><span class="type" style="background:var(--t-dragon)">드래곤</span></span>
+    <div class="meta"><span>도구 <b>자뭉열매</b></span><span>특성 <b>지구력</b></span><span>성격 <b>조심</b> (특공↑ 공격↓)</span><span>배틀 네임 <b>ブリラギ(브리라기)</b></span></div>
+  </div>
+  <div class="mon-body">
+    <div class="stats">
+      <div class="stat hdr"><span></span><span></span><span class="v">실수치</span><span>포인트</span><span></span></div>
+      <div class="stat"><span class="k">HP</span><span></span><span class="v">197</span><span class="bar"><i style="width:100%"></i></span><span class="p">32</span></div>
+      <div class="stat"><span class="k">공격</span><span></span><span class="v down">112</span><span class="bar"><i style="width:0"></i></span><span class="p">0</span></div>
+      <div class="stat"><span class="k">방어</span><span></span><span class="v">150</span><span class="bar"><i style="width:0"></i></span><span class="p">0</span></div>
+      <div class="stat"><span class="k">특공</span><span></span><span class="v up">170</span><span class="bar"><i style="width:31.25%"></i></span><span class="p">10</span></div>
+      <div class="stat"><span class="k">특방</span><span></span><span class="v">107</span><span class="bar"><i style="width:68.75%"></i></span><span class="p">22</span></div>
+      <div class="stat"><span class="k">스피드</span><span></span><span class="v">107</span><span class="bar"><i style="width:6.25%"></i></span><span class="p">2</span></div>
+    </div>
+    <div class="moves">
+      <div class="move"><span class="type" style="background:var(--t-rock)">바위</span>스텔스록</div>
+      <div class="move"><span class="type" style="background:var(--t-dragon)">드래곤</span>용의파동</div>
+      <div class="move"><span class="type" style="background:var(--t-electric)">전기</span>10만볼트</div>
+      <div class="move"><span class="type" style="background:var(--t-normal)">노말</span>울부짖기</div>
+    </div>
+  </div>
+  <div class="aim"><dl>
+    <dt>HD</dt><dd>자뭉열매 회복을 포함하면 대부분의 누리레느와 메가망나뇽의 특수 기술을 3번 맞아야 쓰러집니다(확정 3발). 스크린샷 기준 HP 32, 특방 22입니다.</dd>
+    <dt>C</dt><dd>누리레느를 깎고 싶어서 성격 보정을 넣고 수치를 조금 돌린 10입니다.</dd>
+    <dt>S</dt><dd>남은 포인트 2입니다(원문에는 언급이 없고 스크린샷 수치입니다).</dd>
+  </dl></div>
+  <div class="desc">
+    <p>배틀 네임 "브리라기"의 유래 설명은 "생략"입니다.</p>
+    <h3>역할</h3>
+    <ul>
+      <li>메가망나뇽의 멀티스케일 벗기기</li>
+      <li>스텔스록 + 울부짖기로 상대 깎기</li>
+      <li>누리레느 대책 요원</li>
+    </ul>
+    <h3>총평</h3>
+    <ul>
+      <li>파티에서 마지막으로 정한 자리입니다. 파티 구조상 망나뇽이 나오기 쉽고 멀티스케일을 벗겨야 해서 스텔스록 요원으로 넣었습니다.</li>
+      <li>같은 이유로 하마돈으로 바꾸는 것도 생각했습니다. 하지만 모래바람 피해가 이쪽에도 아프고, 유도하고 싶은 불꽃타입이 선출을 꺼리게 되므로 넣지 않았습니다.</li>
+      <li>대쓰여너에게 더 강하게 나가려고 구애스카프 대검귀도 써 봤습니다. 그러자 곧바로 메가망나뇽에게 약해져서 브리두라스로 정착했습니다.</li>
+      <li>기술 구성도 계속 고민했지만 일단 이 구성으로 정했습니다.</li>
+    </ul>
+  </div>
+</article>
+
+<h2>선출</h2>
+<div class="selections">
+  <div class="sel"><div class="lineup">① 에이스번 + 누리레느 + 메가한카리아스Z</div><p>기본 패턴입니다.</p></div>
+  <div class="sel"><div class="lineup">② 브리두라스 + 누리레느 또는 에이스번 + 메가한카리아스Z</div><p>망나뇽이 있는 파티, 교체전 파티에 스텔스록을 깔고 싶을 때 냅니다.</p></div>
+  <div class="sel"><div class="lineup">③ 브리두라스·누리레느·에이스번 중 두 마리 + 메가갑주무사</div><p>대쓰여너가 있는 파티, 갑주무사 대책이 되어 있지 않은 파티에 냅니다.</p></div>
+  <div class="sel"><div class="lineup">④ 에이스번 + 누리레느 + 메가메타그로스</div><p>에써르+거북왕 파티, 벽 파티에 냅니다.</p></div>
+  <div class="sel"><div class="lineup">⑤ 누리레느 또는 에이스번 + 메가한카리아스Z + 갑주무사</div><p>대쓰여너 + 메가루카리오 + 메가망나뇽 또는 메가보만다가 있는 파티에 냅니다.</p></div>
+</div>
+<div class="note">⑤는 특수한 선출입니다. 대쓰여너가 있는 파티에는 갑주무사를 꼭 내고 싶습니다. 그런데 상대의 메가보만다(메가망나뇽)나 메가루카리오Z는 메가한카리아스Z가 아니면 처리가 따라가지 못합니다. 그래서 둘을 함께 내고 <b>갑주무사를 메가진화시키지 않는</b> 선택을 드물게 했습니다. 작성자는 "드물게"라고 한 번 더 강조했습니다.</div>
+
+<h2>파티 단위로 부담스러운 상대</h2>
+<div class="tbl-wrap">
+<table>
+  <thead><tr><th>상대</th><th>이유와 대처</th></tr></thead>
+  <tbody>
+    <tr><td><b>메가보만다</b></td><td>용의춤을 쌓고 혼자 전멸시키지 못하도록 움직여야 합니다.</td></tr>
+    <tr><td><b>대쓰여너 (수컷)</b></td><td>정말로 힘든 상대입니다. 갑주무사의 체력이 남기를 빌면서 움직입니다.</td></tr>
+    <tr><td><b>더시마사리</b></td><td>함께 나온 다른 포켓몬을 어떻게든 한 마리 쓰러뜨리면 어떻게든 됩니다. 가능하면 갑주무사를 내고 싶습니다.</td></tr>
+    <tr><td><b>블래키</b></td><td>누리레느 + 에이스번, 또는 갑주무사가 아니면 버티기 싸움에서 집니다.</td></tr>
+  </tbody>
+</table>
+</div>
+<p style="margin-top:10px">특방이 높은 포켓몬을 상대로는 선출에 신경 쓰지 않으면 그대로 막혀 버릴 수 있다고 덧붙였습니다.</p>
+
+<h2>결과와 소감</h2>
+<ul>
+  <li>시즌 M-8 <b>최종 172위</b>, 레이트 <b>2278</b>입니다(pokedb 기록 2278.071). 작성자의 첫 챔피언 클래스입니다.</li>
+  <li>이번 시즌은 사람이 줄어든 만큼 잘하는 사람만 남았고, 파티들도 세련돼서 힘든 대전이 많았다고 했습니다.</li>
+  <li>자신의 플레이 스타일에서 의식하는 것은 공격적인 자세입니다. 피할 수 없는 수 읽기는 있지만, 그것을 되도록 피해서 안정성을 노렸습니다.</li>
+  <li><b>"상대의 교체는 읽는다, 그러나 상대의 기술은 읽지 않는다"</b>를 중요하게 여겼습니다. 교체 읽기는 공격적인 자세이고 기술 읽기는 희망 사항일 뿐이라는 지론을 플레이의 원칙으로 삼았기 때문에, 대면이 불리할 때는 순순히 교체했습니다.</li>
+  <li>새 시즌은 "괴물"이 등장해 파티를 아직 정하지 못했다며, 모두 "메기 사냥(ナマズ狩り)"을 열심히 하자고 했습니다.</li>
+  <li>X 계정(@ryu_gu_jo527)은 龍宮城(류구조)라는 그룹을 응원하는 용도이며, 대단한 이야기는 올리지 않지만 팔로우해 달라고 했습니다.</li>
+  <li>스페셜 땡스로 사쿠라기 씨와 히라노 씨를 적었습니다.</li>
+</ul>
+
+<h2>용어 메모</h2>
+<dl class="gloss">
+  <dt>半グレ (한구레)</dt><dd>일본에서 폭력단에 속하지 않은 불량 집단을 가리키는 말. 작성자의 닉네임 일부이며 게임 내 금지어라고 했습니다.</dd>
+  <dt>TN / ポケチャン</dt><dd>트레이너 이름 / 포켓몬 챔피언스</dd>
+  <dt>시즌 중 챔피언 클래스 (瞬間チャンピオン級)</dt><dd>시즌 도중에 한때 챔피언 클래스에 오른 것</dd>
+  <dt>이로치 (色違い)</dt><dd>색이 다른 포켓몬</dd>
+  <dt>보여 주기용 포켓몬 (見せポケモン) / 선출 유도 (選出誘導)</dt><dd>선출하지 않더라도 파티에 넣어 두고 상대가 특정 포켓몬을 내게 만드는 것</dd>
+  <dt>대면 위주 파티 (対面よりの構築) / 수 읽기 싸움 (択)</dt><dd>교체보다 1대1 맞대결로 싸우는 파티 / 서로의 선택을 읽어야 하는 상황</dd>
+  <dt>벽 파티 (壁貼り構築) / 배턴터치 파티 (バトンパ)</dt><dd>리플렉터·빛의장막 등 벽 기술을 까는 파티 / 배턴터치로 랭크업을 넘기는 파티</dd>
+  <dt>イエカメ</dt><dd>에써르 + 거북왕 조합</dd>
+  <dt>アロキュウ / アマガ / カバ / サフゴ / アシレ / ガブZ / グロス</dt><dd>알로라 나인테일 / 아머까오 / 하마돈 / 타부자고 / 누리레느 / 메가한카리아스Z / 메타그로스</dd>
+  <dt>ステロ / タスキ / アクジェ / マルスケ / 竜舞</dt><dd>스텔스록 / 기합의띠 / 아쿠아제트 / 멀티스케일 / 용의춤</dd>
+  <dt>가위바위보 대회 (じゃんけん大会)</dt><dd>기습을 쓸지 말지를 두고 벌어지는 수 읽기</dd>
+  <dt>全抜き / 3タテ / スイーパー</dt><dd>혼자 상대를 전멸시킴 / 혼자 세 마리를 잡음 / 막판에 쓸어 담는 역할</dd>
+  <dt>脳筋 / 脳死のAS</dt><dd>힘으로 밀어붙이는 방식 / 고민 없이 공격·스피드 풀 배분</dd>
+  <dt>특화 (特化) / 최속 / 준속</dt><dd>상승 성격 + 풀 배분 / 스피드 상승 성격 + S 풀 배분 / 무보정 성격 + S 풀 배분</dd>
+  <dt>난수 56.25%로 버팀 / 확정 3발</dt><dd>데미지 난수 기준 56.25% 확률로 버팀 / 반드시 3번 맞아야 쓰러짐. 누리레느의 방어 배분은 원문이 두 기술을 나란히 적고 확률을 한 번만 적어, 확률이 두 기술 모두에 해당하는지는 원문만으로는 알 수 없습니다.</dd>
+  <dt>메가Z조 (メガZ組)</dt><dd>메가한카리아스Z·메가루카리오Z 등 메가○○Z 포켓몬들</dd>
+  <dt>ムラっけ野郎</dt><dd>특성 변덕쟁이를 가진 포켓몬</dd>
+  <dt>피해 없이 내보내기 (無償着地) / 무난한 선택 (安定択) / 丸い</dt><dd>교체로 나올 때 피해를 받지 않음 / 위험이 적은 선택 / 무난하다</dd>
+  <dt>하품 루프 (欠伸ループ)</dt><dd>하품으로 교체를 계속 강요하는 운영</dd>
+  <dt>最後っ屁</dt><dd>쓰러지기 직전의 마지막 공격</dd>
+  <dt>テンプレ / 引き先</dt><dd>흔한 표준 구성 / 교체해 내보내는 포켓몬</dd>
+  <dt>"한카리아스에는 200가지 형태"</dt><dd>일본 방송인 안미카의 유행어 "흰색은 200가지가 있다"를 빗댄 농담으로 보입니다(정리자 기억 기준, 확인 필요).</dd>
+  <dt>積まされる (확인 필요)</dt><dd>원문 표기 그대로는 "쌓게 된다"입니다. 문맥상 "詰まされる(수가 막혀 지게 됨)"로 읽고 "막혀 버린다"로 옮겼습니다.</dd>
+  <dt>ナマズ狩り (확인 필요)</dt><dd>직역하면 "메기 사냥"입니다. 새 시즌에 등장한 "괴물" 포켓몬을 가리키는 별명으로 보이나, 원문에 포켓몬 이름이 없어 어떤 포켓몬인지 확정하지 못했습니다.</dd>
+  <dt>메가루카리오Z</dt><dd>원문 표기를 그대로 옮겼습니다. 선출 ⑤의 "메가루카리오"도 원문 표기 그대로입니다.</dd>
+</dl>
+
+<footer>원문: <a href="https://note.com/hangure_hamutaro/n/n3891c8d649c0">note.com 「シーズンM-8 最終172位レート2278」 (半グレハム太郎)</a>. 실수치·포인트·성격 보정·특성·도구·기술은 원문의 개체 이미지 6장과 대조했고, 본문의 배분 설명과 차이는 없었습니다. 원문 이미지에는 메가 전 수치만 있어 메가 후 실수치·특성·타입은 계산하거나 사이트의 다른 문서를 기준으로 보충했습니다. 한카리아스 이미지에는 메가진화 형태가 두 가지 표시되어 있어, 메가한카리아스Z는 본문 표기를 따랐습니다. PP·성별·기간·레귤레이션은 원문에 없어 적지 않았습니다. 순위·레이트는 pokedb 기록 기준입니다.</footer>
+</div>
+</body>
+</html>

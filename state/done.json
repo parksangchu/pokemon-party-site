@@ -1480,5 +1480,35 @@
   "status": "ok",
   "file": "parties/ikae_poke-M8-party.html",
   "at": "2026-12-03T09:18:36"
+ },
+ "https://note.com/pathetic/n/n72e4033622aa": {
+  "tries": 0,
+  "status": "ok",
+  "file": "parties/freesia-M8-party.html",
+  "at": "2026-12-03T12:27:34"
+ },
+ "https://wld.hatenablog.com/entry/2026/12/03/090654": {
+  "tries": 0,
+  "status": "ok",
+  "file": "parties/wld-M8-party.html",
+  "at": "2026-12-03T12:27:54"
+ },
+ "https://pokesol.app/u/rakuda_poke/articles/f4f7545a6a570b34": {
+  "tries": 0,
+  "status": "ok",
+  "file": "parties/rakuda_poke-M8-party.html",
+  "at": "2026-12-03T12:30:42"
+ },
+ "https://pokesol.app/u/flat_pokemon/articles/a93953bf00b43de4": {
+  "tries": 0,
+  "status": "ok",
+  "file": "parties/flat_pokemon-M8-party.html",
+  "at": "2026-12-03T12:30:59"
+ },
+ "https://note.com/hangure_hamutaro/n/n3891c8d649c0": {
+  "tries": 0,
+  "status": "ok",
+  "file": "parties/hangure_hamutaro-M8-party.html",
+  "at": "2026-12-03T12:36:29"
  }
 }
