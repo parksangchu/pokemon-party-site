@@ -1465,8 +1465,20 @@
  },
  "https://pokesol.app/u/regana/articles/1cb350784b83916d": {
   "tries": 1,
-  "status": "claude_failed",
-  "file": "",
-  "at": "2026-12-03T08:13:46"
+  "status": "ok",
+  "file": "parties/regana-M8-party.html",
+  "at": "2026-12-03T09:21:39"
+ },
+ "https://turning-point.hatenadiary.jp/entry/2026/12/03/023205": {
+  "tries": 0,
+  "status": "ok",
+  "file": "parties/Kinodoku0808-M8-party.html",
+  "at": "2026-12-03T09:18:02"
+ },
+ "https://ikae-poke.hatenablog.com/entry/2026/12/03/043756": {
+  "tries": 0,
+  "status": "ok",
+  "file": "parties/ikae_poke-M8-party.html",
+  "at": "2026-12-03T09:18:36"
  }
 }
