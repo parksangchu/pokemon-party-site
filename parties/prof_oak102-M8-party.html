@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>하카세 M-8 71위 파티</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;600;800&family=IBM+Plex+Sans+KR:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: 좁은 본문 컬럼 + 포켓몬별 카드(기본정보 | 실수치·포인트 막대 | 기술) */
+:root{
+  --bg:#f3f2f7; --surface:#ffffff; --ink:#1d1b29; --muted:#625e78; --line:#dddbe7;
+  --accent:#5b3fd0; --accent-soft:#ece7ff; --bar:#f08a24; --bar-bg:#e6e4ee;
+  --up:#d6336c; --down:#2f7bd6;
+  --display:"Gothic A1","Apple SD Gothic Neo",sans-serif;
+  --body:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  /* 타입 색 */
+  --t-ghost:#6d5a9e; --t-poison:#9b46c2; --t-ice:#3fb8d6; --t-dark:#4a3f3a; --t-psychic:#e8456f;
+  --t-fire:#e5482f; --t-normal:#9a9a8a; --t-water:#3a86e0; --t-fairy:#e57bd8; --t-ground:#a7672c;
+  --t-dragon:#4c57d6; --t-rock:#b0a571; --t-steel:#5c9eb0; --t-fight:#ee7b14; --t-bug:#8aa324;
+  --t-flying:#6f9fe0; --t-grass:#4fa83d; --t-electric:#e0b21a;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#14131b; --surface:#1d1b27; --ink:#ecebf4; --muted:#a29fb8; --line:#33303f;
+    --accent:#a996ff; --accent-soft:#2a2442; --bar:#f59a3c; --bar-bg:#2d2b39; --up:#ff6f9a; --down:#6aaeff;
+    color-scheme:dark; }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 var(--body);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:980px;margin:0 auto;padding-block:40px 80px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;line-height:1.3;margin:0}
+h1{font-size:clamp(26px,4vw,36px);font-weight:800}
+h2{font-size:22px;font-weight:800;margin-top:48px;margin-bottom:16px;padding-bottom:8px;border-bottom:2px solid var(--ink)}
+h3{font-size:16px;font-weight:600;margin:18px 0 6px}
+p{margin:0 0 10px}
+ul{margin:0 0 10px;padding-left:20px}
+li{margin:2px 0}
+a{color:var(--accent)}
+.eyebrow{font:600 12px/1 var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
+.lede{color:var(--muted);max-width:68ch;margin-top:12px}
+.result{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.chip{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:13px}
+.chip b{display:block;font:600 18px/1.2 var(--display)}
+.note{background:var(--accent-soft);border-radius:8px;padding:12px 14px;font-size:14px;margin-top:16px}
+.tbl-wrap{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--muted);font-size:12px;letter-spacing:.04em;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+.steps{display:grid;gap:14px}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.step h3{margin-top:0}
+/* 포켓몬 카드 */
+.mon{background:var(--surface);border:1px solid var(--line);border-radius:12px;margin-bottom:22px;overflow:hidden}
+.mon-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:14px 18px;border-bottom:1px solid var(--line)}
+.mon-head .no{font:500 12px var(--mono);color:var(--muted)}
+.mon-head h3{margin:0;font-size:20px;font-weight:800}
+.types{display:flex;gap:4px}
+.type{font:600 11px/1 var(--display);color:#fff;padding:4px 7px;border-radius:4px}
+.meta{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--muted);width:100%}
+.meta b{color:var(--ink);font-weight:600}
+.mon-body{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:0}
+.stats{padding:14px 18px;border-right:1px solid var(--line)}
+.moves{padding:14px 18px}
+.stat{display:grid;grid-template-columns:48px 44px 44px minmax(0,1fr) 26px;align-items:center;gap:8px;font-size:13px;padding:3px 0;font-variant-numeric:tabular-nums}
+.stat .k{color:var(--muted)}
+.stat .v{font-family:var(--mono);text-align:right}
+.stat .v.dim{color:var(--muted)}
+.stat .bar{height:7px;background:var(--bar-bg);border-radius:4px;overflow:hidden}
+.stat .bar i{display:block;height:100%;background:var(--bar);border-radius:4px}
+.stat .p{font-family:var(--mono);text-align:right}
+.stat.hdr{font-size:11px;color:var(--muted);letter-spacing:.03em}
+.up{color:var(--up)} .down{color:var(--down)}
+.move{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.move:last-child{border-bottom:0}
+.move .type{min-width:44px;text-align:center}
+.move .pp{margin-left:auto;font:500 12px var(--mono);color:var(--muted)}
+.aim{padding:12px 18px;border-top:1px solid var(--line);font-size:14px;background:color-mix(in srgb,var(--accent-soft) 45%,transparent)}
+.aim dt{font-weight:600;font-size:12px;color:var(--accent);letter-spacing:.04em}
+.aim dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px}
+.aim dd{margin:0}
+.desc{padding:14px 18px;border-top:1px solid var(--line);font-size:14.5px}
+.desc ul{max-width:72ch}
+.badge{display:inline-block;font:600 11px/1 var(--display);background:var(--accent);color:var(--surface);padding:4px 7px;border-radius:4px;vertical-align:2px;margin-left:4px}
+.selections{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.sel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.sel .lineup{font:700 15px var(--display);margin-bottom:4px}
+.sel p{font-size:13.5px;color:var(--muted);margin:0}
+dl.gloss{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 16px;margin:0;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 18px;font-size:14px}
+dl.gloss dt{font-weight:600}
+dl.gloss dd{margin:0;color:var(--muted)}
+footer{margin-top:48px;font-size:13px;color:var(--muted)}
+@media (max-width:720px){
+  .mon-body{grid-template-columns:1fr}
+  .stats{border-right:0;border-bottom:1px solid var(--line)}
+  dl.gloss{grid-template-columns:1fr}
+  dl.gloss dd{margin-bottom:6px}
+}
+</style>
+<style id="pkicon-css">.pkicon{width:40px;height:40px;image-rendering:pixelated;vertical-align:middle;margin:-8px 2px -8px -6px}.mon-head .pkicon{width:56px;height:56px;margin:-12px 4px -12px -8px}</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="eyebrow">포켓몬 챔피언스 · 랭크배틀 싱글</div>
+  <h1>하카세의 시즌 M-8 최종 71위 파티</h1>
+  <p class="lede">일본 유저 하카세(はかせ)가 pokesol에 올린 구축 글을 한국어판 용어 기준으로 정리했습니다. 원제는 「当たり屋ド突き回しスタンパ」로, "시비 거는 상대(当たり屋)를 두들겨 패는 스탠더드 파티" 정도의 뜻입니다. 한카리아스가 압정뿌리기·스텔스록을 깔고, 메가루카리오Z와 대쓰여너 가운데 상대 파티를 뚫기 쉬운 쪽으로 밀어붙이는 구성입니다. 작성자의 첫 챔피언급 달성 기념 글입니다.</p>
+  <div class="result">
+    <div class="chip">최종 순위<b>71위</b></div>
+    <div class="chip">최종 레이트<b>2336.632</b></div>
+    <div class="chip">시즌 / 룰<b>M-8 / 싱글</b></div>
+    <div class="chip">기간<b>2026.11.04 ~ 12.02</b></div>
+  </div>
+  <div class="note">챔피언스에서는 노력치가 <b>포인트제</b>입니다. 능력치 하나에 최대 32, 합계 66이며 여섯 마리 모두 합계 66입니다. 아래 막대와 오른쪽 숫자가 포인트이고, 가운데 숫자가 실수치입니다.<br>실수치·포인트·성격·특성·도구·기술은 원문의 포켓몬 카드 기준입니다. 메가루카리오Z·메가플라엣테의 <b>메가 후 실수치는 카드 값</b>이고, <b>메가 전 실수치는 원문에 없어 종족값·포인트·성격으로 계산한 값</b>입니다. 원문에 개별 화면이 없어 <b>PP는 적지 않았습니다</b>. 성별은 결과 화면의 팀 표시 기준입니다.</div>
+</header>
+
+<h2>파티 한눈에 보기</h2>
+<div class="tbl-wrap">
+<table>
+  <thead><tr><th>#</th><th>포켓몬</th><th>특성</th><th>도구</th><th>성격</th><th>기술</th></tr></thead>
+  <tbody>
+    <tr><td>1</td><td><img class="pkicon" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/445.png" alt="" loading="lazy"><b>한카리아스</b> ♂</td><td>까칠한피부</td><td>자뭉열매</td><td>장난꾸러기</td><td>지진 / 드래곤테일 / 압정뿌리기 / 스텔스록</td></tr>
+    <tr><td>2</td><td><img class="pkicon" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/197.png" alt="" loading="lazy"><b>블래키</b> ♂</td><td>정신력</td><td>먹다남은음식</td><td>대담</td><td>속임수 / 하품 / 판별 / 희망사항</td></tr>
+    <tr><td>3</td><td><img class="pkicon" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/902.png" alt="" loading="lazy"><b>대쓰여너</b> ♂</td><td>적응력</td><td>저주의부적</td><td>고집</td><td>성묘 / 웨이브태클 / 아쿠아제트 / 고속이동</td></tr>
+    <tr><td>4</td><td><img class="pkicon" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10310.png" alt="" loading="lazy"><b>메가루카리오Z</b> ♂</td><td>정신력 → 파동의방호 (확인 필요)</td><td>루카리오나이트Z</td><td>겁쟁이</td><td>진공파 / 악의파동 / 러스터캐논 / 나쁜음모</td></tr>
+    <tr><td>5</td><td><img class="pkicon" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/1018.png" alt="" loading="lazy"><b>브리두라스</b> ♂</td><td>옹골참</td><td>레드카드</td><td>겁쟁이</td><td>용성군 / 러스터캐논 / 악의파동 / 스텔스록</td></tr>
+    <tr><td>6</td><td><img class="pkicon" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10296.png" alt="" loading="lazy"><b>메가플라엣테</b> ♀</td><td>플라워베일 → 페어리오라</td><td>플라베베나이트</td><td>겁쟁이</td><td>문포스 / 사이코키네시스 / 명상 / 대타출동</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2>처음에 · 구성 경위</h2>
+<div class="steps">
+  <div class="step">
+    <h3>글을 쓴 이유</h3>
+    <ul>
+      <li>작성자는 하카세(はかせ)입니다. 이번이 레귤레이션 M-C의 마지막 시즌인 시즌 8이라 구축 글 수요는 별로 없을 거라고 생각했지만, 처음으로 챔피언급에 오른 기념으로 자기만족 삼아 썼다고 밝혔습니다.</li>
+    </ul>
+  </div>
+  <div class="step">
+    <h3>모래 파티를 접고 이 파티로</h3>
+    <ul>
+      <li>지난 시즌부터 줄곧 모래 파티를 썼는데, M-8 중반부터 환경에 잘 통하지 않고 쓰는 감각도 나빠져 파티를 해체했습니다.</li>
+      <li>이후 어떤 파티를 써야 할지 갈피를 못 잡아 레이트가 떨어져 있던 무렵, 이 파티를 소개받았습니다. 그대로 이 파티와 끝까지 함께하기로(心中) 마음먹었다고 합니다.</li>
+    </ul>
+  </div>
+</div>
+
+<h2>개체 소개</h2>
+
+<!-- 1. 한카리아스 -->
+<article class="mon">
+  <div class="mon-head">
+    <span class="no">No.445</span><h3><img class="pkicon" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/445.png" alt="" loading="lazy">한카리아스 (수컷)</h3>
+    <span class="types"><span class="type" style="background:var(--t-dragon)">드래곤</span><span class="type" style="background:var(--t-ground)">땅</span></span>
+    <div class="meta"><span>도구 <b>자뭉열매</b></span><span>특성 <b>까칠한피부</b></span><span>성격 <b>장난꾸러기</b> (방어↑ 특공↓)</span></div>
+  </div>
+  <div class="mon-body">
+    <div class="stats">
+      <div class="stat hdr"><span></span><span></span><span class="v">실수치</span><span>포인트</span><span></span></div>
+      <div class="stat"><span class="k">HP</span><span></span><span class="v">215</span><span class="bar"><i style="width:100%"></i></span><span class="p">32</span></div>
+      <div class="stat"><span class="k">공격</span><span></span><span class="v">150</span><span class="bar"><i style="width:0"></i></span><span class="p">0</span></div>
+      <div class="stat"><span class="k">방어</span><span></span><span class="v up">160</span><span class="bar"><i style="width:96.9%"></i></span><span class="p">31</span></div>
+      <div class="stat"><span class="k">특공</span><span></span><span class="v down">90</span><span class="bar"><i style="width:0"></i></span><span class="p">0</span></div>
+      <div class="stat"><span class="k">특방</span><span></span><span class="v">105</span><span class="bar"><i style="width:0"></i></span><span class="p">0</span></div>
+      <div class="stat"><span class="k">스피드</span><span></span><span class="v">125</span><span class="bar"><i style="width:9.4%"></i></span><span class="p">3</span></div>
+    </div>
+    <div class="moves">
+      <div class="move"><span class="type" style="background:var(--t-ground)">땅</span>지진</div>
+      <div class="move"><span class="type" style="background:var(--t-dragon)">드래곤</span>드래곤테일</div>
+      <div class="move"><span class="type" style="background:var(--t-ground)">땅</span>압정뿌리기</div>
+      <div class="move"><span class="type" style="background:var(--t-rock)">바위</span>스텔스록</div>
+    </div>
+  </div>
+  <div class="aim"><dl>
+    <dt>배분</dt><dd>HP 32·방어 31·스피드 3(카드 기준). 원문에는 배분 의도가 적혀 있지 않습니다.</dd>
+  </dl></div>
+  <div class="desc"><ul>
+    <li>원문에는 개체별 해설이 없습니다. 선출 설명으로 보면 두 가지 선출 모두에 들어가는 설치 담당으로, 압정뿌리기·스텔스록을 깔아 루카리오나 대쓰여너가 상대를 뚫기 쉽게 만드는 역할입니다.</li>
+    <li>결과 화면의 닉네임은 「ガリブー」입니다.</li>
+  </ul></div>
+</article>
+
+<!-- 2. 블래키 -->
+<article class="mon">
+  <div class="mon-head">
+    <span class="no">No.197</span><h3><img class="pkicon" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/197.png" alt="" loading="lazy">블래키 (수컷)</h3>
+    <span class="types"><span class="type" style="background:var(--t-dark)">악</span></span>
+    <div class="meta"><span>도구 <b>먹다남은음식</b></span><span>특성 <b>정신력</b></span><span>성격 <b>대담</b> (방어↑ 공격↓)</span></div>
+  </div>
+  <div class="mon-body">
+    <div class="stats">
+      <div class="stat hdr"><span></span><span></span><span class="v">실수치</span><span>포인트</span><span></span></div>
+      <div class="stat"><span class="k">HP</span><span></span><span class="v">202</span><span class="bar"><i style="width:100%"></i></span><span class="p">32</span></div>
+      <div class="stat"><span class="k">공격</span><span></span><span class="v down">76</span><span class="bar"><i style="width:0"></i></span><span class="p">0</span></div>
+      <div class="stat"><span class="k">방어</span><span></span><span class="v up">178</span><span class="bar"><i style="width:100%"></i></span><span class="p">32</span></div>
+      <div class="stat"><span class="k">특공</span><span></span><span class="v">80</span><span class="bar"><i style="width:0"></i></span><span class="p">0</span></div>
+      <div class="stat"><span class="k">특방</span><span></span><span class="v">152</span><span class="bar"><i style="width:6.25%"></i></span><span class="p">2</span></div>
+      <div class="stat"><span class="k">스피드</span><span></span><span class="v">85</span><span class="bar"><i style="width:0"></i></span><span class="p">0</span></div>
+    </div>
+    <div class="moves">
+      <div class="move"><span class="type" style="background:var(--t-dark)">악</span>속임수</div>
+      <div class="move"><span class="type" style="background:var(--t-normal)">노말</span>하품</div>
+      <div class="move"><span class="type" style="background:var(--t-fight)">격투</span>판별</div>
+      <div class="move"><span class="type" style="background:var(--t-normal)">노말</span>희망사항</div>
+    </div>
+  </div>
+  <div class="aim"><dl>
+    <dt>배분</dt><dd>HP 32·방어 32·특방 2(카드 기준). 원문에는 배분 의도가 적혀 있지 않습니다.</dd>
+  </dl></div>
+  <div class="desc"><ul>
+    <li>원문에는 개체별 해설이 없습니다. 선출 설명에 따르면 블래키를 꼭 내야 하는 대면에서만 냈습니다.</li>
+    <li>결과 화면의 닉네임은 「フレネミー(프레너미, 친구인 척하는 적)」입니다. 작성자는 블래키를 낼 상황을 제대로 가려내지 않으면 이름 그대로 아군의 발목을 잡는 "프레너미"가 된다고 농담했습니다.</li>
+  </ul></div>
+</article>
+
+<!-- 3. 대쓰여너 -->
+<article class="mon">
+  <div class="mon-head">
+    <span class="no">No.902</span><h3><img class="pkicon" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/902.png" alt="" loading="lazy">대쓰여너 (수컷)</h3>
+    <span class="types"><span class="type" style="background:var(--t-water)">물</span><span class="type" style="background:var(--t-ghost)">고스트</span></span>
+    <div class="meta"><span>도구 <b>저주의부적</b></span><span>특성 <b>적응력</b></span><span>성격 <b>고집</b> (공격↑ 특공↓)</span></div>
+  </div>
+  <div class="mon-body">
+    <div class="stats">
+      <div class="stat hdr"><span></span><span></span><span class="v">실수치</span><span>포인트</span><span></span></div>
+      <div class="stat"><span class="k">HP</span><span></span><span class="v">195</span><span class="bar"><i style="width:0"></i></span><span class="p">0</span></div>
+      <div class="stat"><span class="k">공격</span><span></span><span class="v up">180</span><span class="bar"><i style="width:100%"></i></span><span class="p">32</span></div>
+      <div class="stat"><span class="k">방어</span><span></span><span class="v">87</span><span class="bar"><i style="width:6.25%"></i></span><span class="p">2</span></div>
+      <div class="stat"><span class="k">특공</span><span></span><span class="v down">90</span><span class="bar"><i style="width:0"></i></span><span class="p">0</span></div>
+      <div class="stat"><span class="k">특방</span><span></span><span class="v">95</span><span class="bar"><i style="width:0"></i></span><span class="p">0</span></div>
+      <div class="stat"><span class="k">스피드</span><span></span><span class="v">130</span><span class="bar"><i style="width:100%"></i></span><span class="p">32</span></div>
+    </div>
+    <div class="moves">
+      <div class="move"><span class="type" style="background:var(--t-ghost)">고스트</span>성묘</div>
+      <div class="move"><span class="type" style="background:var(--t-water)">물</span>웨이브태클</div>
+      <div class="move"><span class="type" style="background:var(--t-water)">물</span>아쿠아제트</div>
+      <div class="move"><span class="type" style="background:var(--t-psychic)">에스퍼</span>고속이동</div>
+    </div>
+  </div>
+  <div class="aim"><dl>
+    <dt>배분</dt><dd>공격 32·스피드 32·방어 2(카드 기준). 원문에는 배분 의도가 적혀 있지 않습니다.</dd>
+  </dl></div>
+  <div class="desc"><ul>
+    <li>원문에는 개체별 해설이 없습니다. 기본 선출과 블래키 선출 모두에 들어가는 공격 담당입니다.</li>
+    <li>결과 화면의 닉네임은 「バカドッグ」입니다.</li>
+  </ul></div>
+</article>
+
+<!-- 4. 메가루카리오Z -->
+<article class="mon">
+  <div class="mon-head">
+    <span class="no">No.448</span><h3><img class="pkicon" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10310.png" alt="" loading="lazy">메가루카리오Z (수컷)</h3>
+    <span class="types"><span class="type" style="background:var(--t-fight)">격투</span><span class="type" style="background:var(--t-steel)">강철</span></span>
+    <div class="meta"><span>도구 <b>루카리오나이트Z</b></span><span>특성 <b>정신력 → 파동의방호 (はどうのぼうご, 확인 필요)</b></span><span>성격 <b>겁쟁이</b> (스피드↑ 공격↓)</span></div>
+  </div>
+  <div class="mon-body">
+    <div class="stats">
+      <div class="stat hdr"><span></span><span class="v">메가 전</span><span class="v">메가 후</span><span>포인트</span><span></span></div>
+      <div class="stat"><span class="k">HP</span><span class="v dim">147</span><span class="v">147</span><span class="bar"><i style="width:6.25%"></i></span><span class="p">2</span></div>
+      <div class="stat"><span class="k">공격</span><span class="v dim">117</span><span class="v down">108</span><span class="bar"><i style="width:0"></i></span><span class="p">0</span></div>
+      <div class="stat"><span class="k">방어</span><span class="v dim">90</span><span class="v">90</span><span class="bar"><i style="width:0"></i></span><span class="p">0</span></div>
+      <div class="stat"><span class="k">특공</span><span class="v dim">167</span><span class="v">216</span><span class="bar"><i style="width:100%"></i></span><span class="p">32</span></div>
+      <div class="stat"><span class="k">특방</span><span class="v dim">90</span><span class="v">90</span><span class="bar"><i style="width:0"></i></span><span class="p">0</span></div>
+      <div class="stat"><span class="k">스피드</span><span class="v dim">156</span><span class="v up">223</span><span class="bar"><i style="width:100%"></i></span><span class="p">32</span></div>
+    </div>
+    <div class="moves">
+      <div class="move"><span class="type" style="background:var(--t-fight)">격투</span>진공파</div>
+      <div class="move"><span class="type" style="background:var(--t-dark)">악</span>악의파동</div>
+      <div class="move"><span class="type" style="background:var(--t-steel)">강철</span>러스터캐논</div>
+      <div class="move"><span class="type" style="background:var(--t-dark)">악</span>나쁜음모</div>
+    </div>
+  </div>
+  <div class="aim"><dl>
+    <dt>배분</dt><dd>특공 32·스피드 32·HP 2(카드 기준). 원문에는 배분 의도가 적혀 있지 않습니다.</dd>
+    <dt>수치</dt><dd>메가 전 실수치는 계산값입니다.</dd>
+  </dl></div>
+  <div class="desc"><ul>
+    <li>원문에는 개체별 해설이 없습니다. 기본 선출에서 대쓰여너와 함께 두 마리 공격 담당 중 하나이고, 둘 중 상대 파티에 통하기 쉬운 쪽으로 밀어붙입니다.</li>
+    <li>결과 화면의 닉네임은 「リオル」입니다.</li>
+  </ul></div>
+</article>
+
+<!-- 5. 브리두라스 -->
+<article class="mon">
+  <div class="mon-head">
+    <span class="no">No.1018</span><h3><img class="pkicon" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/1018.png" alt="" loading="lazy">브리두라스 (수컷)</h3>
+    <span class="types"><span class="type" style="background:var(--t-steel)">강철</span><span class="type" style="background:var(--t-dragon)">드래곤</span></span>
+    <div class="meta"><span>도구 <b>레드카드</b></span><span>특성 <b>옹골참</b></span><span>성격 <b>겁쟁이</b> (스피드↑ 공격↓)</span></div>
+  </div>
+  <div class="mon-body">
+    <div class="stats">
+      <div class="stat hdr"><span></span><span></span><span class="v">실수치</span><span>포인트</span><span></span></div>
+      <div class="stat"><span class="k">HP</span><span></span><span class="v">167</span><span class="bar"><i style="width:6.25%"></i></span><span class="p">2</span></div>
+      <div class="stat"><span class="k">공격</span><span></span><span class="v down">112</span><span class="bar"><i style="width:0"></i></span><span class="p">0</span></div>
+      <div class="stat"><span class="k">방어</span><span></span><span class="v">150</span><span class="bar"><i style="width:0"></i></span><span class="p">0</span></div>
+      <div class="stat"><span class="k">특공</span><span></span><span class="v">177</span><span class="bar"><i style="width:100%"></i></span><span class="p">32</span></div>
+      <div class="stat"><span class="k">특방</span><span></span><span class="v">85</span><span class="bar"><i style="width:0"></i></span><span class="p">0</span></div>
+      <div class="stat"><span class="k">스피드</span><span></span><span class="v up">150</span><span class="bar"><i style="width:100%"></i></span><span class="p">32</span></div>
+    </div>
+    <div class="moves">
+      <div class="move"><span class="type" style="background:var(--t-dragon)">드래곤</span>용성군</div>
+      <div class="move"><span class="type" style="background:var(--t-steel)">강철</span>러스터캐논</div>
+      <div class="move"><span class="type" style="background:var(--t-dark)">악</span>악의파동</div>
+      <div class="move"><span class="type" style="background:var(--t-rock)">바위</span>스텔스록</div>
+    </div>
+  </div>
+  <div class="aim"><dl>
+    <dt>배분</dt><dd>특공 32·스피드 32·HP 2(카드 기준). 원문에는 배분 의도가 적혀 있지 않습니다.</dd>
+  </dl></div>
+  <div class="desc"><ul>
+    <li>원문에는 개체별 해설이 없습니다. 플라엣테와 함께 기본적으로는 선출하지 않았고, 상대에게 잘 통할 것 같다고 느낄 때만 냈습니다.</li>
+    <li>결과 화면의 닉네임은 「ガンゼウス」입니다.</li>
+  </ul></div>
+</article>
+
+<!-- 6. 메가플라엣테 -->
+<article class="mon">
+  <div class="mon-head">
+    <span class="no">No.670</span><h3><img class="pkicon" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10296.png" alt="" loading="lazy">메가플라엣테 (암컷)</h3>
+    <span class="types"><span class="type" style="background:var(--t-fairy)">페어리</span></span>
+    <div class="meta"><span>도구 <b>플라베베나이트</b></span><span>특성 <b>플라워베일 → 페어리오라</b></span><span>성격 <b>겁쟁이</b> (스피드↑ 공격↓)</span></div>
+  </div>
+  <div class="mon-body">
+    <div class="stats">
+      <div class="stat hdr"><span></span><span class="v">메가 전</span><span class="v">메가 후</span><span>포인트</span><span></span></div>
+      <div class="stat"><span class="k">HP</span><span class="v dim">165</span><span class="v">165</span><span class="bar"><i style="width:50%"></i></span><span class="p">16</span></div>
+      <div class="stat"><span class="k">공격</span><span class="v dim">76</span><span class="v down">94</span><span class="bar"><i style="width:0"></i></span><span class="p">0</span></div>
+      <div class="stat"><span class="k">방어</span><span class="v dim">87</span><span class="v">107</span><span class="bar"><i style="width:0"></i></span><span class="p">0</span></div>
+      <div class="stat"><span class="k">특공</span><span class="v dim">163</span><span class="v">193</span><span class="bar"><i style="width:56.25%"></i></span><span class="p">18</span></div>
+      <div class="stat"><span class="k">특방</span><span class="v dim">148</span><span class="v">168</span><span class="bar"><i style="width:0"></i></span><span class="p">0</span></div>
+      <div class="stat"><span class="k">스피드</span><span class="v dim">158</span><span class="v up">169</span><span class="bar"><i style="width:100%"></i></span><span class="p">32</span></div>
+    </div>
+    <div class="moves">
+      <div class="move"><span class="type" style="background:var(--t-fairy)">페어리</span>문포스</div>
+      <div class="move"><span class="type" style="background:var(--t-psychic)">에스퍼</span>사이코키네시스</div>
+      <div class="move"><span class="type" style="background:var(--t-psychic)">에스퍼</span>명상</div>
+      <div class="move"><span class="type" style="background:var(--t-normal)">노말</span>대타출동</div>
+    </div>
+  </div>
+  <div class="aim"><dl>
+    <dt>배분</dt><dd>스피드 32·특공 18·HP 16(카드 기준). 원문에는 배분 의도가 적혀 있지 않습니다.</dd>
+    <dt>수치</dt><dd>메가 전 실수치는 계산값입니다.</dd>
+  </dl></div>
+  <div class="desc"><ul>
+    <li>원문에는 개체별 해설이 없습니다. 브리두라스와 함께 기본적으로는 선출하지 않았고, 잘 통할 것 같을 때만 냈습니다.</li>
+    <li>결과 화면의 닉네임은 「ヤリラフィー」입니다.</li>
+  </ul></div>
+</article>
+
+<h2>선출</h2>
+<div class="selections">
+  <div class="sel"><div class="lineup">기본: 한카리아스 + 루카리오 + 대쓰여너</div><p>한카리아스로 압정뿌리기·스텔스록을 깔고, 루카리오와 대쓰여너 중 상대 파티를 통과하기 쉬운 쪽으로 밀어붙여 뚫습니다. 전체 대전의 7~8할은 이 선출이었다고 합니다.</p></div>
+  <div class="sel"><div class="lineup">한카리아스 + 블래키 + 대쓰여너</div><p>블래키를 꼭 내야 하는 대면에서만 쓴 선출입니다. 블래키는 낼 상황을 제대로 가려내지 않으면 오히려 아군의 발목을 잡는 일(닉네임대로 "프레너미")이 있어서, 정말 필요한 대전에서만 냈습니다.</p></div>
+  <div class="sel"><div class="lineup">브리두라스 · 플라엣테</div><p>기본적으로는 선출하지 않았습니다. 상대에게 잘 통할 것 같다고 느낄 때만 냈습니다.</p></div>
+</div>
+
+<h2>결과와 소감</h2>
+<div class="steps">
+  <div class="step">
+    <h3>결과</h3>
+    <ul>
+      <li>시즌 M-8 싱글배틀, 2026.11.04 ~ 12.02 10:59. 챔피언급 <b>71위</b>, 최종 레이트 <b>2336.632</b>입니다. 트레이너 이름은 はかせ입니다.</li>
+    </ul>
+  </div>
+  <div class="step">
+    <h3>후기</h3>
+    <ul>
+      <li>레귤레이션 M-C 시즌 8을 마친 소감입니다. 시즌 초기부터 계속 해 왔지만 이렇다 할 결과가 없었기에, 우선 첫 챔피언급과 두 자리 순위를 달성한 것이 기쁘다고 했습니다.</li>
+      <li>원문에 첨부된 지난 시즌 순위 화면은 아래와 같습니다(M-7은 화면에 보이지 않습니다).</li>
+    </ul>
+    <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>시즌</th><th>M-1</th><th>M-2</th><th>M-3</th><th>M-4</th><th>M-5</th><th>M-6</th><th>M-8</th></tr></thead>
+      <tbody><tr><td>순위</td><td>72966위</td><td>78188위</td><td>19556위</td><td>19624위</td><td>12026위</td><td>1117위</td><td><b>71위</b></td></tr></tbody>
+    </table>
+    </div>
+    <ul style="margin-top:10px">
+      <li>그래도 이걸로 만족한 것은 아니며, 항상 한 자리 순위를 노리는 자세는 바꾸지 않고 앞으로도 챔피언스를 계속하겠다고 했습니다.</li>
+    </ul>
+  </div>
+  <div class="step">
+    <h3>본론 + 사족: 이 게임은 멘탈 게임이다</h3>
+    <ul>
+      <li>작성자는 여기부터는 자기 주장이 강한 내용이니 뒤로 가기를 권한다고 먼저 밝혔습니다. 위 순위 화면에서 보듯 지금까지는 빈말로도 좋은 결과가 아니었기에, 이번에 챔피언급에 이르기까지의 마음가짐을 적어 글을 마무리합니다.</li>
+      <li>결론부터 말하면 <b>이 게임은 멘탈 게임</b>이라는 것입니다. 물론 구축·선출·플레이도 중요하지만, 멘탈은 그와 똑같이 중요한 요소라고 봅니다.</li>
+      <li>목표는 두 자리 순위, 최종적으로는 한 자리 순위였습니다. 하지만 그렇게 쉽게 상위 플레이어처럼 될 수는 없으니, 눈앞의 이익이나 단기 결과에 얽매이지 않고 장기적인 성장에 무게를 뒀습니다.</li>
+      <li>여기서 만화 『하이큐!!』의 한 장면을 인용했습니다. 이나리자키고 배구부 선수의 대사로, "나를 구축하는 건 매일의 행동이고 '결과'는 부산물에 불과해. 장래에 배구로 먹고살 것도 아니고"라는 내용입니다.</li>
+      <li>내가 노력할 때 다른 사람들도 당연히 노력하고 있습니다. 특히 상위 플레이어라 불리는 "포켓몬 신선"들은 평범한 우리보다 훨씬 오래 포켓몬과 진지하게 마주해 왔습니다. 그들을 따라잡으려면 먼저 멘탈을 최강으로 만드는 것이 필수라고 생각했습니다.</li>
+      <li>이 게임에는 의욕을 꺾는 요소가 온갖 곳에 있습니다(운 나쁜 패배, 연패, 상대의 막무가내 플레이 등). 이럴 때 화가 나는 것 자체는 결코 나쁘지 않습니다(사람이니까요).</li>
+      <li>하지만 운 나쁜 패배를 계속 곱씹거나 상대 행동에 불평하며 남 탓을 하는 시간은 정말 낭비입니다. 포켓몬이라는 게임 특성상 운이 끼는 건 어쩔 수 없으니 받아들이자고 합니다.</li>
+      <li>자기 불운을 자랑할 시간이 있다면, 운으로 진 대전에서 자신의 플레이나 선출에 실수가 없었는지만 돌아보면 됩니다. 최선의 행동을 했다면 "나는 틀리지 않았다"는 자신감과 흔들리지 않는 멘탈을 지키기 쉬워집니다.</li>
+      <li>이런 마음가짐이 생기자 자기 행동에 자신이 붙었고, 결과도 따라왔다고 느꼈다고 합니다. 아직 미숙한 부분이 많지만 최상위 플레이어를 따라잡도록 매진하겠다고 했습니다.</li>
+      <li>마지막으로 『하이큐!!』 30권의 장면을 하나 더 인용했습니다. "반년에 한 번쯤 멘탈이 한없이 마이너스로 기울었을 때 생각한다, 나는 평범하다고" → "그런데 평범한 나여, 고개 숙이고 있을 틈이 있나"라는 대사입니다.</li>
+      <li>결론적으로 하고 싶은 말은 "하이큐는 신"이라는 농담으로 글을 맺었습니다.</li>
+    </ul>
+  </div>
+</div>
+
+<h2>용어 메모</h2>
+<dl class="gloss">
+  <dt>당하기꾼 (当たり屋)</dt><dd>원래는 일부러 차에 부딪혀 돈을 뜯는 사람. 제목에서는 시비를 걸어오는 상대 정도의 뜻으로 보이며, 원문에 정확한 의도 설명은 없습니다.</dd>
+  <dt>두들겨 패다 (ド突き回す)</dt><dd>마구 때려눕히다</dd>
+  <dt>스탠더드 파티 (スタンパ)</dt><dd>스탠더드 파티의 줄임말</dd>
+  <dt>M-C</dt><dd>레귤레이션 M-C. 원문은 시즌 8을 그 마지막 시즌이라고 적었습니다.</dd>
+  <dt>챔피언급 (チャンピオン級)</dt><dd>랭크배틀 최상위 클래스</dd>
+  <dt>모래 파티 (砂パ)</dt><dd>모래바람을 활용하는 파티</dd>
+  <dt>통함 (刺さり)</dt><dd>환경·상대 파티에 잘 통하는 정도</dd>
+  <dt>구축 미아 (構築迷子)</dt><dd>쓸 파티를 정하지 못하고 헤매는 상태</dd>
+  <dt>같이 죽기로 하다 (心中する)</dt><dd>한 파티를 끝까지 쓰기로 마음먹음</dd>
+  <dt>뿌리다 (撒く)</dt><dd>압정뿌리기·스텔스록 같은 설치기를 깖</dd>
+  <dt>루카·이다이 (ルカ・イダイ)</dt><dd>루카리오·대쓰여너. 「ガブ・ブラ・ブリ」는 한카리아스·블래키·브리두라스</dd>
+  <dt>통과시키다 / 뚫어 버리다 (通す / ぶち抜く)</dt><dd>상대 파티를 상대로 공격을 밀어붙여 쓰러뜨려 나감</dd>
+  <dt>프레너미 (フレネミー)</dt><dd>friend+enemy. 블래키의 닉네임이자, 잘못 내면 아군의 발목을 잡는다는 농담</dd>
+  <dt>두 자리 / 한 자리 (2桁 / 1桁)</dt><dd>최종 순위 10~99위 / 1~9위</dd>
+  <dt>뒤로 가기 권장 (ブラウザバック推奨) / 자아 강함 (自我強め)</dt><dd>읽지 않고 나가도 된다는 예고 / 자기 주장이 강한 내용</dd>
+  <dt>포켓몬 신선 (ポケモン仙人)</dt><dd>오래 깊이 파고든 최상위 플레이어를 부르는 표현</dd>
+  <dt>운 나쁜 패배 (運負け)</dt><dd>운 요소 때문에 진 대전</dd>
+  <dt>양키 행동 (ヤンキー行動)</dt><dd>근거 없이 배짱으로 밀어붙이는 막무가내 플레이</dd>
+  <dt>남 탓 (他責)</dt><dd>결과의 책임을 남이나 운에 돌림</dd>
+  <dt>하이큐 (ハイキュー)</dt><dd>배구 만화 『하이큐!!』(후루다테 하루이치, 슈에이샤)</dd>
+</dl>
+
+<footer>원문: <a href="https://pokesol.app/u/prof_oak102/articles/0d1ac1d052670206">pokesol.app 「【M-8 最終71位/R2336】当たり屋ド突き回しスタンパ」</a>. 순위·레이트·기간·성별·닉네임은 결과 화면과 대조했고, 순위·레이트는 pokedb 기록과도 같습니다. 실수치·포인트·성격·특성·도구·기술은 원문 포켓몬 카드 기준이며, 메가 전 실수치는 계산값입니다. 원문에는 PP, 개체별 배분 의도·해설, 부담스러운 상대 항목이 없습니다.</footer>
+</div>
+</body>
+</html>

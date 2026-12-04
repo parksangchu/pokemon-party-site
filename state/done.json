@@ -1618,5 +1618,35 @@
   "status": "ok",
   "file": "parties/aki6060-M8-party.html",
   "at": "2026-12-04T11:36:14"
+ },
+ "https://blog.naver.com/suzupoke1010/224503725414": {
+  "tries": 0,
+  "status": "ok",
+  "file": "parties/suzu-M8-party.html",
+  "at": "2026-12-04T17:42:24"
+ },
+ "https://pokesol.app/u/prof_oak102/articles/0d1ac1d052670206": {
+  "tries": 0,
+  "status": "ok",
+  "file": "parties/prof_oak102-M8-party.html",
+  "at": "2026-12-04T17:42:50"
+ },
+ "https://1nko-x.hatenablog.com/entry/20261203/fever": {
+  "tries": 0,
+  "status": "ok",
+  "file": "parties/1nko-x-M8-party.html",
+  "at": "2026-12-04T17:46:43"
+ },
+ "https://keykko.hatenablog.com/entry/2026/12/03/214506": {
+  "tries": 0,
+  "status": "ok",
+  "file": "parties/keykko-M8-party.html",
+  "at": "2026-12-04T17:47:04"
+ },
+ "https://pokesol.app/u/gita7hero_joker/articles/f615a3e502dcfd35": {
+  "tries": 0,
+  "status": "ok",
+  "file": "parties/gita7hero_joker-M8-party.html",
+  "at": "2026-12-04T17:50:51"
  }
 }
