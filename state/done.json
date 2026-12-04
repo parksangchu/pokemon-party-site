@@ -1660,5 +1660,17 @@
   "status": "ok",
   "file": "parties/yayoiyukisuke-M8-party.html",
   "at": "2026-12-04T19:58:04"
+ },
+ "https://mizumo-yadon079.hatenablog.com/entry/2026/12/04/000917": {
+  "tries": 0,
+  "status": "ok",
+  "file": "parties/mizumo_yadon079-M8-party.html",
+  "at": "2026-12-05T00:04:36"
+ },
+ "https://xgongon.hatenablog.com/entry/2026/12/03/230330": {
+  "tries": 0,
+  "status": "ok",
+  "file": "parties/xGONGON-M8-party.html",
+  "at": "2026-12-05T00:05:55"
  }
 }
