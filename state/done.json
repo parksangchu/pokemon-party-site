@@ -1648,5 +1648,17 @@
   "status": "ok",
   "file": "parties/gita7hero_joker-M8-party.html",
   "at": "2026-12-04T17:50:51"
+ },
+ "https://chibenpoke.hatenablog.com/entry/2026/12/04/165256": {
+  "tries": 0,
+  "status": "ok",
+  "file": "parties/chiben_620-M8-party.html",
+  "at": "2026-12-04T19:56:43"
+ },
+ "https://pokesol.app/u/yayoiyukisuke/articles/8b5b2f7a94771fce": {
+  "tries": 0,
+  "status": "ok",
+  "file": "parties/yayoiyukisuke-M8-party.html",
+  "at": "2026-12-04T19:58:04"
  }
 }
