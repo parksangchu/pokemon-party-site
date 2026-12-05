@@ -1672,5 +1672,23 @@
   "status": "ok",
   "file": "parties/xGONGON-M8-party.html",
   "at": "2026-12-05T00:05:55"
+ },
+ "https://oniyan0916.hatenablog.com/entry/2026/12/05/212923": {
+  "tries": 0,
+  "status": "ok",
+  "file": "parties/oniyan0916-M8-party.html",
+  "at": "2026-12-05T22:19:48"
+ },
+ "https://csunny.hatenablog.com/entry/2026/12/05/115651": {
+  "tries": 0,
+  "status": "ok",
+  "file": "parties/csunny-M8-party.html",
+  "at": "2026-12-05T22:19:49"
+ },
+ "https://pokesol.app/u/ajimu_pokemon/articles/fc7ef3fe85b395c2": {
+  "tries": 0,
+  "status": "ok",
+  "file": "parties/ajimu_pokemon-M8-party.html",
+  "at": "2026-12-05T22:23:41"
  }
 }
