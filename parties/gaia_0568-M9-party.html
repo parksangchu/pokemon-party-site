@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>gaia_0568 M-9 레이트 2075 지우 파티</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;600;800&family=IBM+Plex+Sans+KR:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: 좁은 본문 컬럼 + 포켓몬별 카드(기본정보 | 실수치·포인트 막대 | 기술) */
+:root{
+  --bg:#f3f2f7; --surface:#ffffff; --ink:#1d1b29; --muted:#625e78; --line:#dddbe7;
+  --accent:#5b3fd0; --accent-soft:#ece7ff; --bar:#f08a24; --bar-bg:#e6e4ee;
+  --up:#d6336c; --down:#2f7bd6;
+  --display:"Gothic A1","Apple SD Gothic Neo",sans-serif;
+  --body:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  /* 타입 색 */
+  --t-ghost:#6d5a9e; --t-poison:#9b46c2; --t-ice:#3fb8d6; --t-dark:#4a3f3a; --t-psychic:#e8456f;
+  --t-fire:#e5482f; --t-normal:#9a9a8a; --t-water:#3a86e0; --t-fairy:#e57bd8; --t-ground:#a7672c;
+  --t-dragon:#4c57d6; --t-rock:#b0a571; --t-steel:#5c9eb0; --t-fight:#ee7b14; --t-bug:#8aa324;
+  --t-grass:#4fa83d; --t-flying:#6f9fe0; --t-electric:#e0b21a;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#14131b; --surface:#1d1b27; --ink:#ecebf4; --muted:#a29fb8; --line:#33303f;
+    --accent:#a996ff; --accent-soft:#2a2442; --bar:#f59a3c; --bar-bg:#2d2b39; --up:#ff6f9a; --down:#6aaeff;
+    color-scheme:dark; }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 var(--body);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:980px;margin:0 auto;padding-block:40px 80px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;line-height:1.3;margin:0}
+h1{font-size:clamp(26px,4vw,36px);font-weight:800}
+h2{font-size:22px;font-weight:800;margin-top:48px;margin-bottom:16px;padding-bottom:8px;border-bottom:2px solid var(--ink)}
+h3{font-size:16px;font-weight:600;margin:18px 0 6px}
+p{margin:0 0 10px}
+ul{margin:0 0 10px;padding-left:20px}
+li{margin:2px 0}
+a{color:var(--accent)}
+.eyebrow{font:600 12px/1 var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
+.lede{color:var(--muted);max-width:68ch;margin-top:12px}
+.result{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.chip{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:13px}
+.chip b{display:block;font:600 18px/1.2 var(--display)}
+.note{background:var(--accent-soft);border-radius:8px;padding:12px 14px;font-size:14px;margin-top:16px}
+.tbl-wrap{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--muted);font-size:12px;letter-spacing:.04em;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+.steps{display:grid;gap:14px}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.step h3{margin-top:0}
+/* 포켓몬 카드 */
+.mon{background:var(--surface);border:1px solid var(--line);border-radius:12px;margin-bottom:22px;overflow:hidden}
+.mon-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:14px 18px;border-bottom:1px solid var(--line)}
+.mon-head .no{font:500 12px var(--mono);color:var(--muted)}
+.mon-head h3{margin:0;font-size:20px;font-weight:800}
+.types{display:flex;gap:4px}
+.type{font:600 11px/1 var(--display);color:#fff;padding:4px 7px;border-radius:4px}
+.meta{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--muted);width:100%}
+.meta b{color:var(--ink);font-weight:600}
+.mon-body{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:0}
+.stats{padding:14px 18px;border-right:1px solid var(--line)}
+.moves{padding:14px 18px}
+.stat{display:grid;grid-template-columns:48px 44px 44px minmax(0,1fr) 26px;align-items:center;gap:8px;font-size:13px;padding:3px 0;font-variant-numeric:tabular-nums}
+.stat .k{color:var(--muted)}
+.stat .v{font-family:var(--mono);text-align:right}
+.stat .v.dim{color:var(--muted)}
+.stat .bar{height:7px;background:var(--bar-bg);border-radius:4px;overflow:hidden}
+.stat .bar i{display:block;height:100%;background:var(--bar);border-radius:4px}
+.stat .p{font-family:var(--mono);text-align:right}
+.stat.hdr{font-size:11px;color:var(--muted);letter-spacing:.03em}
+.up{color:var(--up)} .down{color:var(--down)}
+.move{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.move:last-child{border-bottom:0}
+.move .type{min-width:44px;text-align:center}
+.move .pp{margin-left:auto;font:500 12px var(--mono);color:var(--muted)}
+.aim{padding:12px 18px;border-top:1px solid var(--line);font-size:14px;background:color-mix(in srgb,var(--accent-soft) 45%,transparent)}
+.aim dt{font-weight:600;font-size:12px;color:var(--accent);letter-spacing:.04em}
+.aim dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px}
+.aim dd{margin:0}
+.desc{padding:14px 18px;border-top:1px solid var(--line);font-size:14.5px}
+.desc ul{max-width:72ch}
+.badge{display:inline-block;font:600 11px/1 var(--display);background:var(--accent);color:var(--surface);padding:4px 7px;border-radius:4px;vertical-align:2px;margin-left:4px}
+.selections{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.sel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.sel .lineup{font:700 15px var(--display);margin-bottom:4px}
+.sel p{font-size:13.5px;color:var(--muted);margin:0}
+dl.gloss{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 16px;margin:0;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 18px;font-size:14px}
+dl.gloss dt{font-weight:600}
+dl.gloss dd{margin:0;color:var(--muted)}
+footer{margin-top:48px;font-size:13px;color:var(--muted)}
+@media (max-width:720px){
+  .mon-body{grid-template-columns:1fr}
+  .stats{border-right:0;border-bottom:1px solid var(--line)}
+  dl.gloss{grid-template-columns:1fr}
+  dl.gloss dd{margin-bottom:6px}
+}
+</style>
+<style id="pkicon-css">.pkicon{width:40px;height:40px;image-rendering:pixelated;vertical-align:middle;margin:-8px 2px -8px -6px}.mon-head .pkicon{width:56px;height:56px;margin:-12px 4px -12px -8px}</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="eyebrow">포켓몬 챔피언스 · 랭크배틀 싱글배틀</div>
+  <h1>gaia_0568의 시즌 M-9 레이트 2000 달성 파티 "지우 파티"</h1>
+  <p class="lede">일본 유저 gaia_0568의 파티 소개 글 「레이트 2000 달성 · 지우 파티(サトシパ)」를 한국어판 용어 기준으로 정리했습니다. 애니메이션 주인공 지우(サトシ)가 실제로 잡은 포켓몬(과 그 진화형)만으로 짠 통일 파티입니다. 망나뇽·잠만보·메가루카리오Z를 처음부터 축으로 두고, 나머지 자리를 여러 번 바꾼 끝에 메가거북왕과 개굴닌자를 넣은 형태에 도달했습니다. 작성자의 첫 통일 파티이자 첫 파티 소개 글입니다.</p>
+  <div class="result">
+    <div class="chip">최고 순위<b>507위</b></div>
+    <div class="chip">최고 레이트<b>2075.366</b></div>
+    <div class="chip">시즌 / 레귤레이션<b>M-9 / M-C</b></div>
+    <div class="chip">파티 테마<b>지우 파티 (통일)</b></div>
+  </div>
+  <div class="note">챔피언스에서는 노력치가 <b>포인트제</b>입니다. 능력치 하나에 최대 32, 합계 66입니다. 아래 막대와 오른쪽 숫자가 그 포인트이고, 가운데 숫자가 실수치입니다. 순위·레이트는 원문 본문("최고 레이트 2075.366")과 결과 화면 스크린샷(마스터볼급, 순위 507위, 레이트 2075.366) 기준입니다. 글은 시즌 진행 중에 쓰였으므로 최종 기록이 아니라 최고 기록입니다. 시즌 번호(M-9)는 원문이 아니라 글이 수집된 시점의 분류를 따랐고, 원문에는 "레귤레이션 M-C"만 적혀 있습니다.</div>
+</header>
+
+<h2>파티 한눈에 보기</h2>
+<div class="tbl-wrap">
+<table>
+  <thead><tr><th>#</th><th>포켓몬</th><th>특성</th><th>도구</th><th>성격</th><th>기술</th></tr></thead>
+  <tbody>
+    <tr><td>1</td><td><img class="pkicon" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/149.png" alt="" loading="lazy"><b>망나뇽</b></td><td>멀티스케일</td><td>울퉁불퉁멧</td><td>고집</td><td>신속 / 드래곤테일 / 화염방사 / 날개쉬기</td></tr>
+    <tr><td>2</td><td><img class="pkicon" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/143.png" alt="" loading="lazy"><b>잠만보</b></td><td>두꺼운지방</td><td>먹다남은음식</td><td>장난꾸러기</td><td>냉동펀치 / 지진 / 하품 / 방어</td></tr>
+    <tr><td>3</td><td><img class="pkicon" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/658.png" alt="" loading="lazy"><b>개굴닌자</b></td><td>변환자재</td><td>생명의구슬</td><td>조심</td><td>냉동빔 / 오물웨이브 / 풀묶기 / 악의파동</td></tr>
+    <tr><td>4</td><td><img class="pkicon" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10310.png" alt="" loading="lazy"><b>메가루카리오Z</b></td><td>정신력 → 파동의방호</td><td>루카리오나이트Z</td><td>겁쟁이</td><td>파동탄 / 악의파동 / 철제광선 / 진공파</td></tr>
+    <tr><td>5</td><td><img class="pkicon" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10036.png" alt="" loading="lazy"><b>메가거북왕</b></td><td>급류 → 메가런처</td><td>거북왕나이트</td><td>조심</td><td>파동탄 / 악의파동 / 냉동빔 / 껍질깨기</td></tr>
+    <tr><td>6</td><td><img class="pkicon" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10233.png" alt="" loading="lazy"><b>히스이 블레이범</b></td><td>통찰</td><td>구애스카프</td><td>겁쟁이</td><td>분화 / 백귀야행 / 분연 / 도깨비불</td></tr>
+  </tbody>
+</table>
+</div>
+<p style="font-size:13.5px;color:var(--muted)">6번 히스이 블레이범은 원문의 파티 소개에는 카드가 없고 "＠1(나머지 한 자리)"로만 언급됩니다. 최고 레이트를 찍을 때 넣었던 포켓몬이지만 별로 강하지 않아 다른 포켓몬으로 바꾸고 싶다고 했습니다. 정보는 팀 화면·스테이터스 화면 스크린샷에서 옮겼습니다.</p>
+
+<h2>구성 과정</h2>
+<div class="steps">
+  <div class="step">
+    <h3>왜 지우 파티인가</h3>
+    <ul>
+      <li>레귤레이션 M-C가 시작되고 시간이 좀 지나 새 메가진화도 어느 정도 써 봤기에, 챔피언스에서 처음으로 통일 파티를 써 보기로 했습니다. 처음 고른 테마가 지우 파티입니다.</li>
+      <li>원래는 지우가 실제로 잡은 포켓몬만으로 짤 생각이었습니다. 강한 포켓몬을 자유롭게 쓰는 대신, 쓸 수 있는 포켓몬이 제한된 상태에서 어디까지 싸울 수 있는지 시험해 보고 싶었기 때문입니다. 도중부터는 잡은 포켓몬의 진화형도 쓰게 됐지만, 기본적으로는 "지우가 잡은 포켓몬"이라는 제한을 지켰습니다.</li>
+      <li>사실 지우는 딥상어동을 잡았으므로 규칙상 한카리아스도 쓸 수 있었습니다. 하지만 그러면 지우 파티다운 재미가 옅어진다고 보고 이번에는 넣지 않았습니다.</li>
+    </ul>
+  </div>
+  <div class="step">
+    <h3>처음 구성: 망나뇽·잠만보·루카리오를 축으로</h3>
+    <ul>
+      <li>처음에는 전 시즌에 지우 파티로 챔피언급을 달성한 사람의 렌탈 파티(「サトシパ最終チャンピオン｜ポケモンパーティ構築 - ポケモン徹底攻略」)를 참고해, 거기서 강했던 포켓몬을 받아들이며 짜기 시작했습니다.</li>
+      <li>이 단계부터 <b>망나뇽·잠만보·루카리오</b> 세 마리에 큰 매력을 느꼈습니다. 실제로 써 봐도 축으로 쓰기 편해서, 형태를 거의 바꾸지 않고 쓰기로 정했습니다. 그래서 조정의 중심은 나머지 자리를 어떻게 채우느냐였습니다.</li>
+    </ul>
+  </div>
+  <div class="step">
+    <h3>설치기 전략의 시행착오</h3>
+    <ul>
+      <li>대전을 거듭하면서 블래키나 찌리배리처럼 내구가 높은 포켓몬을 무너뜨리기 어렵다고 느꼈습니다.</li>
+      <li>그래서 독압정과 스텔스록으로 상대에게 부담을 주고 이쪽 공격이 잘 통하는 상황을 만드는 방향을 생각했습니다. 글라이온에게 스텔스록과 독압정을 들려 찌르호크와 조합하는 것 등을 시험했습니다.</li>
+      <li>설치기가 잘 먹혀 이긴 판도 있었지만, "지우가 잡은 포켓몬"이라는 제한 안에서는 설치 역할과 궁합이 좋은 아군을 갖추기 어려워 파티로서 안정시키지 못했습니다.</li>
+      <li>스텔스록을 쓸 수 있는 포켓몬으로 글라이온 외에 초염몽·악비아르 등도 후보에 올렸지만, 이쪽도 딱 맞는 조합을 찾지 못했습니다.</li>
+    </ul>
+  </div>
+  <div class="step">
+    <h3>메가진화 자리의 시행착오</h3>
+    <ul>
+      <li>마지막까지 고민한 또 하나가 메가진화 자리입니다. 루카리오를 메가진화시키는 것은 거의 확정이었지만, 그 밖에도 메가진화 자리를 둘지, 아예 메가진화를 한 마리로 좁힐지 등 여러 형태를 시험했습니다.</li>
+      <li>후보로는 나무킹, 리자몽Y, 찌르호크, 얼음귀신, 메가니움 등을 검토하고, 다른 포켓몬과의 조합을 생각하며 조정을 계속했습니다.</li>
+      <li>이후 환경에 많던 <b>구애스카프 한카리아스</b> 대책도 의식하게 됐습니다. 한카리아스에 어느 정도 강하면서 특정 상대만이 아니라 폭넓게 싸울 수 있는 메가진화 자리를 찾은 결과, 최종적으로 <b>메가거북왕</b>을 채용했습니다.</li>
+    </ul>
+  </div>
+  <div class="step">
+    <h3>중간 단계 구성 (원문 스크린샷 "구성 배치의 변화")</h3>
+    <p>원문 스크린샷에 남아 있는 이전 팀(팀 5)입니다. 망나뇽은 화염방사 대신 지진을 들고 있고, 글라이온과 메가리자몽X 자리가 최종 구성과 다릅니다. 이 스크린샷의 글라이온은 본문에서 말한 스텔스록·독압정 형이 아니라 칼춤 형입니다.</p>
+    <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>포켓몬</th><th>특성</th><th>도구</th><th>기술</th></tr></thead>
+      <tbody>
+        <tr><td>망나뇽 ♂</td><td>멀티스케일</td><td>울퉁불퉁멧</td><td>신속 / 드래곤테일 / 지진 / 날개쉬기</td></tr>
+        <tr><td>글라이온 ♂</td><td>괴력집게</td><td>기합의띠</td><td>지진 / 스케일샷 / 더블윙 / 칼춤</td></tr>
+        <tr><td>잠만보 ♂</td><td>두꺼운지방</td><td>먹다남은음식</td><td>하품 / 냉동펀치 / 지진 / 방어</td></tr>
+        <tr><td>개굴닌자 ♀</td><td>변환자재</td><td>생명의구슬</td><td>냉동빔 / 오물웨이브 / 풀묶기 / 악의파동</td></tr>
+        <tr><td>루카리오 ♂</td><td>정신력</td><td>루카리오나이트Z</td><td>파동탄 / 악의파동 / 철제광선 / 진공파</td></tr>
+        <tr><td>리자몽 ♀ (닉네임 Glurak)</td><td>맹화</td><td>리자몽나이트X</td><td>플레어드라이브 / 드래곤클로 / 번개펀치 / 용의춤</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+  <div class="step">
+    <h3>최종 구성으로</h3>
+    <ul>
+      <li>처음부터 축으로 삼은 망나뇽·잠만보·루카리오를 남기고, 나머지 자리를 몇 번이고 바꿨습니다.</li>
+      <li>최종적으로 메가거북왕을 메가진화 자리로 채용하고, 블레이범도 주력으로 쓰는 형태가 됐습니다.</li>
+      <li>처음부터 완성형이 보였던 것은 아니고, 설치기 파티나 메가진화 자리 변경 등 여러 형태를 시험한 끝에 지금의 구성에 도달했다고 합니다.</li>
+    </ul>
+  </div>
+</div>
+
+<h2>개체 소개</h2>
+
+<!-- 1. 망나뇽 -->
+<article class="mon">
+  <div class="mon-head">
+    <span class="no">No.149</span><h3><img class="pkicon" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/149.png" alt="" loading="lazy">망나뇽</h3><span class="badge">격투 받이</span>
+    <span class="types"><span class="type" style="background:var(--t-dragon)">드래곤</span><span class="type" style="background:var(--t-flying)">비행</span></span>
+    <div class="meta"><span>도구 <b>울퉁불퉁멧</b></span><span>특성 <b>멀티스케일</b></span><span>성격 <b>고집</b> (공격↑ 특공↓)</span><span>성별 <b>♂</b></span></div>
+  </div>
+  <div class="mon-body">
+    <div class="stats">
+      <div class="stat hdr"><span></span><span></span><span class="v">실수치</span><span>포인트</span><span></span></div>
+      <div class="stat"><span class="k">HP</span><span></span><span class="v">197</span><span class="bar"><i style="width:96.875%"></i></span><span class="p">31</span></div>
+      <div class="stat"><span class="k">공격</span><span></span><span class="v up">198</span><span class="bar"><i style="width:81.25%"></i></span><span class="p">26</span></div>
+      <div class="stat"><span class="k">방어</span><span></span><span class="v">115</span><span class="bar"><i style="width:0"></i></span><span class="p">0</span></div>
+      <div class="stat"><span class="k">특공</span><span></span><span class="v down">108</span><span class="bar"><i style="width:0"></i></span><span class="p">0</span></div>
+      <div class="stat"><span class="k">특방</span><span></span><span class="v">120</span><span class="bar"><i style="width:0"></i></span><span class="p">0</span></div>
+      <div class="stat"><span class="k">스피드</span><span></span><span class="v">109</span><span class="bar"><i style="width:28.125%"></i></span><span class="p">9</span></div>
+    </div>
+    <div class="moves">
+      <div class="move"><span class="type" style="background:var(--t-normal)">노말</span>신속</div>
+      <div class="move"><span class="type" style="background:var(--t-dragon)">드래곤</span>드래곤테일</div>
+      <div class="move"><span class="type" style="background:var(--t-fire)">불꽃</span>화염방사</div>
+      <div class="move"><span class="type" style="background:var(--t-flying)">비행</span>날개쉬기</div>
+    </div>
+  </div>
+  <div class="aim"><dl>
+    <dt>배분</dt><dd>원문에 배분 의도 설명은 없습니다. HP 31 · 공격 26 · 스피드 9입니다.</dd>
+    <dt>기술 변경</dt><dd>처음에는 지진이었지만, 메가갑주무사에 대응하는 속도를 높이고 아머까오에게 최소한의 데미지를 넣기 위해 화염방사로 바꿨습니다. 대신 지진을 뺀 탓에 누리레느가 꽤 버거워졌다고 합니다.</dd>
+  </dl></div>
+  <div class="desc">
+    <ul>
+      <li>울퉁불퉁멧을 들려, 주로 <b>격투타입을 교체로 받으러 나가는 역할</b>로 채용했습니다. 메가갑주무사·번치코·루카리오 등을 교체로 받으면서 울퉁불퉁멧 반동과 신속으로 깎아, <b>메가루카리오Z의 진공파로 쓰러뜨릴 수 있는 범위</b>에 넣는 움직임이 강력했습니다.</li>
+      <li>특히 버거웠던 스카프 한카리아스에게 강하게 움직일 수 있는 점이 우수했습니다. 역린과 지진이 이쪽 파티 전체에 그대로 통하지 않도록 운영할 수 있고, 상대가 역린으로 억지로 뚫으려 해도 울퉁불퉁멧 1회분과 드래곤테일의 데미지로 메가루카리오Z의 진공파 범위에 넣을 수 있었습니다.</li>
+      <li>개굴닌자가 상대의 스텔스록 설치 역할에 강해, 스텔스록을 깔리지 않은 채 경기를 진행할 수 있다는 점도 망나뇽에게 큰 이점이었습니다. 스텔스록 데미지 없이 움직일 수 있어 멀티스케일 등 장점을 살리기 쉬웠습니다.</li>
+    </ul>
+  </div>
+</article>
+
+<!-- 2. 잠만보 -->
+<article class="mon">
+  <div class="mon-head">
+    <span class="no">No.143</span><h3><img class="pkicon" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/143.png" alt="" loading="lazy">잠만보</h3><span class="badge">양면 받이</span>
+    <span class="types"><span class="type" style="background:var(--t-normal)">노말</span></span>
+    <div class="meta"><span>도구 <b>먹다남은음식</b></span><span>특성 <b>두꺼운지방</b></span><span>성격 <b>장난꾸러기</b> (방어↑ 특공↓)</span><span>성별 <b>♂</b></span><span>닉네임 <b>ごっちひふた</b></span></div>
+  </div>
+  <div class="mon-body">
+    <div class="stats">
+      <div class="stat hdr"><span></span><span></span><span class="v">실수치</span><span>포인트</span><span></span></div>
+      <div class="stat"><span class="k">HP</span><span></span><span class="v">257</span><span class="bar"><i style="width:68.75%"></i></span><span class="p">22</span></div>
+      <div class="stat"><span class="k">공격</span><span></span><span class="v">130</span><span class="bar"><i style="width:0"></i></span><span class="p">0</span></div>
+      <div class="stat"><span class="k">방어</span><span></span><span class="v up">128</span><span class="bar"><i style="width:100%"></i></span><span class="p">32</span></div>
+      <div class="stat"><span class="k">특공</span><span></span><span class="v down">76</span><span class="bar"><i style="width:0"></i></span><span class="p">0</span></div>
+      <div class="stat"><span class="k">특방</span><span></span><span class="v">142</span><span class="bar"><i style="width:37.5%"></i></span><span class="p">12</span></div>
+      <div class="stat"><span class="k">스피드</span><span></span><span class="v">50</span><span class="bar"><i style="width:0"></i></span><span class="p">0</span></div>
+    </div>
+    <div class="moves">
+      <div class="move"><span class="type" style="background:var(--t-ice)">얼음</span>냉동펀치</div>
+      <div class="move"><span class="type" style="background:var(--t-ground)">땅</span>지진</div>
+      <div class="move"><span class="type" style="background:var(--t-normal)">노말</span>하품</div>
+      <div class="move"><span class="type" style="background:var(--t-normal)">노말</span>방어</div>
+    </div>
+  </div>
+  <div class="aim"><dl>
+    <dt>배분</dt><dd>원문에 배분 의도 설명은 없습니다. HP 22 · 방어 32 · 특방 12로 물리·특수 양쪽을 받는 배분입니다.</dd>
+  </dl></div>
+  <div class="desc">
+    <ul>
+      <li>이 파티에서 물리·특수 양쪽을 받는 역할입니다. 두꺼운지방과 높은 특수 내구로 여러 버거운 포켓몬을 얼버무려 막았습니다.</li>
+      <li>구체적으로는 스카프 한카리아스, 메가한카리아스Z, 한 번 랭크업한 메가보만다처럼 메가루카리오Z로는 대응하기 어려운 상대에 더해, 파티 전체에서 대책이 얇았던 메가리자몽Y나 따라큐 등 정말 폭넓은 포켓몬을 맡았습니다.</li>
+      <li>기본적으로는 하품으로 상대를 교체시켜 흘려보내고, 이쪽에 유리한 대면을 만드는 역할입니다. 특정 포켓몬만 보는 것이 아니라 선출 단계에서 불안한 상대에게 폭넓게 대응할 수 있다는 점이 이 파티의 큰 강점이었습니다.</li>
+    </ul>
+  </div>
+</article>
+
+<!-- 3. 개굴닌자 -->
+<article class="mon">
+  <div class="mon-head">
+    <span class="no">No.658</span><h3><img class="pkicon" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/658.png" alt="" loading="lazy">개굴닌자</h3><span class="badge">선봉</span>
+    <span class="types"><span class="type" style="background:var(--t-water)">물</span><span class="type" style="background:var(--t-dark)">악</span></span>
+    <div class="meta"><span>도구 <b>생명의구슬</b></span><span>특성 <b>변환자재</b></span><span>성격 <b>조심</b> (특공↑ 공격↓)</span><span>성별 <b>♀</b></span></div>
+  </div>
+  <div class="mon-body">
+    <div class="stats">
+      <div class="stat hdr"><span></span><span></span><span class="v">실수치</span><span>포인트</span><span></span></div>
+      <div class="stat"><span class="k">HP</span><span></span><span class="v">149</span><span class="bar"><i style="width:6.25%"></i></span><span class="p">2</span></div>
+      <div class="stat"><span class="k">공격</span><span></span><span class="v down">103</span><span class="bar"><i style="width:0"></i></span><span class="p">0</span></div>
+      <div class="stat"><span class="k">방어</span><span></span><span class="v">87</span><span class="bar"><i style="width:0"></i></span><span class="p">0</span></div>
+      <div class="stat"><span class="k">특공</span><span></span><span class="v up">170</span><span class="bar"><i style="width:100%"></i></span><span class="p">32</span></div>
+      <div class="stat"><span class="k">특방</span><span></span><span class="v">91</span><span class="bar"><i style="width:0"></i></span><span class="p">0</span></div>
+      <div class="stat"><span class="k">스피드</span><span></span><span class="v">174</span><span class="bar"><i style="width:100%"></i></span><span class="p">32</span></div>
+    </div>
+    <div class="moves">
+      <div class="move"><span class="type" style="background:var(--t-ice)">얼음</span>냉동빔</div>
+      <div class="move"><span class="type" style="background:var(--t-poison)">독</span>오물웨이브</div>
+      <div class="move"><span class="type" style="background:var(--t-grass)">풀</span>풀묶기</div>
+      <div class="move"><span class="type" style="background:var(--t-dark)">악</span>악의파동</div>
+    </div>
+  </div>
+  <div class="aim"><dl>
+    <dt>화력</dt><dd>선봉으로 나온 하마돈과 누리레느를 수없이 한 방에 쓰러뜨렸습니다. HP에 32포인트를 준 누리레느는 75% 확률로만 한 방이지만, 실제로 버텨진 적은 없었다고 합니다.</dd>
+    <dt>내구</dt><dd>한카리아스의 지진을 내구 보정 없이 그대로 버팁니다.</dd>
+    <dt>배분</dt><dd>특공·스피드 32씩, 남은 2를 HP에 줬습니다.</dd>
+  </dl></div>
+  <div class="desc">
+    <ul>
+      <li>이 파티의 선봉 자리입니다. 선봉에서 하마돈·누리레느를 처리한 판은 꽤 유리하게 운영할 수 있었고, 그대로 쉽게 이기는 경우도 많았습니다. 특히 하마돈이 스텔스록을 깔기 전에 쓰러뜨릴 수 있어 망나뇽을 강하게 움직일 수 있게 해 줍니다.</li>
+      <li>선봉 한카리아스와 마주쳤을 때는 상대의 교체를 읽고, 뒤에 있는 특수 받이 포켓몬에게 통하는 기술을 골랐습니다.</li>
+      <li>이 파티가 특히 힘들어했던 찌리배리나 블래키는 오물웨이브로 억지로 독 상태를 거는 것 말고는 뚫을 방법이 없는 경우가 많았고, 생명의구슬 반동으로 쓰러질 때까지 계속 쏜 판도 있었습니다.</li>
+      <li>기술 범위와 스피드로 폭넓은 상대에 대응할 수 있고, 한카리아스의 지진을 버티므로 선봉에서 물러나 살려 두면 파티의 공격을 받쳐 주었습니다. 상대의 스텔스록 설치 역할에 강하게 나설 수 있어 망나뇽과도 궁합이 좋았습니다.</li>
+    </ul>
+  </div>
+</article>
+
+<!-- 4. 메가루카리오Z -->
+<article class="mon">
+  <div class="mon-head">
+    <span class="no">No.448</span><h3><img class="pkicon" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10310.png" alt="" loading="lazy">메가루카리오Z</h3><span class="badge">파티의 축</span>
+    <span class="types"><span class="type" style="background:var(--t-fight)">격투</span><span class="type" style="background:var(--t-steel)">강철</span></span>
+    <div class="meta"><span>도구 <b>루카리오나이트Z</b></span><span>특성 <b>정신력 → 파동의방호</b></span><span>성격 <b>겁쟁이</b> (스피드↑ 공격↓)</span><span>성별 <b>♂</b></span></div>
+  </div>
+  <div class="mon-body">
+    <div class="stats">
+      <div class="stat hdr"><span></span><span class="v">메가 전</span><span class="v">메가 후</span><span>포인트</span><span></span></div>
+      <div class="stat"><span class="k">HP</span><span class="v dim">145</span><span class="v">145</span><span class="bar"><i style="width:0"></i></span><span class="p">0</span></div>
+      <div class="stat"><span class="k">공격</span><span class="v dim">117</span><span class="v down">108</span><span class="bar"><i style="width:0"></i></span><span class="p">0</span></div>
+      <div class="stat"><span class="k">방어</span><span class="v dim">92</span><span class="v">92</span><span class="bar"><i style="width:6.25%"></i></span><span class="p">2</span></div>
+      <div class="stat"><span class="k">특공</span><span class="v dim">167</span><span class="v">216</span><span class="bar"><i style="width:100%"></i></span><span class="p">32</span></div>
+      <div class="stat"><span class="k">특방</span><span class="v dim">90</span><span class="v">90</span><span class="bar"><i style="width:0"></i></span><span class="p">0</span></div>
+      <div class="stat"><span class="k">스피드</span><span class="v dim">156</span><span class="v up">223</span><span class="bar"><i style="width:100%"></i></span><span class="p">32</span></div>
+    </div>
+    <div class="moves">
+      <div class="move"><span class="type" style="background:var(--t-fight)">격투</span>파동탄</div>
+      <div class="move"><span class="type" style="background:var(--t-dark)">악</span>악의파동</div>
+      <div class="move"><span class="type" style="background:var(--t-steel)">강철</span>철제광선</div>
+      <div class="move"><span class="type" style="background:var(--t-fight)">격투</span>진공파</div>
+    </div>
+  </div>
+  <div class="aim"><dl>
+    <dt>배분</dt><dd>특공·스피드 32씩, 남은 2를 방어에 줬습니다. 메가 전 실수치는 스테이터스 화면, 메가 후 실수치는 원문 포켓몬 카드 기준입니다.</dd>
+    <dt>스피드</dt><dd>메가진화 후 스피드 종족값 151로, 환경 최상위권 스피드에서 많은 상대보다 먼저 공격합니다.</dd>
+  </dl></div>
+  <div class="desc">
+    <ul>
+      <li>이 파티의 축입니다. 환경 최상위권 스피드에서 높은 특공을 살린 파동탄·철제광선을 밀어붙이는 것이 매우 강했습니다.</li>
+      <li>특성 파동의방호로 접촉 기술 데미지를 반감할 수 있어, 공격 성능뿐 아니라 상대 공격을 받으면서 행동할 수 있는 장면이 있다는 점도 우수했습니다.</li>
+      <li>이 파티에서는 망나뇽의 울퉁불퉁멧·신속, 개굴닌자의 공격 등으로 상대를 <b>진공파로 쓰러뜨릴 수 있는 범위</b>에 넣는 움직임이 중요했습니다. 진공파로 상대의 남은 HP를 정리하고, 마지막 한 마리에 철제광선을 맞혀 남은 포켓몬끼리의 1대1로 끌고 가 이긴 판도 많았습니다.</li>
+      <li>혼자 상대를 전멸시키는 것만이 아니라, 아군이 깎아 둔 것을 살려 종반을 제압하는 성능이 매우 높아 이 파티의 승리 플랜을 만드는 중심 포켓몬이었습니다.</li>
+    </ul>
+  </div>
+</article>
+
+<!-- 5. 메가거북왕 -->
+<article class="mon">
+  <div class="mon-head">
+    <span class="no">No.009</span><h3><img class="pkicon" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10036.png" alt="" loading="lazy">메가거북왕</h3><span class="badge">메가 자리 2</span>
+    <span class="types"><span class="type" style="background:var(--t-water)">물</span></span>
+    <div class="meta"><span>도구 <b>거북왕나이트</b></span><span>특성 <b>급류 → 메가런처</b></span><span>성격 <b>조심</b> (특공↑ 공격↓)</span><span>성별 <b>♀</b></span></div>
+  </div>
+  <div class="mon-body">
+    <div class="stats">
+      <div class="stat hdr"><span></span><span class="v">메가 전</span><span class="v">메가 후</span><span>포인트</span><span></span></div>
+      <div class="stat"><span class="k">HP</span><span class="v dim">175</span><span class="v">175</span><span class="bar"><i style="width:65.625%"></i></span><span class="p">21</span></div>
+      <div class="stat"><span class="k">공격</span><span class="v dim">92</span><span class="v down">110</span><span class="bar"><i style="width:0"></i></span><span class="p">0</span></div>
+      <div class="stat"><span class="k">방어</span><span class="v dim">120</span><span class="v">140</span><span class="bar"><i style="width:0"></i></span><span class="p">0</span></div>
+      <div class="stat"><span class="k">특공</span><span class="v dim">132</span><span class="v up">187</span><span class="bar"><i style="width:46.875%"></i></span><span class="p">15</span></div>
+      <div class="stat"><span class="k">특방</span><span class="v dim">125</span><span class="v">135</span><span class="bar"><i style="width:0"></i></span><span class="p">0</span></div>
+      <div class="stat"><span class="k">스피드</span><span class="v dim">128</span><span class="v">128</span><span class="bar"><i style="width:93.75%"></i></span><span class="p">30</span></div>
+    </div>
+    <div class="moves">
+      <div class="move"><span class="type" style="background:var(--t-fight)">격투</span>파동탄</div>
+      <div class="move"><span class="type" style="background:var(--t-dark)">악</span>악의파동</div>
+      <div class="move"><span class="type" style="background:var(--t-ice)">얼음</span>냉동빔</div>
+      <div class="move"><span class="type" style="background:var(--t-normal)">노말</span>껍질깨기</div>
+    </div>
+  </div>
+  <div class="aim"><dl>
+    <dt>HP</dt><dd>나머지 포인트를 HP에 줬습니다.</dd>
+    <dt>특공</dt><dd>메가 후 특공 실수치를 11의 배수(187 = 11×17)로 맞췄습니다.</dd>
+    <dt>스피드</dt><dd>껍질깨기로 스피드가 2배가 된 뒤 스카프 한카리아스를 앞지르는 선입니다. 참고로 128의 2배는 256이고, 스피드 32포인트·명랑 한카리아스가 구애스카프를 들면 253입니다(정리하며 계산한 값).</dd>
+    <dt>배분 합계</dt><dd>HP 21 · 특공 15 · 스피드 30. 메가 전 실수치는 스테이터스 화면, 메가 후 실수치는 원문 포켓몬 카드 기준입니다.</dd>
+  </dl></div>
+  <div class="desc">
+    <ul>
+      <li>메가루카리오Z가 끌어들이기 쉬운 스카프 한카리아스에 강한 메가진화 자리를 찾다가 채용했습니다.</li>
+      <li>선출했을 때의 제압력이 높아, 껍질깨기를 잘 쓰면 그대로 상대를 전멸시키는 판도 많았습니다. 메가루카리오Z로는 처리하기 힘든 스카프 한카리아스를 의식해 넣었기 때문에, 파티의 선택지를 넓히는 역할도 맡았습니다.</li>
+      <li>한편 파티 전체와의 궁합에는 어려운 부분도 있었습니다. 원래는 개굴닌자로 선봉 하마돈·누리레느를 처리하는 움직임이 강했는데, 메가거북왕을 넣자 상대가 이 두 마리를 뒤에 두는 전개가 늘었습니다. 그래서 그때까지의 파티 운영과는 조금 맞물리지 않았다고도 볼 수 있습니다.</li>
+      <li>그래도 선출했을 때 껍질깨기 이후의 전멸 성능은 매우 매력적이어서, 메가루카리오Z와는 다른 승리 플랜을 만들 수 있는 포켓몬이었습니다.</li>
+    </ul>
+  </div>
+</article>
+
+<!-- 6. 히스이 블레이범 -->
+<article class="mon">
+  <div class="mon-head">
+    <span class="no">No.157</span><h3><img class="pkicon" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10233.png" alt="" loading="lazy">히스이 블레이범</h3><span class="badge">나머지 한 자리</span>
+    <span class="types"><span class="type" style="background:var(--t-fire)">불꽃</span><span class="type" style="background:var(--t-ghost)">고스트</span></span>
+    <div class="meta"><span>도구 <b>구애스카프</b></span><span>특성 <b>통찰</b></span><span>성격 <b>겁쟁이</b> (스피드↑ 공격↓)</span><span>성별 <b>♂</b></span></div>
+  </div>
+  <div class="mon-body">
+    <div class="stats">
+      <div class="stat hdr"><span></span><span></span><span class="v">실수치</span><span>포인트</span><span></span></div>
+      <div class="stat"><span class="k">HP</span><span></span><span class="v">148</span><span class="bar"><i style="width:0"></i></span><span class="p">0</span></div>
+      <div class="stat"><span class="k">공격</span><span></span><span class="v down">93</span><span class="bar"><i style="width:0"></i></span><span class="p">0</span></div>
+      <div class="stat"><span class="k">방어</span><span></span><span class="v">100</span><span class="bar"><i style="width:6.25%"></i></span><span class="p">2</span></div>
+      <div class="stat"><span class="k">특공</span><span></span><span class="v">171</span><span class="bar"><i style="width:100%"></i></span><span class="p">32</span></div>
+      <div class="stat"><span class="k">특방</span><span></span><span class="v">105</span><span class="bar"><i style="width:0"></i></span><span class="p">0</span></div>
+      <div class="stat"><span class="k">스피드</span><span></span><span class="v up">161</span><span class="bar"><i style="width:100%"></i></span><span class="p">32</span></div>
+    </div>
+    <div class="moves">
+      <div class="move"><span class="type" style="background:var(--t-fire)">불꽃</span>분화</div>
+      <div class="move"><span class="type" style="background:var(--t-ghost)">고스트</span>백귀야행</div>
+      <div class="move"><span class="type" style="background:var(--t-fire)">불꽃</span>분연</div>
+      <div class="move"><span class="type" style="background:var(--t-fire)">불꽃</span>도깨비불</div>
+    </div>
+  </div>
+  <div class="aim"><dl>
+    <dt>배분</dt><dd>원문에 설명은 없습니다. 스테이터스 화면 기준으로 특공·스피드 32씩, 남은 2를 방어에 줬습니다.</dd>
+  </dl></div>
+  <div class="desc">
+    <ul>
+      <li>최고 레이트를 찍었을 때 채용했던 포켓몬이지만, 작성자는 별로 강하지 않았으므로 다른 포켓몬을 넣고 싶다고 했습니다. 원문에는 이 포켓몬의 카드나 해설이 따로 없습니다.</li>
+    </ul>
+  </div>
+</article>
+
+<h2>기본 선출</h2>
+<div class="selections">
+  <div class="sel"><div class="lineup">개굴닌자 + 메가루카리오Z + 잠만보</div><p>기본 선출. 대부분의 판에서 이 세 마리를 냈습니다.</p></div>
+  <div class="sel"><div class="lineup">개굴닌자 + 메가루카리오Z + 망나뇽</div><p>상대에게 루카리오·번치코 같은 빠른 격투타입, 또는 갑주무사가 있을 때.</p></div>
+</div>
+<div class="steps" style="margin-top:14px">
+  <div class="step">
+    <h3>기본 선출의 운영</h3>
+    <ul>
+      <li>선봉 한카리아스는 구애스카프나 자뭉열매를 들었다고 상정하고, 대면에서 억지로 쓰러뜨리려 하지 않고 뒤에 통하는 기술을 골랐습니다.</li>
+      <li>누리레느와 하마돈은 생명의구슬 개굴닌자 말고는 이쪽 공격을 버틸 수 있어서, 선봉부터 이쪽 개굴닌자에게 그대로 덤벼드는 경우가 많았습니다. 그 방심을 응징해 초반부터 3대2 상황을 만드는 것을 의식했습니다.</li>
+      <li>그 뒤에는 잠만보의 하품으로 상대 뒤쪽 포켓몬을 확인하면서, 루카리오가 대면에서 이길 수 없는 포켓몬을 진공파 범위에 넣어 갑니다. 최종적으로 메가루카리오Z로 전멸을 노리는 흐름이 강했습니다.</li>
+      <li>개굴닌자가 한 방에 쓰러뜨리지 못하고 대면에서도 불리한 상대(킬라플로르, 드닐레이브 등)에게도 일단 데미지를 넣는 것을 우선했습니다. 다만 이런 전개가 되면 꽤 힘든 판이 많았다고 합니다.</li>
+    </ul>
+  </div>
+  <div class="step">
+    <h3>격투타입·갑주무사가 있을 때</h3>
+    <ul>
+      <li>기본 선출로는 격투 기술이 파티 전체에 그대로 통하는 것이 매우 힘들어서, 격투 기술을 연타당하는 것만으로도 지는 경우가 있었습니다. 그래서 이런 상대에게는 망나뇽을 내서 격투 기술을 받아 넘기며 루카리오를 통과시킬 준비를 했습니다.</li>
+      <li>갑주무사에게도 망나뇽이 강하게 움직일 수 있어 이 선출을 기본으로 했습니다. 개굴닌자도 갑주무사에게 유리하게 움직일 수 있어, 선봉에 둬도 문제없이 대면할 수 있는 경우가 많았습니다.</li>
+    </ul>
+  </div>
+</div>
+
+<h2>부담스러운 상대</h2>
+<ul>
+  <li><b>블래키, 찌리배리</b>: 내구가 높아 무너뜨리기 어려웠습니다. 설치기 파티를 시험한 계기이고, 최종 구성에서도 개굴닌자의 오물웨이브 독 말고는 뚫을 수단이 없는 경우가 많았습니다.</li>
+  <li><b>스카프 한카리아스</b>: 마지막까지 대응을 고민한 상대입니다. 망나뇽·잠만보·메가거북왕을 이 대책으로 썼습니다.</li>
+  <li><b>누리레느</b>: 망나뇽에서 지진을 뺀 뒤로 꽤 버거워졌습니다.</li>
+  <li><b>빠른 격투타입(루카리오·번치코), 갑주무사</b>: 기본 선출로는 격투 기술이 그대로 통해 망나뇽을 넣은 선출로 대응했습니다.</li>
+  <li><b>킬라플로르, 드닐레이브</b>: 개굴닌자가 한 방에 쓰러뜨리지 못하고 대면에서도 불리해, 이런 상대가 나오면 힘든 판이 많았습니다.</li>
+</ul>
+
+<h2>결과와 소감</h2>
+<ul>
+  <li>레귤레이션 M-C에서 최고 레이트 2075.366(결과 화면 기준 마스터볼급, 순위 507위)을 기록했습니다.</li>
+  <li>첫 통일 파티로 지우 파티를 써 봤는데, 상상 이상으로 싸울 수 있는 파티가 됐다고 합니다. 특히 망나뇽·잠만보·개굴닌자·메가루카리오Z 네 마리는 쓰기 편하고 역할이 분명해서 마지막까지 축으로 활약했습니다.</li>
+  <li>버거운 포켓몬도 많았고, 블래키·찌리배리 같은 내구형을 어떻게 무너뜨릴지, 스카프 한카리아스에 어떻게 대응할지 끝까지 고민했습니다. 그래도 제한된 포켓몬 안에서 시행착오를 거치며 파티를 짜는 것이 꽤 즐거웠다고 합니다.</li>
+  <li>처음에는 레이트 2000이 목표였지만 생각보다 순조롭게 달성해서 도중에 목표를 2100으로 올렸습니다. 하지만 한 걸음 모자라 달성하지는 못했습니다. 그래도 충분히 만족스러운 결과였다고 합니다.</li>
+  <li>최고 레이트를 찍은 뒤 1주일쯤 지나자, 체감상 스텔스록을 까는 포켓몬이 브리두라스로 바뀌는 등 환경이 변해 예전처럼 이기지 못하게 된 부분도 있었습니다. 그래도 지우 파티라는 제한 안에서 여기까지 싸운 것에 만족하고, 기회가 되면 다른 제한 파티로도 놀아 보고 싶다고 했습니다.</li>
+  <li>처음 쓰는 파티 소개 글이라 서툰 글이었을 거라며 읽어 준 데 감사를 전했고, 앞으로도 개인 목표를 달성하면 글을 쓰고 싶다고 했습니다. 다음 목표는 <b>최종 순위 세 자릿수</b>입니다.</li>
+</ul>
+
+<h2>용어 메모</h2>
+<dl class="gloss">
+  <dt>사토시파 (サトシパ)</dt><dd>지우 파티. 애니메이션 주인공 지우(일본명 サトシ)가 잡은 포켓몬만 쓰는 통일 파티</dd>
+  <dt>통일 파티 / 시바리 파티 (統一パーティ / 縛りパーティ)</dt><dd>특정 조건을 걸고 그 안의 포켓몬만으로 짠 파티</dd>
+  <dt>深まる (원문 표기)</dt><dd>딥상어동(フカマル)의 변환 오기로 보입니다</dd>
+  <dt>우케다시 (受け出し)</dt><dd>상대 공격을 받으려고 교체로 내보내기</dd>
+  <dt>료우케 (両受け)</dt><dd>물리·특수 양쪽을 받는 역할</dd>
+  <dt>나가스 (流す)</dt><dd>하품 등으로 상대를 교체시켜 흘려보냄</dd>
+  <dt>잇칸 (一貫)</dt><dd>특정 타입 기술이 이쪽 파티 전체에 그대로 통함</dd>
+  <dt>진공파 권내 (真空波圏内)</dt><dd>진공파로 쓰러뜨릴 수 있는 HP 범위</dd>
+  <dt>완판 (ワンパン)</dt><dd>한 방에 쓰러뜨림</dd>
+  <dt>젠누키 (全抜き)</dt><dd>혼자 상대를 전멸시킴</dd>
+  <dt>토가메루 (咎める)</dt><dd>상대의 방심이나 무리한 행동을 응징함</dd>
+  <dt>H32 / H / C / S</dt><dd>HP에 32포인트 / HP / 특공 / 스피드</dd>
+  <dt>11n</dt><dd>실수치를 11의 배수로 맞추는 조정. 이 글에서는 메가거북왕의 특공(187)</dd>
+  <dt>스카프 / 타마 / 고쓰메 (スカーフ / 珠 / ゴツメ)</dt><dd>구애스카프 / 생명의구슬 / 울퉁불퉁멧</dd>
+  <dt>스테로 / 도쿠비시 (ステロ / どくびし)</dt><dd>스텔스록 / 독압정</dd>
+  <dt>오본 (オボン)</dt><dd>자뭉열매</dd>
+  <dt>@1 (＠１)</dt><dd>나머지 한 자리</dd>
+  <dt>최종 3자리 (最終3桁)</dt><dd>시즌 최종 순위 999위 이내</dd>
+  <dt>파동의방호 (はどうのぼうご)</dt><dd>메가루카리오Z의 특성. 한국어판 공식 명칭은 공식 이름표에 없어 확인 필요</dd>
+  <dt>메가루카리오Z · 메가한카리아스Z · 메가갑주무사</dt><dd>원문 표기(メガルカリオZ 등)를 한국어판 포켓몬 이름에 맞춰 옮겼습니다</dd>
+</dl>
+
+<footer>원문: <a href="https://pokesol.app/u/gaia_0568/articles/537662a22912dcd4">pokesol.app 「【レート2000達成】サトシパ」</a>. 망나뇽·잠만보·개굴닌자·메가루카리오Z·메가거북왕의 실수치·포인트·특성·도구·기술은 원문의 포켓몬 카드 기준이며, 팀 화면·스테이터스 화면 스크린샷과 일치합니다. 메가 전 실수치와 히스이 블레이범의 모든 정보, 성별은 스크린샷 기준입니다. 원문에는 PP·시즌 기간 표기가 없습니다.</footer>
+</div>
+</body>
+</html>
