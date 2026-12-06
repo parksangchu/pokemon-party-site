@@ -1,0 +1,539 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>테후테푸카 M-8 90위 파티</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;600;800&family=IBM+Plex+Sans+KR:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: 좁은 본문 컬럼 + 포켓몬별 카드(기본정보 | 실수치·포인트 막대 | 기술) */
+:root{
+  --bg:#f3f2f7; --surface:#ffffff; --ink:#1d1b29; --muted:#625e78; --line:#dddbe7;
+  --accent:#5b3fd0; --accent-soft:#ece7ff; --bar:#f08a24; --bar-bg:#e6e4ee;
+  --up:#d6336c; --down:#2f7bd6;
+  --display:"Gothic A1","Apple SD Gothic Neo",sans-serif;
+  --body:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  /* 타입 색 */
+  --t-ghost:#6d5a9e; --t-poison:#9b46c2; --t-ice:#3fb8d6; --t-dark:#4a3f3a; --t-psychic:#e8456f;
+  --t-fire:#e5482f; --t-normal:#9a9a8a; --t-water:#3a86e0; --t-fairy:#e57bd8; --t-ground:#a7672c;
+  --t-dragon:#4c57d6; --t-rock:#b0a571; --t-steel:#5c9eb0; --t-fight:#ee7b14; --t-bug:#8aa324;
+  --t-flying:#6f9fe0; --t-grass:#4fa83d; --t-electric:#e0b21a;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#14131b; --surface:#1d1b27; --ink:#ecebf4; --muted:#a29fb8; --line:#33303f;
+    --accent:#a996ff; --accent-soft:#2a2442; --bar:#f59a3c; --bar-bg:#2d2b39; --up:#ff6f9a; --down:#6aaeff;
+    color-scheme:dark; }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 var(--body);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:980px;margin:0 auto;padding-block:40px 80px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;line-height:1.3;margin:0}
+h1{font-size:clamp(26px,4vw,36px);font-weight:800}
+h2{font-size:22px;font-weight:800;margin-top:48px;margin-bottom:16px;padding-bottom:8px;border-bottom:2px solid var(--ink)}
+h3{font-size:16px;font-weight:600;margin:18px 0 6px}
+p{margin:0 0 10px}
+ul{margin:0 0 10px;padding-left:20px}
+li{margin:2px 0}
+a{color:var(--accent)}
+.eyebrow{font:600 12px/1 var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
+.lede{color:var(--muted);max-width:68ch;margin-top:12px}
+.result{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.chip{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:13px}
+.chip b{display:block;font:600 18px/1.2 var(--display)}
+.note{background:var(--accent-soft);border-radius:8px;padding:12px 14px;font-size:14px;margin-top:16px}
+.tbl-wrap{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--muted);font-size:12px;letter-spacing:.04em;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+.steps{display:grid;gap:14px}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.step h3{margin-top:0}
+/* 포켓몬 카드 */
+.mon{background:var(--surface);border:1px solid var(--line);border-radius:12px;margin-bottom:22px;overflow:hidden}
+.mon-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:14px 18px;border-bottom:1px solid var(--line)}
+.mon-head .no{font:500 12px var(--mono);color:var(--muted)}
+.mon-head h3{margin:0;font-size:20px;font-weight:800}
+.types{display:flex;gap:4px}
+.type{font:600 11px/1 var(--display);color:#fff;padding:4px 7px;border-radius:4px}
+.meta{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--muted);width:100%}
+.meta b{color:var(--ink);font-weight:600}
+.mon-body{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:0}
+.stats{padding:14px 18px;border-right:1px solid var(--line)}
+.moves{padding:14px 18px}
+.stat{display:grid;grid-template-columns:48px 44px 44px minmax(0,1fr) 26px;align-items:center;gap:8px;font-size:13px;padding:3px 0;font-variant-numeric:tabular-nums}
+.stat .k{color:var(--muted)}
+.stat .v{font-family:var(--mono);text-align:right}
+.stat .v.dim{color:var(--muted)}
+.stat .bar{height:7px;background:var(--bar-bg);border-radius:4px;overflow:hidden}
+.stat .bar i{display:block;height:100%;background:var(--bar);border-radius:4px}
+.stat .p{font-family:var(--mono);text-align:right}
+.stat.hdr{font-size:11px;color:var(--muted);letter-spacing:.03em}
+.up{color:var(--up)} .down{color:var(--down)}
+.move{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.move:last-child{border-bottom:0}
+.move .type{min-width:44px;text-align:center}
+.move .pp{margin-left:auto;font:500 12px var(--mono);color:var(--muted)}
+.aim{padding:12px 18px;border-top:1px solid var(--line);font-size:14px;background:color-mix(in srgb,var(--accent-soft) 45%,transparent)}
+.aim dt{font-weight:600;font-size:12px;color:var(--accent);letter-spacing:.04em}
+.aim dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px}
+.aim dd{margin:0}
+.desc{padding:14px 18px;border-top:1px solid var(--line);font-size:14.5px}
+.desc ul{max-width:72ch}
+.badge{display:inline-block;font:600 11px/1 var(--display);background:var(--accent);color:var(--surface);padding:4px 7px;border-radius:4px;vertical-align:2px;margin-left:4px}
+.selections{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.sel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.sel .lineup{font:700 15px var(--display);margin-bottom:4px}
+.sel p{font-size:13.5px;color:var(--muted);margin:0}
+dl.gloss{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 16px;margin:0;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 18px;font-size:14px}
+dl.gloss dt{font-weight:600}
+dl.gloss dd{margin:0;color:var(--muted)}
+footer{margin-top:48px;font-size:13px;color:var(--muted)}
+@media (max-width:720px){
+  .mon-body{grid-template-columns:1fr}
+  .stats{border-right:0;border-bottom:1px solid var(--line)}
+  dl.gloss{grid-template-columns:1fr}
+  dl.gloss dd{margin-bottom:6px}
+}
+</style>
+<style id="pkicon-css">.pkicon{width:40px;height:40px;image-rendering:pixelated;vertical-align:middle;margin:-8px 2px -8px -6px}.mon-head .pkicon{width:56px;height:56px;margin:-12px 4px -12px -8px}</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="eyebrow">포켓몬 챔피언스 · 랭크배틀 싱글</div>
+  <h1>테후테푸카의 시즌 M-8 최종 90위 파티와 "도파민에 휘둘리지 마라"</h1>
+  <p class="lede">일본 유저 かきます(note, 트레이너 이름 てふてぷか)의 글을 한국어판 용어 기준으로 정리했습니다. 메가보만다·메가이상해꽃·메타몽 파티 소개는 글 뒷부분에 짧게 실려 있고, 본론은 "네 자릿수 순위였던 평범한 플레이어가 시즌 종료 시점 챔피언급에 드는 구체적인 행동"입니다. 결론은 새 자극을 좇지 말고 같은 파티를 계속 쓰며 계획·실행·복기를 반복하라는 것입니다.</p>
+  <div class="result">
+    <div class="chip">최종 순위<b>90위</b></div>
+    <div class="chip">최종 레이트<b>2325.216</b></div>
+    <div class="chip">시즌 / 레귤레이션<b>M-8 / M-C</b></div>
+  </div>
+  <div class="note">챔피언스에서는 노력치가 <b>포인트제</b>입니다. 능력치 하나에 최대 32, 합계 66입니다. 아래 막대와 오른쪽 숫자가 그 포인트이고, 가운데 숫자가 실수치입니다. 원문에는 배분 의도(조정 근거) 설명이 없어 수치만 옮겼습니다.</div>
+</header>
+
+<h2>파티 한눈에 보기</h2>
+<div class="tbl-wrap">
+<table>
+  <thead><tr><th>#</th><th>포켓몬</th><th>특성</th><th>도구</th><th>성격</th><th>기술</th></tr></thead>
+  <tbody>
+    <tr><td>1</td><td><img class="pkicon" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10089.png" alt="" loading="lazy"><b>메가보만다</b> ♂</td><td>위협 → 스카이스킨</td><td>보만다나이트</td><td>천진난만</td><td>이판사판태클 / 불대문자 / 용성군 / 용의춤</td></tr>
+    <tr><td>2</td><td><img class="pkicon" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/132.png" alt="" loading="lazy"><b>메타몽</b></td><td>괴짜</td><td>구애스카프</td><td>무사태평</td><td>변신</td></tr>
+    <tr><td>3</td><td><img class="pkicon" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/815.png" alt="" loading="lazy"><b>에이스번</b> ♂</td><td>리베로</td><td>광각렌즈</td><td>고집</td><td>더스트슈트 / 무릎차기 / 화염볼 / 기습</td></tr>
+    <tr><td>4</td><td><img class="pkicon" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10033.png" alt="" loading="lazy"><b>메가이상해꽃</b> ♂</td><td>엽록소 → 두꺼운지방</td><td>이상해꽃나이트</td><td>차분</td><td>오물폭탄 / 씨뿌리기 / 대지의힘 / 광합성</td></tr>
+    <tr><td>5</td><td><img class="pkicon" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/1018.png" alt="" loading="lazy"><b>브리두라스</b> ♂</td><td>지구력</td><td>먹다남은음식</td><td>대담</td><td>용성군 / 10만볼트 / 대타출동 / 드래곤테일</td></tr>
+    <tr><td>6</td><td><img class="pkicon" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10236.png" alt="" loading="lazy"><b>히스이 대검귀</b> ♂</td><td>예리함</td><td>기합의띠</td><td>고집</td><td>비검천중파 / 성스러운칼 / 기습 / 셸블레이드</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2>파티를 짠 과정</h2>
+<div class="steps">
+  <div class="step">
+    <h3>M-7 파티에서 한 마리만 교체</h3>
+    <ul>
+      <li>M-7 때 쓴 파티와 거의 같고, 바뀐 것은 한 마리뿐입니다.</li>
+      <li>그 한 마리가 <b>에이스번</b>입니다. M-7에서 메가이상해꽃 파티로 3위를 한 플레이어의 에이스번을 같은 형태 그대로 가져왔습니다.</li>
+      <li>상위 파티를 따라 하면 강해진다는 감각은 분명히 있었다고 합니다. 다만 돌아봐도 왜 에이스번이어야 했는지를 말로 설명하지 못하는 점이 분하다고 적었습니다.</li>
+      <li>"광각렌즈 에이스번이 정말 강한가?" 하고 의심하면서 계속 썼는데 실제로 강했고, 파티의 구멍을 깔끔하게 메워 주었습니다.</li>
+    </ul>
+  </div>
+  <div class="step">
+    <h3>파티의 뼈대: 악타입 + 내구 높은 특수형 독타입 메가 + 메타몽</h3>
+    <ul>
+      <li>작성자는 자기 파티의 계통을 "악타입 · 내구가 높은 특수형 독타입 메가 · 메타몽"으로 정리합니다. 이 파티에서는 히스이 대검귀 · 메가이상해꽃 · 메타몽이 해당합니다.</li>
+      <li>M-C에서는 망나뇽(용성군 · 10만볼트 · 화염방사 · 신속 구성)이 높은 평가를 받으며 크게 늘었습니다. 작성자는 M-B에서 두 번 최종 챔피언급을 달성했지만 M-C에서는 어렵다고 보던 이상해꽃으로 이 망나뇽을 완전히 막을 수 있다는 데 생각이 미쳤습니다.</li>
+      <li>망나뇽 대책 자리를 따로 둘 필요가 없어졌고, 남는 자리로 다른 포켓몬을 대책할 수 있었습니다.</li>
+    </ul>
+  </div>
+</div>
+
+<h2>개체 소개</h2>
+
+<!-- 1. 메가보만다 -->
+<article class="mon">
+  <div class="mon-head">
+    <span class="no">No.373</span><h3><img class="pkicon" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10089.png" alt="" loading="lazy">메가보만다 (수컷)</h3>
+    <span class="types"><span class="type" style="background:var(--t-dragon)">드래곤</span><span class="type" style="background:var(--t-flying)">비행</span></span>
+    <div class="meta"><span>도구 <b>보만다나이트</b></span><span>특성 <b>위협 → 스카이스킨</b></span><span>성격 <b>천진난만</b> (스피드↑ 특방↓)</span></div>
+  </div>
+  <div class="mon-body">
+    <div class="stats">
+      <div class="stat hdr"><span></span><span class="v">메가 전</span><span class="v">메가 후</span><span>포인트</span><span></span></div>
+      <div class="stat"><span class="k">HP</span><span class="v dim">170</span><span class="v">170</span><span class="bar"><i style="width:0"></i></span><span class="p">0</span></div>
+      <div class="stat"><span class="k">공격</span><span class="v dim">180</span><span class="v">190</span><span class="bar"><i style="width:78.1%"></i></span><span class="p">25</span></div>
+      <div class="stat"><span class="k">방어</span><span class="v dim">100</span><span class="v">150</span><span class="bar"><i style="width:0"></i></span><span class="p">0</span></div>
+      <div class="stat"><span class="k">특공</span><span class="v dim">139</span><span class="v">149</span><span class="bar"><i style="width:28.1%"></i></span><span class="p">9</span></div>
+      <div class="stat"><span class="k">특방</span><span class="v dim">90</span><span class="v down">99</span><span class="bar"><i style="width:0"></i></span><span class="p">0</span></div>
+      <div class="stat"><span class="k">스피드</span><span class="v dim">167</span><span class="v up">189</span><span class="bar"><i style="width:100%"></i></span><span class="p">32</span></div>
+    </div>
+    <div class="moves">
+      <div class="move"><span class="type" style="background:var(--t-normal)">노말</span>이판사판태클<span class="pp">PP 16</span></div>
+      <div class="move"><span class="type" style="background:var(--t-fire)">불꽃</span>불대문자<span class="pp">PP 8</span></div>
+      <div class="move"><span class="type" style="background:var(--t-dragon)">드래곤</span>용성군<span class="pp">PP 8</span></div>
+      <div class="move"><span class="type" style="background:var(--t-dragon)">드래곤</span>용의춤<span class="pp">PP 20</span></div>
+    </div>
+  </div>
+  <div class="desc"><ul>
+    <li>시즌 최종반에는 보만다가 너무 늘어서, 보만다 대책을 보만다로 하는 상황이 된 것 같다고 합니다.</li>
+    <li>스피드 상승 성격에 스피드 포인트를 최대로 준 최속이지만, 그래도 상대가 먼저 움직여 용성군을 맞고 지는 일이 있었습니다.</li>
+    <li>하마돈 · 보만다 · 타부자고 구성에 혼자서 강해 활약할 기회가 많았습니다.</li>
+    <li>하마돈은 형태에 따라 다르지만 이판사판태클과 용성군으로 매끄럽게 처리할 수 있습니다. 상대 보만다에게는 용성군을, 타부자고에게는 불대문자로 데미지를 넣습니다.</li>
+    <li>부족한 화력은 히스이 대검귀의 비검천중파로 깔리는 압정뿌리기로 보충한다는 구상입니다.</li>
+  </ul></div>
+</article>
+
+<!-- 2. 메타몽 -->
+<article class="mon">
+  <div class="mon-head">
+    <span class="no">No.132</span><h3><img class="pkicon" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/132.png" alt="" loading="lazy">메타몽</h3>
+    <span class="types"><span class="type" style="background:var(--t-normal)">노말</span></span>
+    <div class="meta"><span>도구 <b>구애스카프</b></span><span>특성 <b>괴짜</b></span><span>성격 <b>무사태평</b> (방어↑ 스피드↓)</span></div>
+  </div>
+  <div class="mon-body">
+    <div class="stats">
+      <div class="stat hdr"><span></span><span></span><span class="v">실수치</span><span>포인트</span><span></span></div>
+      <div class="stat"><span class="k">HP</span><span></span><span class="v">155</span><span class="bar"><i style="width:100%"></i></span><span class="p">32</span></div>
+      <div class="stat"><span class="k">공격</span><span></span><span class="v">68</span><span class="bar"><i style="width:0"></i></span><span class="p">0</span></div>
+      <div class="stat"><span class="k">방어</span><span></span><span class="v up">110</span><span class="bar"><i style="width:100%"></i></span><span class="p">32</span></div>
+      <div class="stat"><span class="k">특공</span><span></span><span class="v">68</span><span class="bar"><i style="width:0"></i></span><span class="p">0</span></div>
+      <div class="stat"><span class="k">특방</span><span></span><span class="v">70</span><span class="bar"><i style="width:6.25%"></i></span><span class="p">2</span></div>
+      <div class="stat"><span class="k">스피드</span><span></span><span class="v down">61</span><span class="bar"><i style="width:0"></i></span><span class="p">0</span></div>
+    </div>
+    <div class="moves">
+      <div class="move"><span class="type" style="background:var(--t-normal)">노말</span>변신<span class="pp">PP 12</span></div>
+    </div>
+  </div>
+  <div class="desc"><ul>
+    <li>구애스카프 메타몽입니다. 원문 소제목에는 "메타모르포제♪"라는 농담이 붙어 있습니다.</li>
+    <li>구애머리띠와 구애안경이 없는 환경이라 큰 데미지를 내려면 랭크업 기술을 쌓을 수밖에 없습니다. 그 랭크업을 그대로 복사할 수 있는 메타몽이 강했습니다.</li>
+    <li>다음 레귤레이션 M-D부터는 힘들어질 것 같다고 봅니다.</li>
+    <li>"어떻게든 돼라!" 하고 내보내면 정말 어떻게든 되는 자리였습니다.</li>
+  </ul></div>
+</article>
+
+<!-- 3. 에이스번 -->
+<article class="mon">
+  <div class="mon-head">
+    <span class="no">No.815</span><h3><img class="pkicon" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/815.png" alt="" loading="lazy">에이스번 (수컷)</h3><span class="badge">M-7 대비 변경</span>
+    <span class="types"><span class="type" style="background:var(--t-fire)">불꽃</span></span>
+    <div class="meta"><span>도구 <b>광각렌즈</b></span><span>특성 <b>리베로</b></span><span>성격 <b>고집</b> (공격↑ 특공↓)</span></div>
+  </div>
+  <div class="mon-body">
+    <div class="stats">
+      <div class="stat hdr"><span></span><span></span><span class="v">실수치</span><span>포인트</span><span></span></div>
+      <div class="stat"><span class="k">HP</span><span></span><span class="v">157</span><span class="bar"><i style="width:6.25%"></i></span><span class="p">2</span></div>
+      <div class="stat"><span class="k">공격</span><span></span><span class="v up">184</span><span class="bar"><i style="width:100%"></i></span><span class="p">32</span></div>
+      <div class="stat"><span class="k">방어</span><span></span><span class="v">95</span><span class="bar"><i style="width:0"></i></span><span class="p">0</span></div>
+      <div class="stat"><span class="k">특공</span><span></span><span class="v down">76</span><span class="bar"><i style="width:0"></i></span><span class="p">0</span></div>
+      <div class="stat"><span class="k">특방</span><span></span><span class="v">95</span><span class="bar"><i style="width:0"></i></span><span class="p">0</span></div>
+      <div class="stat"><span class="k">스피드</span><span></span><span class="v">171</span><span class="bar"><i style="width:100%"></i></span><span class="p">32</span></div>
+    </div>
+    <div class="moves">
+      <div class="move"><span class="type" style="background:var(--t-poison)">독</span>더스트슈트<span class="pp">PP 8</span></div>
+      <div class="move"><span class="type" style="background:var(--t-fight)">격투</span>무릎차기<span class="pp">PP 12</span></div>
+      <div class="move"><span class="type" style="background:var(--t-fire)">불꽃</span>화염볼<span class="pp">PP 8</span></div>
+      <div class="move"><span class="type" style="background:var(--t-dark)">악</span>기습<span class="pp">PP 8</span></div>
+    </div>
+  </div>
+  <div class="desc"><ul>
+    <li>M-7에서 3위를 한 플레이어의 에이스번을 그대로 썼습니다.</li>
+    <li>자기 실력으로는 왜 강한지 말로 설명할 수 없어 미안하다고 적었습니다.</li>
+    <li>광각렌즈를 들어도 더스트슈트는 빗나갈 때가 있습니다. 그 때문에 스코빌런에게 졌을 때는 파티에서 뺄 뻔했다고 합니다.</li>
+    <li>화염볼과 무릎차기를 빗나갈 걱정 없이 누를 수 있어 정신 건강에 매우 좋았습니다.</li>
+  </ul></div>
+</article>
+
+<!-- 4. 브리두라스 -->
+<article class="mon">
+  <div class="mon-head">
+    <span class="no">No.1018</span><h3><img class="pkicon" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/1018.png" alt="" loading="lazy">브리두라스 (수컷)</h3>
+    <span class="types"><span class="type" style="background:var(--t-steel)">강철</span><span class="type" style="background:var(--t-dragon)">드래곤</span></span>
+    <div class="meta"><span>도구 <b>먹다남은음식</b></span><span>특성 <b>지구력</b></span><span>성격 <b>대담</b> (방어↑ 공격↓)</span></div>
+  </div>
+  <div class="mon-body">
+    <div class="stats">
+      <div class="stat hdr"><span></span><span></span><span class="v">실수치</span><span>포인트</span><span></span></div>
+      <div class="stat"><span class="k">HP</span><span></span><span class="v">193</span><span class="bar"><i style="width:87.5%"></i></span><span class="p">28</span></div>
+      <div class="stat"><span class="k">공격</span><span></span><span class="v down">112</span><span class="bar"><i style="width:0"></i></span><span class="p">0</span></div>
+      <div class="stat"><span class="k">방어</span><span></span><span class="v up">198</span><span class="bar"><i style="width:93.75%"></i></span><span class="p">30</span></div>
+      <div class="stat"><span class="k">특공</span><span></span><span class="v">145</span><span class="bar"><i style="width:0"></i></span><span class="p">0</span></div>
+      <div class="stat"><span class="k">특방</span><span></span><span class="v">93</span><span class="bar"><i style="width:25%"></i></span><span class="p">8</span></div>
+      <div class="stat"><span class="k">스피드</span><span></span><span class="v">105</span><span class="bar"><i style="width:0"></i></span><span class="p">0</span></div>
+    </div>
+    <div class="moves">
+      <div class="move"><span class="type" style="background:var(--t-dragon)">드래곤</span>용성군<span class="pp">PP 8</span></div>
+      <div class="move"><span class="type" style="background:var(--t-electric)">전기</span>10만볼트<span class="pp">PP 16</span></div>
+      <div class="move"><span class="type" style="background:var(--t-normal)">노말</span>대타출동<span class="pp">PP 12</span></div>
+      <div class="move"><span class="type" style="background:var(--t-dragon)">드래곤</span>드래곤테일<span class="pp">PP 12</span></div>
+    </div>
+  </div>
+  <div class="desc"><ul>
+    <li>먹다남은음식을 든 브리두라스입니다. 보만다를 보고 나오는 블래키를 상대하려고 넣었습니다.</li>
+    <li>상대 포켓몬을 골고루 깎을 수 있습니다.</li>
+    <li>에이스번과 마찬가지로 M-7 3위 파티에도 브리두라스가 있었습니다. 그쪽은 풍선 · 대타출동 · 일렉트로빔 형태였는데 작성자는 잘 다루지 못했습니다. 그래서 전 시즌부터 쓰던 위 형태를 그대로 썼습니다.</li>
+    <li>여기서 두 자릿수 순위와 한 자릿수 순위의 차이를 느꼈다고 합니다.</li>
+  </ul></div>
+</article>
+
+<!-- 5. 메가이상해꽃 -->
+<article class="mon">
+  <div class="mon-head">
+    <span class="no">No.3</span><h3><img class="pkicon" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10033.png" alt="" loading="lazy">메가이상해꽃 (수컷)</h3>
+    <span class="types"><span class="type" style="background:var(--t-grass)">풀</span><span class="type" style="background:var(--t-poison)">독</span></span>
+    <div class="meta"><span>도구 <b>이상해꽃나이트</b></span><span>특성 <b>엽록소 → 두꺼운지방</b></span><span>성격 <b>차분</b> (특방↑ 공격↓)</span></div>
+  </div>
+  <div class="mon-body">
+    <div class="stats">
+      <div class="stat hdr"><span></span><span class="v">메가 전</span><span class="v">메가 후</span><span>포인트</span><span></span></div>
+      <div class="stat"><span class="k">HP</span><span class="v dim">187</span><span class="v">187</span><span class="bar"><i style="width:100%"></i></span><span class="p">32</span></div>
+      <div class="stat"><span class="k">공격</span><span class="v dim">91</span><span class="v down">108</span><span class="bar"><i style="width:0"></i></span><span class="p">0</span></div>
+      <div class="stat"><span class="k">방어</span><span class="v dim">103</span><span class="v">143</span><span class="bar"><i style="width:0"></i></span><span class="p">0</span></div>
+      <div class="stat"><span class="k">특공</span><span class="v dim">120</span><span class="v">142</span><span class="bar"><i style="width:0"></i></span><span class="p">0</span></div>
+      <div class="stat"><span class="k">특방</span><span class="v dim">150</span><span class="v up">172</span><span class="bar"><i style="width:53.1%"></i></span><span class="p">17</span></div>
+      <div class="stat"><span class="k">스피드</span><span class="v dim">117</span><span class="v">117</span><span class="bar"><i style="width:53.1%"></i></span><span class="p">17</span></div>
+    </div>
+    <div class="moves">
+      <div class="move"><span class="type" style="background:var(--t-poison)">독</span>오물폭탄<span class="pp">PP 12</span></div>
+      <div class="move"><span class="type" style="background:var(--t-grass)">풀</span>씨뿌리기<span class="pp">PP 12</span></div>
+      <div class="move"><span class="type" style="background:var(--t-ground)">땅</span>대지의힘<span class="pp">PP 12</span></div>
+      <div class="move"><span class="type" style="background:var(--t-grass)">풀</span>광합성<span class="pp">PP 8</span></div>
+    </div>
+  </div>
+  <div class="desc"><ul>
+    <li>M-8 종반 기준으로 망나뇽이 에어슬래시를 넣은 비율은 15%였다고 합니다.</li>
+    <li>망나뇽을 이상해꽃으로 상대한다는, 작성자 표현으로 "만행"을 저질렀지만 확률대로 이겼습니다.</li>
+    <li>데이터와 환경을 제대로 보면 경기를 승리로 가져갈 수 있다는 예로 들었습니다.</li>
+  </ul></div>
+</article>
+
+<!-- 6. 히스이 대검귀 -->
+<article class="mon">
+  <div class="mon-head">
+    <span class="no">No.503</span><h3><img class="pkicon" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10236.png" alt="" loading="lazy">히스이 대검귀 (수컷)</h3>
+    <span class="types"><span class="type" style="background:var(--t-water)">물</span><span class="type" style="background:var(--t-dark)">악</span></span>
+    <div class="meta"><span>도구 <b>기합의띠</b></span><span>특성 <b>예리함</b></span><span>성격 <b>고집</b> (공격↑ 특공↓)</span></div>
+  </div>
+  <div class="mon-body">
+    <div class="stats">
+      <div class="stat hdr"><span></span><span></span><span class="v">실수치</span><span>포인트</span><span></span></div>
+      <div class="stat"><span class="k">HP</span><span></span><span class="v">167</span><span class="bar"><i style="width:6.25%"></i></span><span class="p">2</span></div>
+      <div class="stat"><span class="k">공격</span><span></span><span class="v up">176</span><span class="bar"><i style="width:100%"></i></span><span class="p">32</span></div>
+      <div class="stat"><span class="k">방어</span><span></span><span class="v">100</span><span class="bar"><i style="width:0"></i></span><span class="p">0</span></div>
+      <div class="stat"><span class="k">특공</span><span></span><span class="v down">108</span><span class="bar"><i style="width:0"></i></span><span class="p">0</span></div>
+      <div class="stat"><span class="k">특방</span><span></span><span class="v">85</span><span class="bar"><i style="width:0"></i></span><span class="p">0</span></div>
+      <div class="stat"><span class="k">스피드</span><span></span><span class="v">137</span><span class="bar"><i style="width:100%"></i></span><span class="p">32</span></div>
+    </div>
+    <div class="moves">
+      <div class="move"><span class="type" style="background:var(--t-dark)">악</span>비검천중파<span class="pp">PP 16</span></div>
+      <div class="move"><span class="type" style="background:var(--t-fight)">격투</span>성스러운칼<span class="pp">PP 16</span></div>
+      <div class="move"><span class="type" style="background:var(--t-dark)">악</span>기습<span class="pp">PP 8</span></div>
+      <div class="move"><span class="type" style="background:var(--t-water)">물</span>셸블레이드<span class="pp">PP 12</span></div>
+    </div>
+  </div>
+  <div class="aim"><dl>
+    <dt>H</dt><dd>공격과 스피드에 최대로 주고 남은 포인트 2를 HP에 줬습니다.</dd>
+  </dl></div>
+  <div class="desc"><ul>
+    <li>기합의띠를 든 대검귀입니다. 기술이 맞기만 하면 강합니다.</li>
+    <li>비검천중파로 압정뿌리기를 깔아 두면 보만다의 공격이 잘 통하게 됩니다.</li>
+    <li>이상해꽃의 씨뿌리기와 함께 쓰면 상대의 행동을 읽기 쉬워집니다.</li>
+    <li>두 메가진화 포켓몬 사이의 윤활유 역할을 했습니다.</li>
+  </ul></div>
+</article>
+
+<h2>결론: 도파민에 휘둘리지 마라</h2>
+<div class="steps">
+  <div class="step">
+    <h3>3개월째를 놓치면 안 되는 이유</h3>
+    <ul>
+      <li>글은 작성자가 윈스턴 처칠의 말이라고 소개한 인용으로 시작합니다. "계획 그 자체에는 거의 가치가 없지만, 계획을 세우는(준비하는) 과정은 반드시 필요하다."</li>
+      <li>레귤레이션 M-C가 끝났습니다. 기간은 3개월이었고, 전 시즌 종반에는 X에서 "같은 시즌을 3개월 하는 건 질린다", "의욕이 없다"는 말이 보였습니다.</li>
+      <li>정말로 시즌 종료 시점의 챔피언급을 원한다면 이 3개월째야말로 놓치면 안 된다고 합니다. 경향과 대책, 원인과 개선을 반복하며 PDCA를 돌린 만큼 3개월째에 실력이 더 올라 있기 때문입니다.</li>
+    </ul>
+  </div>
+  <div class="step">
+    <h3>작성자의 출발점은 네 자릿수 순위</h3>
+    <ul>
+      <li>작성자는 자신에게 포켓몬 대전 센스가 없다고 말합니다. M-C 첫 시즌은 최종 네 자릿수 순위였습니다.</li>
+      <li>내용은 결과보다 더 나빴습니다. 내내 보만다를 경계했지만 해답을 찾지 못한 채 시즌이 끝났습니다. 정작 뚜껑을 열어 보니 보만다는 결과를 남기지 못했고 망나뇽이 더 강하다는 말까지 나왔습니다(보만다는 그 뒤에 다시 평가받습니다).</li>
+      <li>환경을 이해하지 못해 고찰이 빗나갔고, 플레이로 만회할 기량도 없었습니다. 기본 스펙은 높지 않고 기껏해야 네 자릿수가 맞다고 스스로 평가합니다.</li>
+      <li>그런데도 이후 시즌에서 챔피언급, 나아가 최종 두 자릿수 순위를 낸 이유는 하나입니다. <b>계획적으로 임했기 때문</b>입니다.</li>
+    </ul>
+  </div>
+  <div class="step">
+    <h3>"도파민에 휘둘리지 마라"라는 결론</h3>
+    <ul>
+      <li>많은 사람이 계획적으로 임하는 것을 어려워합니다. 같은 환경에서 같은 포켓몬을 계속 쓰며 시행착오를 반복하면 질리기 마련이고, 새 시즌으로 마음이 쏠리는 것도 이해한다고 합니다.</li>
+      <li>그래서 결론을 "도파민에 휘둘리지 마라(ドパるな)"로 잡았습니다. 네 자릿수 순위의 플레이어도 임하는 방식 하나로 챔피언급이 될 수 있습니다.</li>
+      <li>새 시즌의 새 환경인 지금이 가장 즐거울 때이지만, 바로 이 시기를 준비에 써야 합니다. 3개월 뒤에 이기기 위해서입니다.</li>
+      <li>이번 글은 평소처럼 방법론(사고)을 다루지 않고, 임하는 방식이라는 <b>행동</b>을 다룹니다.</li>
+    </ul>
+  </div>
+</div>
+
+<h2>1단계: 승부는 2개월째부터, 환경의 파도를 탄다</h2>
+<div class="steps">
+  <div class="step">
+    <h3>낮은 레이트일수록 환경을 의식한다</h3>
+    <ul>
+      <li>어느 강자는 낮은 레이트에서 "환경"이라는 말은 거짓말이라고 했습니다. 작성자는 이를 부정하지 않습니다. 생각은 사람마다 다르고 하나만 옳은 것도 아니니, 폭넓게 듣고 자신이 납득한 것을 받아들이면 된다고 합니다.</li>
+      <li>다만 그와 반대되는 자신의 사례를 듭니다. M-C 첫 달은 통째로 낭비했고, 거기서 다시 일어선 것은 <b>환경에 맞췄기 때문</b>이었습니다.</li>
+      <li>M-C에서 평가받은 망나뇽은 용성군 · 10만볼트 · 화염방사 · 신속 구성이었습니다. 이를 보고 이상해꽃으로 이 망나뇽을 완전히 막을 수 있다고 판단했고, 계속 늘어나던 망나뇽을 손쉬운 상대로 삼아 레이트를 끌어올렸습니다.</li>
+      <li>그래서 낮은 레이트일수록 환경을 의식해야 하고, 누구나 같은 방식으로 레이트를 올릴 수 있다고 주장합니다.</li>
+    </ul>
+  </div>
+  <div class="step">
+    <h3>한 가지만 노리는 대책은 일정 기간에만 통한다</h3>
+    <ul>
+      <li>이런 방식은 아름다운 대전이라고 하기 어렵고, 상대와 수를 주고받는 대전이 아니라고 말하는 사람도 있습니다. 그래도 전략의 하나입니다.</li>
+      <li>한 가지 상대만 노린 대책을 빗나가지 않게 통과시키는 것은 일정 기간에만 가능합니다. 이 기간에 레이트를 올려 두는 것이 최종 챔피언급으로 가는 첫걸음입니다.</li>
+      <li>다만 이 작업은 도파민과는 거리가 멉니다. 파티 소개 글을 읽어 늘어난 포켓몬을 파악하고, 그 대책이 익숙한 포켓몬으로 가능한지 판정합니다. 환경에 잘 통하는 포켓몬이 손에 없으면 시행착오를 반복해 처음부터 만들어 내야 합니다.</li>
+      <li>"어떤 포켓몬으로도 이긴다", "아이디어가 저절로 떠오른다" 같은 일은 평범한 사람에게 일어나지 않으므로 묵묵히 나아갈 수밖에 없습니다. 원문은 이 대목에 "그런데 평범한 나여"라는 대사가 든 만화 컷을 넣었습니다.</li>
+    </ul>
+  </div>
+  <div class="step">
+    <h3>무엇이 늘어날지는 인터넷 화제성으로 판단한다</h3>
+    <ul>
+      <li>작성자는 이 방법을 누구나 재현할 수 있다고 봅니다. 상위 파티를 봐도 어느 포켓몬이 늘어날지 모르면 시작할 수 없으므로, 인터넷에서 얼마나 화제가 됐는지를 지침으로 삼습니다.</li>
+      <li>예 1: "그 보만다가 상위에 없었다고!?"라는 반응 → 평가받은 망나뇽이 증가했습니다.</li>
+      <li>예 2: "1위 파티입니다"라는 글이 블러프 문제로 논란이 됨 → 변덕쟁이 스코빌런이 증가했습니다.</li>
+      <li>주의할 점은 레귤레이션이 바뀌는 시점에는 이 방법을 재현할 수 없다는 것입니다. M-C 상위 파티보다 새로 추가된 포켓몬이 늘어나는 시기에는 특정 상대만 겨냥한 대책이 살지 않습니다. 그래서 작성자는 레귤레이션의 2 · 3번째 시즌에 이기는 것을 권합니다.</li>
+      <li>트위터나 영향력 있는 유튜버가 다룬 포켓몬을 기억해 두고, 실제 대전에서 자주 보이면 그 포켓몬을 대책합니다. 그러면 레이트는 반드시 오른다고 합니다.</li>
+      <li>이 단계의 목표는 <b>시즌 초반에 챔피언급에 오르는 것</b>입니다.</li>
+    </ul>
+  </div>
+</div>
+
+<h2>2단계: 수치 목표를 정하고 매일 피드백한다</h2>
+<div class="steps">
+  <div class="step">
+    <h3>하루 1승, 레이트 +15</h3>
+    <ul>
+      <li>시즌 초반에 챔피언급에 올랐고 레이트가 1950이라고 가정합니다. 남은 20일 동안 매일 목표치를 +15(1승분)로 잡으면 20 × 15 = 300이고, 1950 + 300 = <b>2250</b>이 됩니다. 이렇게 보면 최종 챔피언급이 그리 먼 목표로 보이지 않습니다.</li>
+      <li>중요한 것은 목표치를 반드시 달성한다는 의식입니다. 1승이면 되므로 한 판 한 판의 무게가 커지고 집중해서 임할 수 있습니다.</li>
+      <li>전날 레이트를 잊지 않도록 트위터에 기록하기를 권합니다. 원문에 실린 작성자의 11월 18일 트윗에는 "오늘도 목표 달성으로 2110", "순위도 올라 두 자릿수로"라는 글과 함께 챔피언급 81위, 레이트 2110.637, 4연승 중인 화면이 찍혀 있습니다. 퇴근 후 즐겁게 하고 있지만 목표 숫자를 향해 가는 방식은 완전히 업무 스타일이고, 숫자를 쫓는 작업에 익숙한 것이 직장인 플레이어의 유일한 강점이라고도 적었습니다.</li>
+      <li>무리해서 게임을 할 필요는 없습니다. 목표를 못 채워도 회사처럼 추궁당하지 않고 급여가 달라지지도 않습니다. 작성자도 패가 더 많아 레이트가 내려가는 날이 있습니다. 너무 부담 갖지 않고 편하게 하는 것도 한 시즌을 완주하는 데 중요합니다.</li>
+      <li>계획적으로 행동하려면 수치 목표가 꼭 필요하고, 이를 축으로 삼으면 레이트가 오릅니다. 다만 어디까지나 계획을 위한 숫자입니다.</li>
+    </ul>
+  </div>
+  <div class="step">
+    <h3>진 판보다 이긴 판을 복기한다</h3>
+    <ul>
+      <li>목표를 달성했다고 끝내지 말고 반드시 피드백합니다. 예를 들어 3승 2패로 목표를 달성했다면, 작성자는 진 판보다 <b>이긴 판을 돌아보는 것</b>이 더 중요하다고 봅니다.</li>
+      <li>"이기는 데는 이상한 승리가 있고, 지는 데는 이상한 패배가 없다"(마쓰라 세이잔)는 말에 많은 사람이 지나치게 끌려간다고 생각합니다.</li>
+      <li>반성할 때 진 이유를 찾는 것은 옳고, 실력 향상에 필요합니다. 그런데 이것은 사실 쉬운 일입니다. 이상한 패배는 없으니 이유가 금방 보이고, 거기서 만족해 버립니다. 이것으로는 제대로 피드백했다고 할 수 없습니다.</li>
+      <li>그래서 이긴 판을 돌아봐야 합니다. "이상하게 이겼네"로 끝내지 않습니다. 그 승리를 재현할 수 있으면 레이트가 오르기 때문입니다.</li>
+      <li>기준은 <b>같은 상대에게 같은 움직임으로 다음에도 이길 수 있는가</b>입니다. 이길 수 있다면 잊지 않게 기억해 두고, 잊을 것 같으면 메모로 남깁니다. 이것만 계속해도 대응 수단이 늘어나고 승리까지 가는 정석이 생깁니다. 정석에 대해서는 작성자의 M-5 글을 참고하라고 합니다.</li>
+    </ul>
+  </div>
+  <div class="step">
+    <h3>반반으로 보이던 수 읽기가 사라진다</h3>
+    <ul>
+      <li>반반짜리 수 읽기에서 이겼을 뿐이라고 느껴지는 판도, 그것이 정말 반반이었는지 생각해 보라고 합니다. 같은 파티로 대전하며 데이터를 쌓으면 애초에 수 읽기가 아닐 가능성이 드러납니다.</li>
+      <li>작성자는 M-5 글에 쓴 방법을 지금도 쓰고 있습니다. 악타입을 선봉으로 보여 주기만 해도 상대가 이상해꽃에게 에스퍼 기술을 그대로 누를 확률이 극단적으로 낮아집니다. 그러면 이상해꽃을 그대로 교체할지 눌러앉을지가 더 이상 수 읽기가 아니게 됩니다.</li>
+      <li>대전 수를 쌓으면 에스퍼 기술을 맞았을 때 거기서 이기는 방법까지 찾게 됩니다.</li>
+      <li>결국 도파민에 휘둘리지 않는 것이 중요하고, 같은 파티를 계속 쓰며 PDCA(계획 · 실행 · 평가 · 개선)를 돌릴 수밖에 없다고 정리합니다.</li>
+    </ul>
+  </div>
+</div>
+
+<h2>3단계: 사고의 폭을 넓힌다, 또 하나의 인격을 만든다</h2>
+<div class="steps">
+  <div class="step">
+    <h3>같은 계통의 파티를 쓰는 방송인을 찾는다</h3>
+    <ul>
+      <li>하루 1승만 하면 금방 끝나서 환경 이해나 숙련도 향상이 안 되지 않느냐는 의문이 나올 수 있습니다. 작성자는 "부계정을 쓰라"는 흔한 답을 하지 않습니다(쓸 수 있으면 써도 된다고 합니다). 대신 흔하지 않은 방법으로 <b>또 하나의 인격을 만드는 것</b>을 제안합니다.</li>
+      <li>먼저 자신과 같은 계통의 파티를 쓰는 방송인을 찾습니다. 파티 계통에 대해서는 작성자의 M-8 글을 참고하라고 합니다.</li>
+      <li>작성자의 파티는 "악타입 · 내구가 높은 특수형 독타입 메가 · 메타몽"입니다. 이는 작성자가 "최강의 포켓몬 트레이너"라고 부르는 아유민(あゆみん)의 전 시즌 파티와 일치합니다.</li>
+      <li>아유민의 방송을 보면 같은 일을 하는 자기 파티의 이기는 법, 부담스러운 포켓몬, 상대의 선출 경향을 알 수 있습니다. 반드시 직접 대전해야만 하는 것은 아닙니다.</li>
+    </ul>
+  </div>
+  <div class="step">
+    <h3>비교 분석으로 바꾸지 않을 축과 배울 점을 가른다</h3>
+    <div class="tbl-wrap" style="margin:6px 0 12px">
+    <table>
+      <thead><tr><th>플레이어</th><th>악타입</th><th>독타입 메가</th><th>메타몽</th><th>성향</th></tr></thead>
+      <tbody>
+        <tr><td>아유민</td><td>블래키</td><td>메가드래캄</td><td>메타몽</td><td>받는 쪽 의식</td></tr>
+        <tr><td>작성자</td><td>히스이 대검귀</td><td>메가이상해꽃</td><td>메타몽</td><td>공격하는 쪽 의식</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <ul>
+      <li>둘을 비교하면 작성자 쪽이 공격 의식이 강합니다(작성자는 "평범한 문장인데 포켓몬 유저에게는 읽기 어렵다"는 농담을 덧붙였습니다). 이 점이 작성자가 이기는 이유이므로 이 축은 바꿀 필요가 없습니다.</li>
+      <li>동시에 아유민이 더 뛰어난 점도 많습니다. 아유민의 받는 의식은 작성자에게 없는 것입니다.</li>
+      <li>아유민은 방송에서 "지는 경기를 무승부로 만드는 것이 가장 즐겁다"고 말합니다. 같은 계통의 파티를 쓰고 있으니 작성자에게도 그것이 가능할 터였습니다.</li>
+      <li>그동안 작성자는 억지로 이기러 가는 선출을 했다가 지는 일이 많았습니다. 무승부가 가능하다면 거기까지 가는 길을 알아야 하는데, 평소대로 플레이하면 무승부를 고려하지 않는 선출을 하게 됩니다. 그래서 아유민의 인격을 받아들이는 것부터 시작했습니다.</li>
+    </ul>
+  </div>
+  <div class="step">
+    <h3>한 사람을 깊게 본다</h3>
+    <ul>
+      <li>원문은 여기에 만화의 수행 장면을 패러디한 글을 넣었습니다. 유튜브는 아유민 채널만 하루 종일 봤고, 음악도 "아유민의 테마송", "아유민은 잘하고 있다", "아유민 KING", "아유민의 소문" 네 곡만 들었으며, 매일 밤 아유민 꿈을 꾸다 환각으로 아유민이 보이고 "운 너무 나빠(ｳﾝﾜﾙｽｷﾞ)", "입 냄새 나(ｸﾁｸｻｲ)"라는 목소리가 들리더니 어느새 자신이 그 말을 하고 있었다는 내용입니다.</li>
+      <li>이것은 농담이고 거기까지 하지는 않았지만, 방송을 상당히 많이 본 것은 사실이라고 합니다. 멤버십에 가입할 필요는 없고, 그럴 돈이면 챔피언스에 과금하는 쪽이 더 이길 수 있다고 덧붙이며 아유민에게 사과했습니다.</li>
+      <li>실제로 시즌 최종반에 패배가 확정적이던 경기를 아슬아슬하게 무승부로 만들었고, 그 쾌감을 알게 됐습니다. 레이트가 떨어지는 일도 크게 줄었습니다.</li>
+      <li>혼자서는 사고의 폭이 한정됩니다. 선택지를 넓히려면 다른 사람의 사고가 필요합니다.</li>
+      <li>새 정보를 찾아 쇼츠 영상을 계속 넘기며 넓게 봐도 남는 것이 없습니다. 도파민에 휘둘리지 말고 한 사람을 깊게 계속 보라고 합니다.</li>
+      <li>독자도 같은 계통의 방송인을 찾아 자신에게 없는 사고를 받아들이면 승률이 좋아질 것이라고 합니다. 가능하면 강하고 재미있는 사람이 좋고, 아유민은 그 조건에 딱 맞았습니다.</li>
+    </ul>
+  </div>
+</div>
+
+<h2>최종일도 평소처럼</h2>
+<ul>
+  <li>최종일이라고 특별한 것을 할 필요는 없습니다. 평소처럼 1승을 하면 됩니다.</li>
+  <li>M-8은 레귤레이션 3개월째이기도 해서 더 위를 노릴 수 있을 것 같아 최종일에 대전을 많이 했습니다. 그래도 우선은 최종 챔피언급을 목표로 하라고 합니다.</li>
+  <li>M-7 때는 최종일 전날이 공휴일이었지만 작성자는 출근해야 했습니다. 다른 플레이어와의 체력 차이를 고려해 최종 챔피언급을 목표로 정했고, 밤 9시에 레이트 2300에 오르자 그만뒀습니다. 최종일 플레이 시간은 1시간 정도였습니다.</li>
+  <li>최상위권에 가기에는 이 방식으로 부족합니다. 그러나 최종 챔피언급이 목표라면 많은 사람이 재현할 수 있는 방식이라고 봅니다.</li>
+</ul>
+
+<h2>결과와 소감</h2>
+<ul>
+  <li>시즌 M-8 싱글배틀 최종 <b>90위</b>, 최종 레이트 <b>2325.216</b>입니다(pokedb 기록). 원문에는 최종 결과 화면이 없고, 시즌 중인 11월 18일 시점의 81위 · 2110.637 화면만 실려 있습니다.</li>
+  <li>작성자는 마지막에 계획 그 자체에는 큰 의미가 없다는 말로 돌아갑니다. 여행을 계획할 때는 행선지를 정하고, 이동 수단을 알아보고, 예산을 계산하고, 문제가 생길 경우를 가정하고, 대안을 생각합니다.</li>
+  <li>막상 여행을 떠나면 악천후나 전철 운행 중단으로 처음 계획이 무너질 수 있습니다. 완성된 계획서 자체는 쓸모없어질 수 있다는 뜻입니다.</li>
+  <li>그러나 계획을 세우는 과정에서 자신이 무엇을 원하는지, 무엇이 장애가 되는지 이해하게 되고, 선택지가 늘며, 예상 밖의 일에도 대응하기 쉬워집니다. 이런 능력과 지식은 계획이 무너져도 남습니다.</li>
+  <li>글 첫머리 인용의 본질을 두 가지로 정리합니다. 첫째, <b>계획에 집착하지 말 것</b>. 계획은 목적이 아니라 수단이고 상황이 바뀌면 유연하게 바꾸면 됩니다. 둘째, <b>준비를 가볍게 보지 말 것</b>. 결과만 보면 헛수고 같은 준비도 실제로는 판단력과 대응력을 길러 줍니다.</li>
+  <li>생각만큼 이기지 못해서 이 글을 읽고 있다면, 지금까지의 시간은 헛되지 않았다고 말합니다. 그 시간은 2~3개월 뒤 최종 챔피언급이 되기 위한 준비이기 때문입니다.</li>
+</ul>
+
+<h2>용어 메모</h2>
+<dl class="gloss">
+  <dt>도파민에 휘둘리지 마라 (ドパるな)</dt><dd>ドパ는 도파민의 줄임말입니다. 새 시즌 · 새 파티 · 새 정보 같은 자극만 좇지 말라는 작성자의 표현입니다.</dd>
+  <dt>MB / MC / MD</dt><dd>레귤레이션 M-B / M-C / M-D</dd>
+  <dt>최종 챔피언급 (最終チャンピオン級)</dt><dd>시즌 종료 시점에 챔피언급에 있는 것</dd>
+  <dt>시즌 초반 챔피언급 (開幕チャンピオン級)</dt><dd>시즌이 시작되고 얼마 지나지 않아 챔피언급에 오르는 것</dd>
+  <dt>노르마 (ノルマ)</dt><dd>하루 목표치. 본문에서는 "목표치"로 옮겼습니다.</dd>
+  <dt>PDCA</dt><dd>계획(Plan) · 실행(Do) · 평가(Check) · 개선(Act)의 반복. 원문에 그림으로 실려 있습니다.</dd>
+  <dt>거짓말인 단어 (嘘ワード)</dt><dd>실제로는 의미가 없는 말이라는 뜻</dd>
+  <dt>카모로 삼다 (カモにする)</dt><dd>특정 상대를 손쉽게 잡아 이득을 챙김</dd>
+  <dt>대화가 안 된다 (対話になってない)</dt><dd>서로 수를 주고받는 대전이 아니라는 비판</dd>
+  <dt>한 점 읽기 (一点読み)</dt><dd>한 가지 상대 · 행동만 노리고 맞추는 것</dd>
+  <dt>핀포인트 메타 (ピンポイントメタ)</dt><dd>특정 상대만 겨냥한 대책</dd>
+  <dt>파티 계통 (構築系統)</dt><dd>파티의 뼈대가 되는 구성 유형. 작성자의 용어입니다.</dd>
+  <dt>정석 (定石)</dt><dd>이기기까지의 정해진 수순. 작성자가 M-5 글에서 다룬 개념입니다.</dd>
+  <dt>택 (択)</dt><dd>수 읽기 싸움</dd>
+  <dt>서랍 (引き出し)</dt><dd>상황별로 꺼내 쓸 수 있는 대응 수단</dd>
+  <dt>서브롬 (サブロム)</dt><dd>부계정</dd>
+  <dt>카바만다사후고 (カバマンダサフゴ)</dt><dd>하마돈 · 보만다 · 타부자고 구성</dd>
+  <dt>최속 (最速)</dt><dd>스피드 상승 성격 + 스피드 포인트 최대</dd>
+  <dt>쌓다 (積む)</dt><dd>용의춤 같은 랭크업 기술을 쓰는 것</dd>
+  <dt>하치마키 · 메가네 (鉢巻 · メガネ)</dt><dd>구애머리띠 · 구애안경</dd>
+  <dt>스테미 류세이 · 모지 (捨て身龍星 · 文字)</dt><dd>이판사판태클+용성군 · 불대문자</dd>
+  <dt>히케치 (ひけ・ち)</dt><dd>비검천중파. 맞히면 상대 필드에 압정뿌리기를 깝니다.</dd>
+  <dt>히자 · 다스트 (膝 · ダスト)</dt><dd>무릎차기 · 더스트슈트</dd>
+  <dt>에레비 · 에아스라 · 야도리기 (エレビ · エアスラ · 宿木)</dt><dd>일렉트로빔 · 에어슬래시 · 씨뿌리기</dd>
+  <dt>블러프로 논란 (ブラフで炎上)</dt><dd>원문 표기를 그대로 옮겼습니다. 어떤 사건인지는 원문에 설명이 없습니다.</dd>
+  <dt>아유민 (あゆみん)</dt><dd>작성자가 참고한 방송인. 채널명은 원문에 あゆみんch로 적혀 있습니다.</dd>
+</dl>
+
+<footer>원문: <a href="https://note.com/kiz_z98745/n/n4ef5a8f441cc">note.com/kiz_z98745 (M-8)</a>. 실수치 · 포인트 · PP · 성격 · 특성은 원문 스크린샷과 대조했습니다. 순위 · 레이트는 pokedb 기록입니다.</footer>
+</div>
+</body>
+</html>
