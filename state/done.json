@@ -1708,5 +1708,11 @@
   "status": "ok",
   "file": "parties/sypk-M8-party.html",
   "at": "2026-12-07T14:55:20"
+ },
+ "https://dohidonatto.hatenablog.com/entry/2026/12/07/201039": {
+  "tries": 0,
+  "status": "ok",
+  "file": "parties/dohidonatto-M8-party.html",
+  "at": "2026-12-07T23:04:39"
  }
 }
