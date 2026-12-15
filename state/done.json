@@ -1726,5 +1726,11 @@
   "status": "ok",
   "file": "parties/sunok0-M9-party.html",
   "at": "2026-12-12T17:46:49"
+ },
+ "https://pokesol.app/u/tsuluna_poke/articles/1fa199d2ad29a253": {
+  "tries": 0,
+  "status": "ok",
+  "file": "parties/tsuluna_poke-M9-party.html",
+  "at": "2026-12-15T21:37:27"
  }
 }
