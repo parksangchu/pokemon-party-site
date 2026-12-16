@@ -1744,5 +1744,11 @@
   "status": "ok",
   "file": "parties/mitsu_gess-M9-party.html",
   "at": "2026-12-16T11:55:04"
+ },
+ "https://pokesol.app/u/fusao_poke/articles/20ba91db22864d00": {
+  "tries": 0,
+  "status": "ok",
+  "file": "parties/fusao_poke-M9-party.html",
+  "at": "2026-12-16T20:05:47"
  }
 }
