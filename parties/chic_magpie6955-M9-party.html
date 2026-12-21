@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>도코카노 나스 M-9 중간 환경 보고</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;600;800&family=IBM+Plex+Sans+KR:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: 좁은 본문 컬럼 + 순위 표 + 항목 카드 (파티 문서 템플릿의 토큰·구조 재사용) */
+:root{
+  --bg:#f3f2f7; --surface:#ffffff; --ink:#1d1b29; --muted:#625e78; --line:#dddbe7;
+  --accent:#5b3fd0; --accent-soft:#ece7ff; --bar:#f08a24; --bar-bg:#e6e4ee;
+  --up:#d6336c; --down:#2f7bd6;
+  --display:"Gothic A1","Apple SD Gothic Neo",sans-serif;
+  --body:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#14131b; --surface:#1d1b27; --ink:#ecebf4; --muted:#a29fb8; --line:#33303f;
+    --accent:#a996ff; --accent-soft:#2a2442; --bar:#f59a3c; --bar-bg:#2d2b39; --up:#ff6f9a; --down:#6aaeff;
+    color-scheme:dark; }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 var(--body);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:980px;margin:0 auto;padding-block:40px 80px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;line-height:1.3;margin:0}
+h1{font-size:clamp(26px,4vw,36px);font-weight:800}
+h2{font-size:22px;font-weight:800;margin-top:48px;margin-bottom:16px;padding-bottom:8px;border-bottom:2px solid var(--ink)}
+h3{font-size:16px;font-weight:600;margin:18px 0 6px}
+p{margin:0 0 10px}
+ul,ol{margin:0 0 10px;padding-left:20px}
+li{margin:2px 0}
+a{color:var(--accent)}
+.eyebrow{font:600 12px/1 var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
+.lede{color:var(--muted);max-width:68ch;margin-top:12px}
+.result{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.chip{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:13px}
+.chip b{display:block;font:600 18px/1.2 var(--display)}
+.note{background:var(--accent-soft);border-radius:8px;padding:12px 14px;font-size:14px;margin-top:16px}
+.note ul{margin:6px 0 0}
+.tbl-wrap{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--muted);font-size:12px;letter-spacing:.04em;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td.rk{font-family:var(--mono);white-space:nowrap;color:var(--muted)}
+td.chg{font-family:var(--mono);white-space:nowrap;font-variant-numeric:tabular-nums}
+.up{color:var(--up)} .down{color:var(--down)} .flat{color:var(--muted)}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.steps{display:grid;gap:14px}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.step h3{margin-top:0}
+.step p:last-child,.step ul:last-child{margin-bottom:0}
+blockquote{margin:6px 0 8px;padding:8px 12px;border-left:3px solid var(--accent);background:var(--accent-soft);border-radius:0 6px 6px 0;font-size:14px}
+blockquote cite{display:block;font-style:normal;font-size:12px;color:var(--muted);margin-top:2px}
+dl.gloss{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 16px;margin:0;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 18px;font-size:14px}
+dl.gloss dt{font-weight:600}
+dl.gloss dd{margin:0;color:var(--muted)}
+.src{font-size:13.5px}
+.src li{margin:4px 0;overflow-wrap:anywhere}
+footer{margin-top:48px;font-size:13px;color:var(--muted)}
+@media (max-width:720px){
+  .cols{grid-template-columns:1fr}
+  dl.gloss{grid-template-columns:1fr}
+  dl.gloss dd{margin-bottom:6px}
+}
+</style>
+<style id="pkicon-css">.pkicon{width:40px;height:40px;image-rendering:pixelated;vertical-align:middle;margin:-8px 2px -8px -6px}.mon-head .pkicon{width:56px;height:56px;margin:-12px 4px -12px -8px}</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="eyebrow">포켓몬 챔피언스 · 랭크배틀 싱글 · 환경 정리</div>
+  <h1>도코카노 나스의 시즌 M-9 중간 환경 보고: 상위 5마리는 고착, 20위 안팎은 자리 바꿈 경쟁</h1>
+  <p class="lede">note 작성자 도코카노 나스(どこかのナース, chic_magpie6955)의 글을 한국어판 용어 기준으로 정리했습니다. 파티 소개 글이 아니라, 레귤레이션 M-D로 넘어온 지 3주가 된 시점(12/21)의 싱글 사용률 순위와 그 변동, 상위권 구축 경향을 정리한 환경 글입니다. 개막 1주 차(12/8)와 비교해 어디가 굳었고 어디가 움직였는지를 다룹니다.</p>
+  <div class="result">
+    <div class="chip">글 성격<b>환경 중간 보고</b></div>
+    <div class="chip">시즌 / 레귤레이션<b>M-9 / M-D (원문 표기)</b></div>
+    <div class="chip">집계 기준<b>12/21 · 시즌 19일분</b></div>
+    <div class="chip">사용률 1위<b>누리레느</b></div>
+    <div class="chip">시즌 종료 (원문 기준)<b>1/6</b></div>
+  </div>
+  <div class="note">
+    <b>읽기 전에</b>
+    <ul>
+      <li>이 글에는 작성자의 파티, 순위, 레이트가 없습니다. 그래서 개체 카드와 순위·레이트 칩은 넣지 않았습니다. 제목의 "20위 안팎"은 작성자의 순위가 아니라 사용률 20위 부근을 가리킵니다.</li>
+      <li>순위와 변동 수치는 원문이 인용한 집계(포케나비 12/21 집계, pokedb.tokyo 12/21 07:02 갱신)를 그대로 옮긴 것이며, 집계 사이트와 따로 대조하지 않았습니다.</li>
+      <li>원문 안에서 서로 어긋나는 대목은 아래 "원문에서 어긋나는 부분"에 모았습니다.</li>
+    </ul>
+  </div>
+</header>
+
+<h2>세 줄 요약</h2>
+<ol>
+  <li><b>상위 5마리는 그대로입니다.</b> 누리레느·한카리아스·갑주무사·히드런·보만다는 12/8부터 움직이지 않았습니다. 라티오스만 5위에서 7위로 밀렸고, 마스카나가 두 계단 올라 6위가 됐습니다.</li>
+  <li><b>이번 주 최대 상승은 밀로틱(49위 → 39위), 최대 하락은 싸리용 젖힌 모습(77위 → 89위)입니다.</b> M-D 해금 직후 "사용자의 약 90%가 메가스톤을 들린" 포켓몬이던 싸리용은, 메가진화를 전제로 한 구성의 한계가 벌써 드러나기 시작했습니다.</li>
+  <li><b>20위 안팎에서는 자리 바꿈 경쟁이 거세졌습니다.</b> 타부자고(20위)와 드닐레이브(26위)가 돌아왔고, 레지에레키는 21위로 20위권 경계에 걸렸습니다. 어써러셔 24위, 유대변화 개굴닌자 27위, 번치코 29위, 워시로토무 30위가 새로 30위권에 들어왔습니다.</li>
+</ol>
+
+<h2>싱글 사용률 TOP 20</h2>
+<p>시즌 M-9 19일분, 12/21 기준입니다. 변동은 12/13에서 12/21 사이의 순위 변화입니다(포케나비 집계).</p>
+<div class="cols">
+<div class="tbl-wrap">
+<table>
+  <thead><tr><th>순위</th><th>포켓몬</th><th>변동</th></tr></thead>
+  <tbody>
+    <tr><td class="rk">1위</td><td><b>누리레느</b></td><td class="chg flat">±0</td></tr>
+    <tr><td class="rk">2위</td><td><b>한카리아스</b></td><td class="chg flat">±0</td></tr>
+    <tr><td class="rk">3위</td><td><b>갑주무사</b></td><td class="chg flat">±0</td></tr>
+    <tr><td class="rk">4위</td><td><b>히드런</b></td><td class="chg flat">±0</td></tr>
+    <tr><td class="rk">5위</td><td><b>보만다</b></td><td class="chg flat">±0</td></tr>
+    <tr><td class="rk">6위</td><td><b>마스카나</b></td><td class="chg up">+2</td></tr>
+    <tr><td class="rk">7위</td><td><b>라티오스</b></td><td class="chg down">−1</td></tr>
+    <tr><td class="rk">8위</td><td><b>브리두라스</b></td><td class="chg up">+3</td></tr>
+    <tr><td class="rk">9위</td><td><b>망나뇽</b></td><td class="chg flat">±0</td></tr>
+    <tr><td class="rk">10위</td><td><b>하마돈</b></td><td class="chg flat">±0</td></tr>
+  </tbody>
+</table>
+</div>
+<div class="tbl-wrap">
+<table>
+  <thead><tr><th>순위</th><th>포켓몬</th><th>변동</th></tr></thead>
+  <tbody>
+    <tr><td class="rk">11위</td><td><b>고릴타</b></td><td class="chg down">−4</td></tr>
+    <tr><td class="rk">12위</td><td><b>따라큐</b></td><td class="chg flat">±0</td></tr>
+    <tr><td class="rk">13위</td><td><b>아머까오</b></td><td class="chg up">+1</td></tr>
+    <tr><td class="rk">14위</td><td><b>루카리오</b></td><td class="chg up">+2</td></tr>
+    <tr><td class="rk">15위</td><td><b>라티아스</b></td><td class="chg down">−2</td></tr>
+    <tr><td class="rk">16위</td><td><b>리자몽</b></td><td class="chg down">−1</td></tr>
+    <tr><td class="rk">17위</td><td><b>대쓰여너</b> (수컷의 모습)</td><td class="chg flat">±0</td></tr>
+    <tr><td class="rk">18위</td><td><b>팬텀</b></td><td class="chg up">+4</td></tr>
+    <tr><td class="rk">19위</td><td><b>글라이온</b></td><td class="chg down">−1</td></tr>
+    <tr><td class="rk">20위</td><td><b>타부자고</b></td><td class="chg up">+1</td></tr>
+  </tbody>
+</table>
+</div>
+</div>
+<p style="margin-top:14px">개막 1주 차에는 1위 누리레느, 2위 한카리아스, 3위 갑주무사, 4위 히드런, 5위 라티오스였습니다. 이때와 견주면 3주 동안 움직인 것은 라티오스(5위 → 7위)와 마스카나(8위 → 6위)뿐입니다. 작성자는 톱 6의 면면이 굳었고, M-D 해금 포켓몬인 히드런을 포함한 "이 5마리 + 라티오스" 구도가 이번 시즌의 지형이 되어 간다고 봅니다.</p>
+
+<h2>변동으로 보는 이번 주 테마</h2>
+<div class="steps">
+  <div class="step">
+    <h3>최대 상승: 밀로틱 <span class="up">49위 → 39위</span></h3>
+    <p>지난주에도 115위에서 52위로 올라, 2주 연속 급상승입니다. 촉촉보이스와 특수 받이로서의 교체전 성능이 고화력 준전설 포켓몬에 대한 해답으로 다시 평가받는 흐름입니다.</p>
+  </div>
+  <div class="step">
+    <h3>최대 하락: 싸리용 (젖힌 모습) <span class="down">77위 → 89위</span></h3>
+    <p>싸리용은 세 가지 모습이 76위·110위·121위로 따로 집계되고(폼별 집계), 사용자의 약 90%가 메가스톤을 들린 "메가 전제" 포켓몬이었습니다. 이번 주에는 세 모습이 모두 순위가 내려갔습니다. 작성자는 이를 "메가싸리용에 기댄 구축에 대한 대책이 돌기 시작했다"는 신호로 읽습니다.</p>
+  </div>
+  <div class="step">
+    <h3>팬텀 <span class="up">+4</span> · 브리두라스 <span class="up">+3</span></h3>
+    <p>특수 어태커인 팬텀과, 특수 받이에 가까운 중견 브리두라스가 함께 올랐습니다. 스피드 승부보다 "막을 수 있느냐"를 둘러싼 수 읽기로 기운 환경에 적응한 쪽입니다.</p>
+  </div>
+  <div class="step">
+    <h3>고릴타 <span class="down">−4</span></h3>
+    <p>싱글에서는 7위에서 11위로 떨어졌습니다. 더블에서는 여전히 1위지만, 싱글에서는 돌격조끼가 많은 환경에서 입지가 조금 어려워졌습니다.</p>
+  </div>
+</div>
+
+<h2>30위권 공방: 레지에레키는 경계선, 옛 M-C 포켓몬은 부활</h2>
+<p>12/21 pokedb 집계에서 20~30위를 보면, 상위 5마리 바로 아래 그룹(원문 표현 "제2계급")의 자리 다툼이 치열합니다.</p>
+<div class="tbl-wrap">
+<table>
+  <thead><tr><th>순위</th><th>포켓몬</th><th>원문의 해설</th></tr></thead>
+  <tbody>
+    <tr><td class="rk">20위</td><td><b>타부자고</b></td><td>다시 올라와 20위에 자리 잡았습니다.</td></tr>
+    <tr><td class="rk">21위</td><td><b>레지에레키</b></td><td>개막 때 19위였다가 20위, 21위로 조금씩 밀리고 있습니다. 땅타입이라는 해답이 자리를 잡은 만큼, 쓰는 쪽의 각오가 필요한 순위가 되어 갑니다.</td></tr>
+    <tr><td class="rk">24위</td><td><b>어써러셔</b></td><td>12/2에 땅가르기와 하품을 쓸 수 없게 되는 큰 약화를 겪었지만 일주일 만에 24위까지 회복했습니다. 약화 뒤에도 "엄청나게 단단한 고내구 포켓몬"으로 살아남았다는 증거입니다.</td></tr>
+    <tr><td class="rk">26위</td><td><b>드닐레이브</b></td><td>M-9 초반에 TOP 20 밖으로 떨어졌다가 26위까지 돌아왔습니다.</td></tr>
+    <tr><td class="rk">27위</td><td><b>개굴닌자</b> (유대변화)</td><td>유대변화 개체가 일반 개체(폼별 집계)를 웃도는 기세로 순위에 들었습니다. 배포 대회가 끝나는 시점에 오히려 채용이 늘고 있습니다.</td></tr>
+    <tr><td class="rk">29위</td><td><b>번치코</b></td><td rowspan="2">화력 쪽으로 크게 기운 환경에서 신속, 전기 일관 같은 오래된 무기가 되살아나고 있습니다. (어느 포켓몬의 어느 무기를 가리키는지는 원문에 풀이가 없습니다.)</td></tr>
+    <tr><td class="rk">30위</td><td><b>워시로토무</b></td></tr>
+  </tbody>
+</table>
+</div>
+<p style="margin-top:14px">정리하면 환경의 중심은 굳었지만, 대책과 역대책이 오가는 층에서는 옛 M-C 포켓몬과 M-D 해금 포켓몬이 아직 자리를 다투고 있습니다. 시즌 중반의 정석은 <b>"상위 5마리에 대한 해답 1~2마리 + 그 대책을 다시 받아치는 1~2마리"</b>로 짜는 방식에 모이고 있습니다.</p>
+
+<h2>구축 쪽의 표준형: "갑주무사 + 누리레느 + 1"의 시대</h2>
+<p>먼슬리 챌린지 2026.12가 막 끝나, 상위권의 구축 정보도 모이기 시작했습니다.</p>
+<div class="steps">
+  <div class="step">
+    <h3>기본 선출은 "갑주무사 + 누리레느 + 1"</h3>
+    <p>먼슬리 3560위 구축 보고가 "기본 선출은 갑주무사·누리레느 + 1마리라는 느낌"이라고 분명히 적을 정도로, 갑주무사와 누리레느 두 간판에 상황에 맞는 한 마리를 더하는 방식이 공식 대회에서도 사실상 표준형입니다. GameWith도 먼슬리 챌린지 상위 구축 정리(최종 100위까지 집계)를 공개했습니다.</p>
+  </div>
+  <div class="step">
+    <h3>고순위 보고는 다양합니다</h3>
+    <ul>
+      <li>먼슬리 최종 40위 구축 글(SSR, note)</li>
+      <li>최종 122위 보고: "지금 구축의 약점이 분명해져서 참가하길 잘했다"</li>
+      <li>세 자리 순위로 마친 라티 계열 + 입치트 구축(최종 902위)</li>
+    </ul>
+    <p>갑주무사·누리레느 축이 아니어도 상위에 들 수 있는 상태입니다.</p>
+  </div>
+  <div class="step">
+    <h3>조끼 엘레이드가 눈에 띕니다</h3>
+    <blockquote>유튜브에서 본 조끼 엘레이드를 너무 쓰고 싶어서 고릴타를 빼고 누리레느에게서 조끼를 벗겼다. 얘를 선출하기만 해도 상대가 알아서 픽픽 쓰러져서 포케챔이 즐겁다.<cite>@atheon2710</cite></blockquote>
+    <p>돌격조끼를 든 공격 역할을 엘레이드에게 넘기는 움직임이 일반 유저층으로 퍼지고 있습니다.</p>
+  </div>
+  <div class="step">
+    <h3>대책 구축도 구체적으로 나옵니다</h3>
+    <blockquote>독스시(히드런 + 킬라플로르)가 보이면 히드런 + 깨비물거미로 대처, 메가메가니움으로 어써러셔 대응, 카디나르마 대책으로 사이코시드 채용도 고려.<cite>@P_Amberwosukore · 괄호 안 풀이는 원문 작성자가 붙인 것</cite></blockquote>
+    <p>이렇게 유행하는 형태를 콕 집어 무너뜨리는 구축이 SNS에 올라옵니다. 작성자는 히드런 + 킬라플로르 조합이 "독스시"라는 통칭으로 불릴 만큼 자리 잡은 것을 중간 시점의 주목할 점으로 꼽습니다.</p>
+  </div>
+  <div class="step">
+    <h3>구애머리띠 에이스번</h3>
+    <blockquote>받이 교체전 구축에 너무 잘 꽂힌다.<cite>すのーほるん</cite></blockquote>
+    <p>한 방의 무게로 받이를 무너뜨리는 방향도 검증되고 있습니다.</p>
+  </div>
+</div>
+
+<h2>정리: "굳어진 5마리"와 "계속 다투는 그 아래 그룹"</h2>
+<p>M-9 중간 시점의 환경은 <b>상위 5마리의 독주</b>와 <b>그 아래의 혼전</b>으로 나뉘었습니다. 누리레느·한카리아스·갑주무사·히드런·보만다는 3주 동안 움직이지 않았고, 이 다섯을 어떻게 상대할지가 구축의 첫 번째 질문입니다. 반면 20위 안팎에서는 레지에레키의 후퇴, 드닐레이브·타부자고의 부활, 유대변화 개굴닌자의 부상처럼 자리 바꿈이 이어지고 있어, 시즌 종반(1/6까지)에 이 그룹의 면면이 어떻게 정리될지는 아직 알 수 없습니다.</p>
+<h3>다음 주 이후 지켜볼 세 가지</h3>
+<ol>
+  <li>밀로틱의 상승이 어디까지 이어질지. 특수 받이의 복권인지, 잠깐의 유행인지가 갈립니다.</li>
+  <li>싸리용의 부진이 새로 추가된 메가진화 포켓몬 전체의 평가로 번질지.</li>
+  <li>연말연시 대회 시즌에 "갑주무사 + 누리레느 + 1" 대책이 기본으로 갖춰야 할 요소가 될지.</li>
+</ol>
+
+<h2>원문에서 어긋나는 부분</h2>
+<ul>
+  <li><b>12/8 시점의 5위</b>: 요약은 상위 5마리(보만다 포함)가 12/8부터 그대로라고 하지만, 본문은 개막 1주 차 5위가 라티오스였다고 적습니다. 본문대로라면 보만다는 12/8에 5위가 아니었습니다.</li>
+  <li><b>톱 6 구도</b>: 본문은 "이 5마리 + 라티오스" 구도가 굳었다고 하지만, 표에서 6위는 마스카나이고 라티오스는 7위입니다.</li>
+  <li><b>변동의 기준일</b>: 표의 변동은 12/13 대비이고, 본문의 "라티오스 5위 → 7위", "마스카나 8위 → 6위"는 12/8 대비입니다. 그래서 라티오스가 표에서는 −1, 본문에서는 두 계단 하락으로 나옵니다.</li>
+  <li><b>밀로틱</b>: 지난주에 52위까지 올랐다고 하면서 이번 주 출발점은 49위로 적었습니다.</li>
+  <li><b>싸리용</b>: 젖힌 모습의 이번 주 변동은 77위 → 89위인데, 세 모습의 순위는 76위·110위·121위로 적었습니다. 뒤쪽 수치는 출처가 12/13 시점 자료(culture-observer)입니다.</li>
+  <li><b>"독스시"의 풀이</b>: 원문은 히드런 + 킬라플로르 조합이라고 풀이하지만, 인용한 글에서는 히드런이 독스시를 상대하는 쪽으로 나옵니다. 풀이가 맞는지는 확인이 필요합니다.</li>
+  <li><b>출처 링크</b>: 먼슬리 최종 40위 구축 글의 note 주소가 원문에서 중간에 잘려 있습니다.</li>
+</ul>
+
+<h2>용어 메모</h2>
+<dl class="gloss">
+  <dt>M-D 해금 포켓몬 (M-D解禁勢)</dt><dd>레귤레이션 M-D에서 새로 쓸 수 있게 된 포켓몬. 원문은 히드런을 예로 듭니다.</dd>
+  <dt>옛 M-C 포켓몬 (旧M-C組)</dt><dd>이전 레귤레이션 M-C 때부터 쓰이던 포켓몬</dd>
+  <dt>제2계급 (第二階級)</dt><dd>상위 5마리 바로 아래, 사용률 20~30위 안팎의 그룹을 가리키는 원문 표현</dd>
+  <dt>준전설 (準伝)</dt><dd>준전설 포켓몬</dd>
+  <dt>메가 전제 (メガありき)</dt><dd>메가진화하는 것을 전제로 짠 구성</dd>
+  <dt>破れかぶれ (확인 필요)</dt><dd>글자 그대로는 "자포자기"입니다. 문맥에 맞춰 "메가 전제 구성의 한계가 드러남"으로 옮겼습니다.</dd>
+  <dt>耐久デブ</dt><dd>내구가 매우 높은 포켓몬을 이르는 속어. "고내구 포켓몬"으로 옮겼습니다.</dd>
+  <dt>몰수 (没収)</dt><dd>업데이트로 그 기술을 쓸 수 없게 됨</dd>
+  <dt>圏境ギリギリ (작성자 표기)</dt><dd>20위권 경계에 걸려 있다는 뜻으로 옮겼습니다.</dd>
+  <dt>グソクアシレ+1</dt><dd>갑주무사 + 누리레느 + 나머지 1마리 선출</dd>
+  <dt>ラティクチ (확인 필요)</dt><dd>라티오스 또는 라티아스 + 입치트 조합으로 추정. 어느 쪽인지는 원문에 없습니다.</dd>
+  <dt>チョッキエルレイド</dt><dd>돌격조끼를 든 엘레이드</dd>
+  <dt>火打点 (확인 필요)</dt><dd>원문 "とつげきチョッキの火打点". 뜻이 분명하지 않아 "돌격조끼를 든 공격 역할"로 옮겼습니다.</dd>
+  <dt>毒寿司 (독스시, 확인 필요)</dt><dd>원문 풀이로는 히드런 + 킬라플로르 조합의 통칭. 위 "원문에서 어긋나는 부분" 참고.</dd>
+  <dt>アルマ (확인 필요)</dt><dd>카디나르마(グレンアルマ)의 줄임말로 추정</dd>
+  <dt>受けサイクル</dt><dd>받이를 돌려 가며 버티는 교체전 구축</dd>
+  <dt>刺さる</dt><dd>상대에게 잘 통함</dd>
+  <dt>マンスリーチャレンジ</dt><dd>먼슬리 챌린지(월간 공식 대회)</dd>
+  <dt>ゲッコウガ:きずな</dt><dd>특성 유대변화 개굴닌자. 집계에서 일반 개굴닌자와 따로 셉니다.</dd>
+  <dt>シャリタツ(そった) (확인 필요)</dt><dd>싸리용의 "젖힌 모습". 모습 이름은 공식 이름표에 없어 기억 기준으로 적었습니다.</dd>
+  <dt>イダイトウ(オス)</dt><dd>대쓰여너 수컷의 모습</dd>
+  <dt>ポケナビ / ポケチャン</dt><dd>사용률 집계 사이트 포케나비 / 포켓몬 챔피언스의 줄임말</dd>
+</dl>
+
+<h2>원문이 든 출처</h2>
+<ul class="src">
+  <li>M-9 사용률 순위·변동(12/21 집계, 시즌 19일분): 포케나비 <a href="https://pokenavi.jp/ranking/">pokenavi.jp/ranking</a></li>
+  <li>M-9 사용률 상위 30마리(12/21 07:02 갱신): 포켓몬 랭크배틀 데이터베이스 <a href="https://champs.pokedb.tokyo/pokemon/list?season=9&amp;rule=0">champs.pokedb.tokyo</a></li>
+  <li>싸리용의 메가스톤 소지율(약 90%)과 세 모습별 집계(12/13 시점): <a href="https://culture-observer.com/2026/12/14/pokemon-champions-new-mega-ranking/">culture-observer</a></li>
+  <li>먼슬리 챌린지 2026.12 상위 구축 정리: <a href="https://gamewith.jp/pokemon-champions/">GameWith</a></li>
+  <li>구축 보고 게시물(갑주무사 + 누리레느 + 1, 조끼 엘레이드, 독스시 대책, 구애머리띠 에이스번 등): Yahoo! 실시간 검색 "ポケモンチャンピオンズ 構築". 게시자는 본문에 적힌 대로입니다.</li>
+  <li>먼슬리 최종 40위 구축 글: note의 SSR. 원문에 적힌 주소가 잘려 있어 링크를 걸지 않았습니다.</li>
+  <li>M-9 구축 투고 목록: <a href="https://yakkun.com/bbs/party/list/?soft=4&amp;cup=9">yakkun</a></li>
+</ul>
+<p style="font-size:13px;color:var(--muted)">원문 태그: 포켓몬 챔피언스, 포케챔, 레귤레이션 M-D, 시즌 M-9, 사용률 랭킹, 환경 고찰, 먼슬리 챌린지, 갑주무사·누리레느, 밀로틱, 싸리용</p>
+
+<footer>원문: <a href="https://note.com/chic_magpie6955/n/n5e87dbd6a64f">note.com/chic_magpie6955 (2026-12-21 기준 글)</a>. 원문에 스크린샷이 없어 수치는 본문 텍스트만 옮겼습니다.</footer>
+</div>
+</body>
+</html>
