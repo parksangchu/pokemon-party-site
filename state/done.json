@@ -1780,5 +1780,11 @@
   "status": "ok",
   "file": "parties/catharsis-M9-2-party.html",
   "at": "2026-12-25T19:46:54"
+ },
+ "https://pokesol.app/u/ty8_pokemon/articles/79a0467a3d04e623": {
+  "tries": 0,
+  "status": "ok",
+  "file": "parties/ty8_pokemon-M9-party.html",
+  "at": "2026-12-25T22:52:18"
  }
 }
