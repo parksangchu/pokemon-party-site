@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>카타르시스 M-9 레이트 2200 도달 파티</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;600;800&family=IBM+Plex+Sans+KR:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: 좁은 본문 컬럼 + 포켓몬별 카드(기본정보 | 실수치·포인트 막대 | 기술) */
+:root{
+  --bg:#f3f2f7; --surface:#ffffff; --ink:#1d1b29; --muted:#625e78; --line:#dddbe7;
+  --accent:#5b3fd0; --accent-soft:#ece7ff; --bar:#f08a24; --bar-bg:#e6e4ee;
+  --up:#d6336c; --down:#2f7bd6;
+  --display:"Gothic A1","Apple SD Gothic Neo",sans-serif;
+  --body:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  /* 타입 색 */
+  --t-ghost:#6d5a9e; --t-poison:#9b46c2; --t-ice:#3fb8d6; --t-dark:#4a3f3a; --t-psychic:#e8456f;
+  --t-fire:#e5482f; --t-normal:#9a9a8a; --t-water:#3a86e0; --t-fairy:#e57bd8; --t-ground:#a7672c;
+  --t-dragon:#4c57d6; --t-rock:#b0a571; --t-steel:#5c9eb0; --t-fight:#ee7b14; --t-bug:#8aa324;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#14131b; --surface:#1d1b27; --ink:#ecebf4; --muted:#a29fb8; --line:#33303f;
+    --accent:#a996ff; --accent-soft:#2a2442; --bar:#f59a3c; --bar-bg:#2d2b39; --up:#ff6f9a; --down:#6aaeff;
+    color-scheme:dark; }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 var(--body);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:980px;margin:0 auto;padding-block:40px 80px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;line-height:1.3;margin:0}
+h1{font-size:clamp(26px,4vw,36px);font-weight:800}
+h2{font-size:22px;font-weight:800;margin-top:48px;margin-bottom:16px;padding-bottom:8px;border-bottom:2px solid var(--ink)}
+h3{font-size:16px;font-weight:600;margin:18px 0 6px}
+p{margin:0 0 10px}
+ul{margin:0 0 10px;padding-left:20px}
+li{margin:2px 0}
+a{color:var(--accent)}
+.eyebrow{font:600 12px/1 var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
+.lede{color:var(--muted);max-width:68ch;margin-top:12px}
+.result{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.chip{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:13px}
+.chip b{display:block;font:600 18px/1.2 var(--display)}
+.note{background:var(--accent-soft);border-radius:8px;padding:12px 14px;font-size:14px;margin-top:16px}
+.tbl-wrap{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--muted);font-size:12px;letter-spacing:.04em;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+.steps{display:grid;gap:14px}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.step h3{margin-top:0}
+/* 포켓몬 카드 */
+.mon{background:var(--surface);border:1px solid var(--line);border-radius:12px;margin-bottom:22px;overflow:hidden}
+.mon-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:14px 18px;border-bottom:1px solid var(--line)}
+.mon-head .no{font:500 12px var(--mono);color:var(--muted)}
+.mon-head h3{margin:0;font-size:20px;font-weight:800}
+.types{display:flex;gap:4px}
+.type{font:600 11px/1 var(--display);color:#fff;padding:4px 7px;border-radius:4px}
+.meta{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--muted);width:100%}
+.meta b{color:var(--ink);font-weight:600}
+.mon-body{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:0}
+.stats{padding:14px 18px;border-right:1px solid var(--line)}
+.moves{padding:14px 18px}
+.stat{display:grid;grid-template-columns:48px 44px 44px minmax(0,1fr) 26px;align-items:center;gap:8px;font-size:13px;padding:3px 0;font-variant-numeric:tabular-nums}
+.stat .k{color:var(--muted)}
+.stat .v{font-family:var(--mono);text-align:right}
+.stat .v.dim{color:var(--muted)}
+.stat .bar{height:7px;background:var(--bar-bg);border-radius:4px;overflow:hidden}
+.stat .bar i{display:block;height:100%;background:var(--bar);border-radius:4px}
+.stat .p{font-family:var(--mono);text-align:right}
+.stat.hdr{font-size:11px;color:var(--muted);letter-spacing:.03em}
+.up{color:var(--up)} .down{color:var(--down)}
+.move{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.move:last-child{border-bottom:0}
+.move .type{min-width:44px;text-align:center}
+.move .pp{margin-left:auto;font:500 12px var(--mono);color:var(--muted)}
+.aim{padding:12px 18px;border-top:1px solid var(--line);font-size:14px;background:color-mix(in srgb,var(--accent-soft) 45%,transparent)}
+.aim dt{font-weight:600;font-size:12px;color:var(--accent);letter-spacing:.04em}
+.aim dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px}
+.aim dd{margin:0}
+.desc{padding:14px 18px;border-top:1px solid var(--line);font-size:14.5px}
+.desc ul{max-width:72ch}
+.badge{display:inline-block;font:600 11px/1 var(--display);background:var(--accent);color:var(--surface);padding:4px 7px;border-radius:4px;vertical-align:2px;margin-left:4px}
+.selections{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.sel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.sel .lineup{font:700 15px var(--display);margin-bottom:4px}
+.sel p{font-size:13.5px;color:var(--muted);margin:0}
+dl.gloss{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 16px;margin:0;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 18px;font-size:14px}
+dl.gloss dt{font-weight:600}
+dl.gloss dd{margin:0;color:var(--muted)}
+footer{margin-top:48px;font-size:13px;color:var(--muted)}
+@media (max-width:720px){
+  .mon-body{grid-template-columns:1fr}
+  .stats{border-right:0;border-bottom:1px solid var(--line)}
+  dl.gloss{grid-template-columns:1fr}
+  dl.gloss dd{margin-bottom:6px}
+}
+</style>
+<style id="pkicon-css">.pkicon{width:40px;height:40px;image-rendering:pixelated;vertical-align:middle;margin:-8px 2px -8px -6px}.mon-head .pkicon{width:56px;height:56px;margin:-12px 4px -12px -8px}</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="eyebrow">포켓몬 챔피언스 · 랭크배틀 싱글</div>
+  <h1>카타르시스의 시즌 M-9 레이트 2200 도달 파티</h1>
+  <p class="lede">일본 유저 카타르시스(カタルシス)의 note 글을 한국어판 용어 기준으로 정리했습니다. 12월 23일에 레이트 2200에 도달했다는 근황과, 이번 시즌 챔피언급 경계선이 어디까지 오를지에 대한 예상이 중심입니다. 파티는 글 끝의 스크린샷에 6마리와 도구만 나오고, 개체별 배분이나 기술 설명은 없어 개체 카드는 만들지 않았습니다.</p>
+  <div class="result">
+    <div class="chip">레이트 (원문 제목)<b>2200 (12/23 도달)</b></div>
+    <div class="chip">레이트 (글 끝 스크린샷)<b>2243.152</b></div>
+    <div class="chip">순위 (글 끝 스크린샷)<b>135위</b></div>
+    <div class="chip">시즌 / 레귤레이션<b>M-9 / M-D</b></div>
+    <div class="chip">시즌 기간<b>2026.12.02 ~ 2027.01.06</b></div>
+  </div>
+  <div class="note">시즌이 진행 중일 때 쓴 글이라 순위와 레이트는 최종 기록이 아닙니다. 제목의 2200은 12월 23일에 도달한 레이트이고, 135위·2243.152는 글 맨 끝에 추가한 랭크배틀 화면의 값입니다.</div>
+</header>
+
+<h2>파티 한눈에 보기</h2>
+<div class="tbl-wrap">
+<table>
+  <thead><tr><th>#</th><th>포켓몬</th><th>도구</th></tr></thead>
+  <tbody>
+    <tr><td>1</td><td><img class="pkicon" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/530.png" alt="" loading="lazy"><b>몰드류</b></td><td>기합의띠</td></tr>
+    <tr><td>2</td><td><img class="pkicon" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10310.png" alt="" loading="lazy"><b>메가루카리오Z</b></td><td>루카리오나이트Z</td></tr>
+    <tr><td>3</td><td><img class="pkicon" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/579.png" alt="" loading="lazy"><b>란쿨루스</b></td><td>약점보험</td></tr>
+    <tr><td>4</td><td><img class="pkicon" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/545.png" alt="" loading="lazy"><b>펜드라</b></td><td>먹다남은음식</td></tr>
+    <tr><td>5</td><td><img class="pkicon" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/134.png" alt="" loading="lazy"><b>샤미드</b></td><td>자뭉열매</td></tr>
+    <tr><td>6</td><td><img class="pkicon" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/858.png" alt="" loading="lazy"><b>브리무음</b></td><td>수불열매</td></tr>
+  </tbody>
+</table>
+</div>
+<div class="note">본문에는 파티 설명이 없어 스크린샷의 "팀 1" 아이콘을 보고 옮겼습니다. 6마리와 도구는 같은 작성자의 이전 글(레이트 2165)과 같습니다. 특성·성격·기술·포인트는 <a href="catharsis-M9-party.html">이전 글 정리</a>에서 볼 수 있습니다. 다만 그 뒤에 배분이나 기술을 바꿨는지는 이번 글에 나오지 않습니다.</div>
+
+<h2>글을 쓴 계기</h2>
+<ul>
+  <li>슬슬 레이트를 크게 잃을 것 같다고 생각하던 중에, 12월 23일 어떻게든 레이트 2200에 도달했습니다. 그 보고를 겸해 이런저런 이야기를 풀어놓는 글입니다.</li>
+  <li>늘 읽어 주는 독자와 처음 읽는 독자 모두에게 감사를 전했습니다.</li>
+</ul>
+
+<h2>X에서 본 M-9 환경 소식</h2>
+<p>레이트 2200에 도달한 뒤 무심코 X를 열었더니, Grok이 X 게시물을 요약한 M-9 소식이 떠 있었다고 합니다.</p>
+<div class="steps">
+  <div class="step">
+    <h3>Grok 요약의 내용 (원문 이미지)</h3>
+    <ul>
+      <li>시즌 M-9에서 레이트 2300을 넘는 플레이어가 잇따라 나오고 있습니다. 레이트 2000 도달이나 한때 14위에 오른 것을 축하하는 게시물도 눈에 띕니다.</li>
+      <li>레귤레이션 M-D에서 사용률 1위는 <b>누리레느</b>입니다.</li>
+      <li>메가진화 해금으로 <b>대쓰여너</b>와 <b>갑주무사</b>를 살린 새로운 파티가 유행하고 있습니다.</li>
+      <li>대전이 어렵다고 한탄하는 목소리도 있습니다. 12월 22일 기준으로 시즌 종료까지 약 2주가 남았고, 상위 VP 보상을 노리는 열기가 이어지고 있습니다.</li>
+      <li>이미지 아래에는 X 게시물을 요약한 것이며 Grok이 틀릴 수 있으니 사실인지 확인하라는 안내가 붙어 있습니다.</li>
+    </ul>
+  </div>
+  <div class="step">
+    <h3>작성자의 반응</h3>
+    <ul>
+      <li><b>2300 초과가 속출한다는 부분</b>: 배틀 데이터를 직접 확인해 보니 50명도 되지 않았다고 합니다. "대체 어떻게 된 거냐"며 어이없어했습니다.</li>
+      <li><b>상위 VP 보상을 노리는 열기</b>: 역시 다들 스카우트에서 색이 다른 포켓몬을 뽑고 싶은 것 아니겠냐고 웃어넘겼습니다.</li>
+      <li><b>대쓰여너·갑주무사를 살린 새 파티</b>: 유행하고 있다니 경계해 두고 싶다고 했습니다.</li>
+    </ul>
+  </div>
+</div>
+
+<h2>챔피언급 경계선 예상</h2>
+<p>작성자는 이번 시즌이 끝날 때의 챔피언급 경계선을 개인적으로 <b>레이트 2400</b> 정도로 봅니다. 근거로 든 것은 지난 시즌들의 최종 인구와 경계선입니다.</p>
+<div class="tbl-wrap">
+<table>
+  <thead><tr><th>시즌</th><th>인구</th><th>챔피언급 경계선</th><th>비고</th></tr></thead>
+  <tbody>
+    <tr><td><b>M-6</b></td><td>507,825명 (최종)</td><td>약 2368</td><td>레귤레이션 M-C의 첫 시즌</td></tr>
+    <tr><td><b>M-7</b></td><td>331,777명 (최종)</td><td>약 2300</td><td></td></tr>
+    <tr><td><b>M-8</b></td><td>257,405명 (최종)</td><td>약 2260</td><td></td></tr>
+    <tr><td><b>M-9</b></td><td>267,118명 (12월 24일 기준)</td><td>2400 (작성자 예상)</td><td>레귤레이션 M-D의 첫 시즌. 하루에 1만 명 조금 못 되게 증가</td></tr>
+  </tbody>
+</table>
+</div>
+<ul>
+  <li>시즌이 끝나는 1월 6일까지 2주가 채 남지 않았지만, 연말연시에는 대전하는 사람이 늘어날 것으로 봅니다.</li>
+  <li>시즌 자체가 평소보다 길다는 점도 인구가 늘어날 이유로 꼽았습니다.</li>
+  <li>그래서 최종 인구 40만 명, 경계선 2400도 아주 터무니없는 예상은 아니라고 합니다. 한편으로는 실제로 둘 다 거기까지 닿지 않을 것 같다는 생각도 있다고 덧붙였습니다.</li>
+  <li>독자들의 예상도 알려 달라고 했습니다.</li>
+</ul>
+
+<h2>앞으로의 계획</h2>
+<ul>
+  <li>지난 글에서 예고한 대로 앞으로 조금 바빠질 것 같아, 글은 한동안 올리기 어렵다고 합니다.</li>
+  <li>랭크배틀은 어느 정도 돌릴 수 있겠지만, 앞으로는 레이트를 잃을 것 같다고 봅니다.</li>
+  <li>이번 글이 짧은 것도 같은 이유입니다. 곧 레이트를 잃으면 쓸 거리가 더 없어질 것 같아 지금 올렸다고 합니다.</li>
+  <li>다음 글 예고는 "【시즌 M-9】 레이트를 잃었습니다 part 2"라는 농담으로 대신했습니다.</li>
+  <li>앞으로도 파티에 관한 새 정보는 그다지 내놓지 못할 것 같다고 합니다. 다음에 다룰 만한 것으로는 포켓몬에게 닉네임을 붙이는 일을 생각하고 있으며, 마음에 드는 닉네임이 있으면 알려 달라고 했습니다.</li>
+</ul>
+
+<h2>결과</h2>
+<ul>
+  <li>12월 23일에 레이트 <b>2200</b>에 도달했습니다.</li>
+  <li>글 맨 끝에는 "일단 버티고 있습니다!"라는 말과 함께 랭크배틀 화면을 올렸습니다. 시즌 M-9 싱글배틀, 챔피언급 <b>135위</b>, 레이트 <b>2243.152</b>입니다.</li>
+  <li>이전 글에서 밝힌 값은 레이트 2165, 299위였습니다.</li>
+</ul>
+
+<h2>덧붙인 이야기</h2>
+<ul>
+  <li><b>별을 보러 가는 여행</b>: 조만간 나가노현 아치무라(阿智村)로 별을 보러 갈 계획입니다. 다만 가는 날 날씨 예보가 그리 좋지 않아, 히루가미 온천(昼神温泉)을 즐기는 여행이 될지도 모른다고 합니다.</li>
+  <li><b>온천만으로도 즐거운 이유</b>: 작성자는 예전 글에서 크론병을 앓고 있다고 밝힌 적이 있습니다. 1년 전에는 그 영향으로 일시적인 인공항문을 만들어 반년 정도 온천 시설도 삼갔기 때문에, 온천만 가도 충분히 즐길 수 있다고 합니다.</li>
+  <li><b>별에 관한 단골 농담</b>: 함께 별을 보는 사람에게 그날 가장 밝게 빛나는 별을 가리키며 무슨 별인지 아느냐고 묻습니다. 대개 모른다고 하면 "저 별은 거인의 별"이라고 답합니다. 대체로 썰렁해지므로 추천한다고 합니다. 아내에게 처음 써먹었을 때는 아내가 『거인의 별』을 몰랐다며, 알고 나서 썰렁해해 달라고 투덜댔습니다.</li>
+  <li><b>돔 구장 농담</b>: 반테린 돔에 갔을 때는 돔의 크기를 화제로 꺼냅니다. 상대가 모른다고 하면 "대략 도쿄 돔 한 개 크기"라고 답해 주라는 것입니다. 이때는 조금 웃어 주었다고 합니다.</li>
+</ul>
+
+<h2>용어 메모</h2>
+<dl class="gloss">
+  <dt>챔피언급 (チャンピオン級)</dt><dd>랭크배틀의 최상위 등급</dd>
+  <dt>보더 (ボーダー)</dt><dd>챔피언급에 들기 위한 레이트 경계선</dd>
+  <dt>레이트를 잃다 (レートを溶かす)</dt><dd>직역하면 "레이트를 녹이다". 연패 등으로 레이트가 크게 떨어지는 것</dd>
+  <dt>랭크배틀을 돌리다 (潜る)</dt><dd>랭크배틀에 들어가 대전을 거듭하는 것</dd>
+  <dt>VP / 스카우트 (スカウト)</dt><dd>게임 안에서 쓰는 포인트 / 포켓몬을 새로 데려오는 기능</dd>
+  <dt>거인의 별 (巨人の星)</dt><dd>야구 만화 제목. 하늘의 별과 이름이 겹치는 것을 이용한 말장난</dd>
+  <dt>도쿄 돔 한 개 크기 (東京ドーム1個分)</dt><dd>일본에서 넓이를 설명할 때 흔히 쓰는 비유. 같은 돔 구장에 써서 만든 농담</dd>
+  <dt>메가루카리오Z (メガルカリオZ)</dt><dd>스크린샷에는 메가진화 전 모습으로 나오지만, 들고 있는 도구가 루카리오나이트Z라 이렇게 적었습니다.</dd>
+</dl>
+
+<footer>원문: <a href="https://note.com/kata_luke15661/n/na17a3b9d63d3">note.com/kata_luke15661 「【シーズンM-9】レート2200到達！（12/23）」</a>. 순위·레이트·시즌 기간·파티 6마리와 도구는 원문 스크린샷과 대조했습니다. 원문에는 개체별 수치, 기본 선출, 부담스러운 상대에 관한 내용이 없습니다.</footer>
+</div>
+</body>
+</html>
