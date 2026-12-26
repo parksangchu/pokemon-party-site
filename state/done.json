@@ -1786,5 +1786,11 @@
   "status": "ok",
   "file": "parties/ty8_pokemon-M9-party.html",
   "at": "2026-12-25T22:52:18"
+ },
+ "https://pokesol.app/u/orange_pokemon/articles/1b52fa0608ad386f": {
+  "tries": 0,
+  "status": "ok",
+  "file": "parties/orange_pokemon-M9-party.html",
+  "at": "2026-12-26T14:03:40"
  }
 }
